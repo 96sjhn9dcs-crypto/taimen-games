@@ -163,6 +163,7 @@ body.face .pc.b{transform:rotate(180deg)}
 .flash.show{animation:pop .5s forwards}.flash.big{color:var(--acc)}
 @keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:none}}
 .busy{pointer-events:none}
+.wait .sq.t:not(.tc)::after{display:none}.wait .sq.tc::after{box-shadow:none}
 .die.spin{transform:rotate(calc(var(--r,0)*1deg)) translateY(-4px);box-shadow:0 0 0 3px rgba(255,255,255,.55),0 8px 14px rgba(0,0,0,.45);cursor:pointer}
 .sq{overflow:hidden}
 .cf{position:fixed;top:-12px;width:8px;height:14px;z-index:9;pointer-events:none;border-radius:2px;animation:cf 1.7s ease-in forwards}
@@ -380,7 +381,7 @@ const peerOn=()=>ON&&ON.peer&&Date.now()-ON.peer<60000;
 function bar(){const el=$('net');if(!ON){el.hidden=true;return}el.hidden=false;
 $('netst').textContent=!ON.conn?'接続しています…':!S.st?(ON.seat?'部屋に入っています…':'部屋を準備しています…'):peerOn()?'相手とつながっています':'相手を待っています。招待リンクを送ってください';
 $('netdot').className=ON.conn&&peerOn()?'ok':ON.conn?'wait':'';$('invite').hidden=ON.seat!==0}
-function post(o,n=0){fetch(NTFY+TP()+'/publish?message='+encodeURIComponent(JSON.stringify(o)),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{if(n<5)setTimeout(()=>post(o,n+1),3000+n*2000)})}
+function post(o,n=0){fetch(NTFY+TP()+'/publish?message='+encodeURIComponent(JSON.stringify(o)),{cache:'no-store',mode:'no-cors'}).catch(()=>{if(n<5)setTimeout(()=>post(o,n+1),3000+n*2000)})}
 function pub(){if(!ON)return;ON.seq++;post({k:'s',g:S.g,st:S.st,seq:ON.seq})}
 function ping(){if(ON)post({k:'p',seat:ON.seat})}
 function onData(d,time){
@@ -404,9 +405,9 @@ $('back').hidden=!(g||S.mode)||!!ON;$('leave').hidden=!ON;$('tools').hidden=!g;$
 $('undo').hidden=!g||!!g.noUndo||!!ON;$('face').hidden=!!ON;$('online').hidden=!g||!!ON;$('snd').hidden=!g||!g.noUndo;$('snd').setAttribute('aria-pressed',S.snd!==false);$('undo').disabled=!S.h.length;bar();
 if(!g){clearInterval(spinT);app.className='home';app.innerHTML=HOME(S.mode);save();return}
 if(!S.st){app.className='play';app.innerHTML='<p class="banner" style="align-self:center">接続しています…</p>';return}
-const v=g.view(S.st);app.className='play '+S.g;
+const v=g.view(S.st);app.className='play '+S.g+(ON&&g.seat(S.st)!==ON.seat?' wait':'');
 let top=v.top,bot=v.bot,tc='',bc='';
-if(ON){const me=ON.seat===0?v.bot:v.top,op=ON.seat===0?v.top:v.bot;bot=me;let oh=swap(op.html);if(!op.on)oh=oh.replace(/あなたの番です[^<]*/,'');top={on:op.on,html:oh};tc=' opp'}
+if(ON){const me=ON.seat===0?v.bot:v.top,op=ON.seat===0?v.top:v.bot;bot=me;let oh=swap(op.html);if(!op.on)oh=oh.replace(/あなたの番です[^<]*/,'');else oh=oh.replace(/(相手の番です)[^<]*/,'$1');top={on:op.on,html:oh};tc=' opp'}
 app.innerHTML=`<section class="pl top${tc}${top.on?' turn':''}">${top.html}</section><div class="mid">${v.mid}</div><section class="pl bot${bc}${bot.on?' turn':''}">${bot.html}</section>`;save();animDice(S.st);startSpin()}
 function route(){if(ON)return;const k=location.hash.slice(1);if(S.g&&S.g!==k)S.saved[S.g]={st:S.st,h:S.h};
 if(GAMES[k]){S.mode='near';if(S.g!==k){const sv=S.saved[k];S.g=k;S.st=sv?sv.st:GAMES[k].init();S.h=sv?sv.h:[]}}else{S.g=null;S.mode=k==='near'||k==='far'?k:''}render();scrollTo(0,0)}
