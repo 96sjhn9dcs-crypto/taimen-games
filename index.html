@@ -370,31 +370,32 @@ const save=()=>{if(ON)return;try{localStorage.setItem('taimen',JSON.stringify(S)
 R.seat=s=>s.turn-1;CH.seat=s=>s.turn==='w'?0:1;SH.seat=s=>s.turn;CC.seat=s=>s.turn;Y.seat=s=>s.turn;
 
 /* ---------- オンライン対戦 ---------- */
-const BROKER='wss://broker.hivemq.com:8884/mqtt',LIB='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';
+const NTFY='https://ntfy.sh/';
 const BASE=location.origin+location.pathname;
 let ON=null;
 const rid=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';const a=new Uint32Array(12);crypto.getRandomValues(a);for(const x of a)r+=c[x%c.length];return r};
-const TP=()=>'taimen/v1/'+ON.room;
+const TP=()=>'taimen-'+ON.room;
 const swap=h=>h.replace(/あなた|相手/g,m=>m==='あなた'?'相手':'あなた');
+const peerOn=()=>ON&&ON.peer&&Date.now()-ON.peer<60000;
 function bar(){const el=$('net');if(!ON){el.hidden=true;return}el.hidden=false;
-const peer=ON.peer&&Date.now()-ON.peer<25000;
-$('netst').textContent=!ON.conn?'接続しています…':!S.st?(ON.seat?'部屋に入っています…':'部屋を準備しています…'):peer?'相手とつながっています':'相手を待っています。招待リンクを送ってください';
-$('netdot').className=ON.conn&&peer?'ok':ON.conn?'wait':'';$('invite').hidden=ON.seat!==0}
-function pub(){if(!ON||!ON.c)return;ON.seq++;ON.c.publish(TP()+'/state',JSON.stringify({g:S.g,st:S.st,seq:ON.seq}),{retain:true,qos:1})}
-function ping(){if(ON&&ON.c&&ON.conn)ON.c.publish(TP()+'/p',JSON.stringify({seat:ON.seat}))}
-function loadLib(cb){if(window.mqtt)return cb();const sc=document.createElement('script');sc.src=LIB;sc.onload=cb;sc.onerror=()=>{$('netst').textContent='通信の準備に失敗しました。電波の良い場所で再読み込みしてください'};document.head.appendChild(sc)}
-function connect(){loadLib(()=>{const c=mqtt.connect(BROKER,{clientId:'tm_'+rid(),reconnectPeriod:2500,connectTimeout:10000,clean:true});ON.c=c;
-c.on('connect',()=>{ON.conn=true;c.subscribe([TP()+'/state',TP()+'/p'],{qos:1});ping();bar();
-if(ON.seat===0&&!S.st)setTimeout(()=>{if(!S.st){S.st=GAMES[S.g].init();pub();render()}},3500)});
-c.on('close',()=>{ON.conn=false;bar()});c.on('offline',()=>{ON.conn=false;bar()});
-c.on('message',(t,pl)=>{const txt=pl.toString();if(txt.length>200000)return;let d;try{d=JSON.parse(txt)}catch(e){return}
-if(t===TP()+'/p'){if(d&&d.seat!==ON.seat){const first=!(ON.peer&&Date.now()-ON.peer<25000);ON.peer=Date.now();bar();if(first)ping()}return}
-if(t!==TP()+'/state'||!d||typeof d.seq!=='number'||!GAMES[d.g]||!d.st||typeof d.st!=='object')return;
+$('netst').textContent=!ON.conn?'接続しています…':!S.st?(ON.seat?'部屋に入っています…':'部屋を準備しています…'):peerOn()?'相手とつながっています':'相手を待っています。招待リンクを送ってください';
+$('netdot').className=ON.conn&&peerOn()?'ok':ON.conn?'wait':'';$('invite').hidden=ON.seat!==0}
+function post(o,n=0){fetch(NTFY+TP(),{method:'POST',body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{if(n<5)setTimeout(()=>post(o,n+1),3000+n*2000)})}
+function pub(){if(!ON)return;ON.seq++;post({k:'s',g:S.g,st:S.st,seq:ON.seq})}
+function ping(){if(ON)post({k:'p',seat:ON.seat})}
+function onData(d,time){
+if(d.k==='p'){if(d.seat!==ON.seat&&Date.now()/1000-time<60){const first=!peerOn();ON.peer=Date.now();bar();if(first)ping()}return}
+if(d.k!=='s'||typeof d.seq!=='number'||!GAMES[d.g]||!d.st||typeof d.st!=='object')return;
 const js=JSON.stringify(d.st);if(/[<>`]|\\"|'/.test(js))return;
-if(d.seq>ON.seq||!S.st){ON.seq=d.seq;S.g=d.g;S.st=d.st;render()}})});
-setInterval(()=>{ping();bar()},8000)}
+if(d.seq>ON.seq||!S.st){ON.seq=d.seq;S.g=d.g;S.st=d.st;ON.dirty=true}}
+function connect(){const es=new EventSource(NTFY+TP()+'/sse?since=all');ON.es=es;let replay=true;
+es.onopen=()=>{ON.conn=true;bar();ping();if(ON.seat===0&&!S.st)setTimeout(()=>{if(!S.st){S.st=GAMES[S.g].init();pub();render()}},2500)};
+es.onerror=()=>{ON.conn=false;bar()};
+es.onmessage=e=>{let m,d;try{m=JSON.parse(e.data);if(m.event&&m.event!=='message')return;d=JSON.parse(m.message)}catch(x){return}if(!d)return;onData(d,m.time||0);if(ON.dirty){ON.dirty=false;clearTimeout(ON.rt);ON.rt=setTimeout(render,replay?150:0)}};
+setTimeout(()=>{replay=false},2000);
+setInterval(()=>{ping()},20000);setInterval(bar,5000)}
 function goOnline(room,seat,g,fresh){ON={room,seat,seq:0,conn:false,peer:0};S.g=g;S.face=false;S.h=[];S.st=fresh?GAMES[g].init():null;
-history.replaceState(null,'',`?r=${room}&g=${g}&s=${seat}`);document.body.classList.toggle('guest',seat===1);connect();render();if(fresh){const w=setInterval(()=>{if(ON.conn){clearInterval(w);pub()}},300)}}
+history.replaceState(null,'',`?r=${room}&g=${g}&s=${seat}`);document.body.classList.toggle('guest',seat===1);connect();render();if(fresh)pub()}
 const invUrl=()=>`${BASE}?r=${ON.room}&g=${S.g}&s=1`;
 function showInv(){$('invurl').value=invUrl();$('inv').hidden=false;$('invmsg').textContent=''}
 
@@ -413,7 +414,7 @@ app.addEventListener('click',e=>{const f=e.target.closest('[data-far]');if(f&&!S
 const t=e.target.closest('[data-a]');if(!t||!S.g||!S.st)return;const g=GAMES[S.g],a=t.dataset.a;
 if(ON&&a!=='next'&&g.seat(S.st)!==ON.seat)return;
 if(a==='roll')audio();const snap=JSON.stringify(S.st);const r=g.act(S.st,a,t.dataset.v);if(r==='move'&&!ON){S.h.push(snap);if(S.h.length>300)S.h.shift()}if(r==='spin')snd('rattle');if(r==='stop')snd('tick');
-if(ON&&JSON.stringify(S.st)!==snap)pub();render()});
+if(ON){const strip=o=>JSON.stringify({...o,sel:0,promo:0});if(strip(S.st)!==strip(JSON.parse(snap))&&!(r==='stop'&&S.st.spin&&S.st.spin.length))pub()}render()});
 $('back').addEventListener('click',()=>{location.hash=S.g?'near':''});
 $('leave').addEventListener('click',()=>{location.href=BASE+'#far'});
 $('online').addEventListener('click',()=>{goOnline(rid(),0,S.g,true);showInv()});
