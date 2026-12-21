@@ -428,10 +428,10 @@ function fbReady(){if(FBP)return FBP;const base='https://www.gstatic.com/firebas
 const load=n=>new Promise((r,j)=>{const sc=document.createElement('script');sc.src=base+n;sc.onload=r;sc.onerror=j;document.head.appendChild(sc)});
 FBP=load('firebase-app-compat.js').then(()=>Promise.all([load('firebase-auth-compat.js'),load('firebase-database-compat.js')])).then(async()=>{
 firebase.initializeApp(FBC);const auth=firebase.auth();
-if(new URLSearchParams(location.search).get('dbg'))await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
+if(DBG)await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);
 let u=await new Promise(r=>{const off=auth.onAuthStateChanged(x=>{off();r(x)})});if(!u)u=(await auth.signInAnonymously()).user;
 return{db:firebase.database(),uid:u.uid}});FBP.catch(()=>{FBP=null});return FBP}
-const BASE=location.origin+location.pathname;
+const BASE=location.origin+location.pathname;const DBG=new URLSearchParams(location.search).get('dbg')?'&dbg=1':'';
 let ON=null;
 const rid=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';const a=new Uint32Array(12);crypto.getRandomValues(a);for(const x of a)r+=c[x%c.length];return r};
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -452,7 +452,7 @@ const go=()=>{R.child('pub').on('value',s=>{const d=s.val();if(!d){if(ON.seat===
 if(ON.fresh){R.child('meta').set({g:S.g,host:uid}).then(()=>{pub();go()}).catch(()=>{ON.err='部屋を作れませんでした';bar()})}else{if(ON.pending)pub();go()}
 }).catch(()=>{if(ON){ON.err='通信の準備に失敗しました。電波の良い場所で再読み込みしてください';bar()}})}
 function goOnline(room,seat,g,fresh){ON={room,seat,seq:0,conn:false,peerN:0,fresh};S.g=g;S.face=false;S.h=[];S.st=fresh?GAMES[g].init():null;
-history.replaceState(null,'',`?r=${room}&g=${g}&s=${seat}`);document.body.classList.toggle('guest',seat===1);connect();render()}
+history.replaceState(null,'',`?r=${room}&g=${g}&s=${seat}${DBG}`);document.body.classList.toggle('guest',seat===1);connect();render()}
 /* ---------- 大富豪 ---------- */
 const DFR=[['rev','革命','4枚以上（階段は5枚以上）で強さが逆転'],['eight','8切り','8を出すと場が流れて、もう一度出せる'],['kaidan','階段','同じマークの3枚以上の連番を出せる'],['shibari','しばり','同じマークが続くと、そのマークしか出せない'],['jback','11バック','Jを出すと、場が流れるまで強さが逆転'],['spe3','スペ3返し','ジョーカー1枚にスペードの3で勝てる'],['miyako','都落ち','大富豪が1位を逃すと、その場で大貧民'],['ex','カード交換','2回戦から、大富豪⇔大貧民で2枚、富豪⇔貧民で1枚交換'],['foul','反則上がり','2・ジョーカー・8で上がると最下位']];
 const DFDEF={rev:1,eight:1,kaidan:1,shibari:0,jback:0,spe3:1,miyako:1,ex:1,foul:0,jk:1};
@@ -529,7 +529,7 @@ function dfNames(){const o={};for(const[k,v]of Object.entries(DF.players||{}))o[
 function dfWrite(){const P=DF.P,up={};P.seq=(P.seq||0)+1;P.counts={};for(const u of P.order||[])P.counts[u]=(DF.HD[u]||[]).length;
 up['pub']=JSON.stringify(P);for(const u of P.order||[])up['hands/'+u]=JSON.stringify(DF.HD[u]||[]);DF.ref.update(up)}
 function dfAct(a){if(!DF||!DF.ref)return;audio();if(DF.host){if(dfApply(DF.P,DF.HD,DF.uid,a,dfNames())){DF.sel=[];dfWrite()}}else{DF.ref.child('acts').push({u:DF.uid,a:JSON.stringify(a)});DF.sel=[]}render()}
-function dfCreate(){const room=rid();history.replaceState(null,'',`?r=${room}&g=daifugo&s=0`);dfOpen(room,true)}
+function dfCreate(){const room=rid();history.replaceState(null,'',`?r=${room}&g=daifugo&s=0${DBG}`);dfOpen(room,true)}
 function dfOpen(room,fresh){DF={room,uid:null,host:false,P:null,hand:[],players:{},sel:[],conn:false,fresh,HD:{}};S.g='daifugo';S.st=null;S.mode='far';render();
 fbReady().then(({db,uid})=>{DF.uid=uid;const R=db.ref('rooms/'+room);DF.ref=R;
 db.ref('.info/connected').on('value',s=>{DF.conn=!!s.val();if(DF.conn&&DF.players&&DF.players[uid])R.child('players/'+uid+'/on').set(true);render()});
@@ -598,7 +598,7 @@ else if(a==='give')dfAct({t:'give',cs:DF.sel.slice()});
 render();return true}
 function dfChange(e){const t=e.target;if(!DF||!DF.host||!t.dataset||!t.dataset.rule||!DF.P||DF.P.phase!=='lobby')return;const k=t.dataset.rule;DF.P.rules={...DF.P.rules,[k]:k==='jk'?+t.value:(t.checked?1:0)};dfWrite()}
 
-const invUrl=()=>DF?`${BASE}?r=${DF.room}&g=daifugo`:`${BASE}?r=${ON.room}&g=${S.g}&s=1`;
+const invUrl=()=>DF?`${BASE}?r=${DF.room}&g=daifugo${DBG}`:`${BASE}?r=${ON.room}&g=${S.g}&s=1${DBG}`;
 function showInv(){$('invurl').value=invUrl();$('inv').hidden=false;$('invmsg').textContent=''}
 
 function render(){if(DF){dfRender();return}const g=S.g&&GAMES[S.g];document.body.classList.toggle('face',!!S.face&&!ON);$('face').setAttribute('aria-pressed',!!S.face);
