@@ -101,6 +101,7 @@ body.face .pl.top{transform:rotate(180deg)}
 .pl.turn{box-shadow:0 0 0 3px var(--acc)}
 .mid{display:grid;place-items:center;align-content:center;gap:10px;position:relative}
 .callout{position:absolute;left:50%;top:50%;z-index:5;white-space:nowrap;font-size:clamp(44px,13vw,92px);font-weight:900;line-height:1.1;color:#fff;background:#d3201a;padding:8px 30px;border-radius:20px;border:5px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.55);pointer-events:none;animation:co 1.8s forwards}
+.callout.flip{rotate:180deg}
 .shogi .callout{font-family:"Shippori Mincho",serif}
 .callout.mate{animation:co2 .6s forwards;background:#1c1410;border-color:#ff7a52;color:#ffd9c9}
 @keyframes co{0%{opacity:0;transform:translate(-50%,-50%) scale(2.4) rotate(-10deg)}14%{opacity:1;transform:translate(-50%,-50%) scale(.95) rotate(-4deg)}22%{transform:translate(-50%,-50%) scale(1.05) rotate(-4deg)}78%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-4deg)}100%{opacity:0;transform:translate(-50%,-62%) scale(1) rotate(-4deg)}}
@@ -422,7 +423,7 @@ const v=g.view(S.st);app.className='play '+S.g+(ON&&g.seat(S.st)!==ON.seat?' wai
 let top=v.top,bot=v.bot,tc='',bc='';
 if(ON){const me=ON.seat===0?v.bot:v.top,op=ON.seat===0?v.top:v.bot;bot=me;let oh=swap(op.html);if(!op.on)oh=oh.replace(/あなたの番です[^<]*/,'');else oh=oh.replace(/(相手の番です)[^<]*/,'$1');top={on:op.on,html:oh};tc=' opp'}
 app.innerHTML=`<section class="pl top${tc}${top.on?' turn':''}">${top.html}</section><div class="mid">${v.mid}</div><section class="pl bot${bc}${bot.on?' turn':''}">${bot.html}</section>`;save();animDice(S.st);startSpin()
-if(g.alert){const al=g.alert(S.st),key=S.g+'|'+JSON.stringify(S.st.last)+'|'+al;if(al&&key!==lastCall){const m=app.querySelector('.mid'),c=document.createElement('div');c.className='callout'+(S.st.over?' mate':'');c.textContent=al;m.appendChild(c);app.querySelector('.bd')?.classList.add('hit');snd(S.st.over?'fan':'chk')}lastCall=key}}
+if(g.alert){const al=g.alert(S.st),key=S.g+'|'+JSON.stringify(S.st.last)+'|'+al;if(al&&key!==lastCall){const m=app.querySelector('.mid'),c=document.createElement('div');const tp=S.g==='chess'?S.st.turn==='b':S.st.turn===1;c.className='callout'+(S.st.over?' mate':'')+(S.face&&!ON&&tp&&!S.st.over?' flip':'');c.textContent=al;m.appendChild(c);app.querySelector('.bd')?.classList.add('hit');snd(S.st.over?'fan':'chk')}lastCall=key}}
 function route(){if(ON)return;const k=location.hash.slice(1);if(S.g&&S.g!==k)S.saved[S.g]={st:S.st,h:S.h};
 if(GAMES[k]){S.mode='near';if(S.g!==k){const sv=S.saved[k];S.g=k;S.st=sv?sv.st:GAMES[k].init();S.h=sv?sv.h:[]}}else{S.g=null;S.mode=k==='near'||k==='far'?k:''}render();scrollTo(0,0)}
 app.addEventListener('click',e=>{const f=e.target.closest('[data-far]');if(f&&!S.g&&GAMES[f.dataset.far]){goOnline(rid(),0,f.dataset.far,true);showInv();return}
