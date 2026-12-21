@@ -602,7 +602,7 @@ const invUrl=()=>DF?`${BASE}?r=${DF.room}&g=daifugo${DBG}`:`${BASE}?r=${ON.room}
 function showInv(){$('invp').textContent=DF?'このリンクをLINEなどで送ると、みんな自分のスマホで部屋に入れます（3〜6人）。':'このリンクを送ると、相手は自分のスマホで部屋に入れます。あなたが先手（下側）です。';$('invurl').value=invUrl();$('inv').hidden=false;$('invmsg').textContent=''}
 
 function render(){if(DF){dfRender();return}const g=S.g&&GAMES[S.g];document.body.classList.toggle('face',!!S.face&&!ON);$('face').setAttribute('aria-pressed',!!S.face);
-$('back').hidden=!g||!!ON;$('leave').hidden=!ON;$('tools').hidden=!g;$('ttl').textContent=g?g.name+(ON?'（オンライン）':''):'対面ゲーム';
+$('back').hidden=!g||!!ON;$('leave').hidden=true;$('tools').hidden=!g;$('ttl').textContent=g?g.name+(ON?'（オンライン）':''):'対面ゲーム';
 $('undo').hidden=!g||!!g.noUndo||!!ON;$('face').hidden=!!ON;$('snd').hidden=!g;$('home').hidden=!(g||S.mode);$('snd').setAttribute('aria-pressed',S.snd!==false);$('undo').disabled=!S.h.length;bar();
 if(!g||!S.st||!S.st.over)document.querySelectorAll('.callout.mate').forEach(x=>x.remove());
 if(!g){clearInterval(spinT);app.className='home';app.innerHTML=HOME(S.mode);save();return}
