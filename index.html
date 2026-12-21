@@ -537,7 +537,7 @@ const init=()=>{R.child('meta').once('value').then(m=>{const mv=m.val();DF.host=
 R.child('players').on('value',s=>{DF.players=s.val()||{};render()});
 R.child('pub').on('value',s=>{const v=s.val();if(typeof v!=='string'||/[<>`]/.test(v))return;try{const P=JSON.parse(v);if(!DF.P||(P.seq||0)>=(DF.P.seq||0)){const old=DF.P;DF.P=P;dfSeen(old,P)}}catch(e){}render()});
 R.child('hands/'+uid).on('value',s=>{const v=s.val();try{DF.hand=v?JSON.parse(v):[]}catch(e){DF.hand=[]}DF.sel=DF.sel.filter(c=>DF.hand.includes(c));render()});
-if(DF.host){R.child('hands').once('value').then(h=>{const hv=h.val()||{};for(const[k,v]of Object.entries(hv)){try{DF.HD[k]=JSON.parse(v)}catch(e){}}
+if(DF.host){R.child('pub').once('value').then(ps=>{let ord=[];try{ord=JSON.parse(ps.val()).order||[]}catch(e){}return Promise.all(ord.map(u=>R.child('hands/'+u).once('value').then(h=>{try{DF.HD[u]=JSON.parse(h.val())||[]}catch(e){DF.HD[u]=[]}})))}).catch(()=>{}).then(()=>{
 R.child('acts').on('child_added',s=>{const d=s.val();s.ref.remove();if(!d||!DF.P)return;let a;try{a=JSON.parse(d.a)}catch(e){return}
 if(d.u==='__')return;if(dfApply(DF.P,DF.HD,d.u,a,dfNames()))dfWrite()})})}
 if(DF.players[uid]||DF.host)R.child('players/'+uid+'/on').onDisconnect().set(false)})};
