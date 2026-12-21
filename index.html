@@ -450,7 +450,7 @@ db.ref('.info/connected').on('value',s=>{ON.conn=!!s.val();if(ON.conn)me.set({se
 R.child('players').on('value',s=>{const v=s.val()||{};ON.peerN=Object.entries(v).filter(([k,p])=>k!==uid&&p&&p.seat!==ON.seat).length;bar()});
 const go=()=>{R.child('pub').on('value',s=>{const d=s.val();if(!d){if(ON.seat===0&&!S.st){S.st=GAMES[S.g].init();pub();render()}return}onData(d)})};
 if(ON.fresh){R.child('meta').set({g:S.g,host:uid}).then(()=>{pub();go()}).catch(()=>{ON.err='部屋を作れませんでした';bar()})}else{if(ON.pending)pub();go()}
-}).catch(()=>{if(ON){ON.err='通信の準備に失敗しました。電波の良い場所で再読み込みしてください';bar()}})}
+}).catch(e=>{if(ON){ON.err='通信の準備に失敗しました（'+String(e&&(e.code||e.message)||e&&e.type||'不明').slice(0,80)+'）';bar()}})}
 function goOnline(room,seat,g,fresh){ON={room,seat,seq:0,conn:false,peerN:0,fresh};S.g=g;S.face=false;S.h=[];S.st=fresh?GAMES[g].init():null;
 history.replaceState(null,'',`?r=${room}&g=${g}&s=${seat}${DBG}`);document.body.classList.toggle('guest',seat===1);connect();render()}
 /* ---------- 大富豪 ---------- */
@@ -542,7 +542,7 @@ R.child('acts').on('child_added',s=>{const d=s.val();s.ref.remove();if(!d||!DF.P
 if(d.u==='__')return;if(dfApply(DF.P,DF.HD,d.u,a,dfNames()))dfWrite()})})}
 if(DF.players[uid]||DF.host)R.child('players/'+uid+'/on').onDisconnect().set(false)})};
 if(fresh){const nm=dfMyName();R.child('meta').set({g:'daifugo',host:uid}).then(()=>R.update({['players/'+uid]:{name:nm,t:Date.now(),on:true},pub:JSON.stringify({phase:'lobby',rules:DFDEF,seq:1,order:[]})})).then(()=>{init();showInv()}).catch(()=>{DF.err='部屋を作れませんでした';render()})}else init()
-}).catch(()=>{DF.err='通信の準備に失敗しました。電波の良い場所で再読み込みしてください';render()})}
+}).catch(e=>{DF.err='通信の準備に失敗しました（'+String(e&&(e.code||e.message)||e&&e.type||'不明').slice(0,80)+'）';render()})}
 function dfMyName(){try{return localStorage.getItem('tm-name')||'ホスト'}catch(e){return'ホスト'}}
 function dfJoin(){const v=($('dfname')&&$('dfname').value||'').trim().slice(0,12);if(!v){$('dfname')&&$('dfname').focus();return}try{localStorage.setItem('tm-name',v)}catch(e){}
 DF.ref.child('players/'+DF.uid).set({name:v,t:Date.now(),on:true});DF.ref.child('players/'+DF.uid+'/on').onDisconnect().set(false)}
