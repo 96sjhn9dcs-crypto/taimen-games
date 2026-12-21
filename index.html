@@ -380,7 +380,7 @@ const peerOn=()=>ON&&ON.peer&&Date.now()-ON.peer<60000;
 function bar(){const el=$('net');if(!ON){el.hidden=true;return}el.hidden=false;
 $('netst').textContent=!ON.conn?'接続しています…':!S.st?(ON.seat?'部屋に入っています…':'部屋を準備しています…'):peerOn()?'相手とつながっています':'相手を待っています。招待リンクを送ってください';
 $('netdot').className=ON.conn&&peerOn()?'ok':ON.conn?'wait':'';$('invite').hidden=ON.seat!==0}
-function post(o,n=0){fetch(NTFY+TP(),{method:'POST',body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{if(n<5)setTimeout(()=>post(o,n+1),3000+n*2000)})}
+function post(o,n=0){fetch(NTFY+TP()+'/publish?message='+encodeURIComponent(JSON.stringify(o)),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{if(n<5)setTimeout(()=>post(o,n+1),3000+n*2000)})}
 function pub(){if(!ON)return;ON.seq++;post({k:'s',g:S.g,st:S.st,seq:ON.seq})}
 function ping(){if(ON)post({k:'p',seat:ON.seat})}
 function onData(d,time){
@@ -406,7 +406,7 @@ if(!g){clearInterval(spinT);app.className='home';app.innerHTML=HOME(S.mode);save
 if(!S.st){app.className='play';app.innerHTML='<p class="banner" style="align-self:center">接続しています…</p>';return}
 const v=g.view(S.st);app.className='play '+S.g;
 let top=v.top,bot=v.bot,tc='',bc='';
-if(ON){const me=ON.seat===0?v.bot:v.top,op=ON.seat===0?v.top:v.bot;bot=me;top={on:op.on,html:swap(op.html)};tc=' opp'}
+if(ON){const me=ON.seat===0?v.bot:v.top,op=ON.seat===0?v.top:v.bot;bot=me;let oh=swap(op.html);if(!op.on)oh=oh.replace(/あなたの番です[^<]*/,'');top={on:op.on,html:oh};tc=' opp'}
 app.innerHTML=`<section class="pl top${tc}${top.on?' turn':''}">${top.html}</section><div class="mid">${v.mid}</div><section class="pl bot${bc}${bot.on?' turn':''}">${bot.html}</section>`;save();animDice(S.st);startSpin()}
 function route(){if(ON)return;const k=location.hash.slice(1);if(S.g&&S.g!==k)S.saved[S.g]={st:S.st,h:S.h};
 if(GAMES[k]){S.mode='near';if(S.g!==k){const sv=S.saved[k];S.g=k;S.st=sv?sv.st:GAMES[k].init();S.h=sv?sv.h:[]}}else{S.g=null;S.mode=k==='near'||k==='far'?k:''}render();scrollTo(0,0)}
