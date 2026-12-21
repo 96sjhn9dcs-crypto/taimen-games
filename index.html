@@ -60,7 +60,7 @@ body.guest .play .bd .pc{transform:rotate(180deg)}
 <div id="net" hidden><span id="netdot"></span><span id="netst"></span></div>
 <div id="inv" hidden><div>
 <h3>友達を招待</h3>
-<p>このリンクを送ると、相手は自分のスマホで部屋に入れます。あなたが先手（下側）です。</p>
+<p id="invp">このリンクを送ると、相手は自分のスマホで部屋に入れます。あなたが先手（下側）です。</p>
 <input id="invurl" readonly aria-label="招待リンク">
 <div class="row"><button class="btn" id="invshare">LINEなどで送る</button><button class="btn alt" id="invcopy">コピー</button><button class="btn alt" id="invclose">閉じる</button></div>
 <p id="invmsg" style="margin:10px 0 0" aria-live="polite"></p>
@@ -534,7 +534,7 @@ function dfOpen(room,fresh){DF={room,uid:null,host:false,P:null,hand:[],players:
 fbReady().then(({db,uid})=>{DF.uid=uid;const R=db.ref('rooms/'+room);DF.ref=R;
 db.ref('.info/connected').on('value',s=>{DF.conn=!!s.val();if(DF.conn&&DF.players&&DF.players[uid])R.child('players/'+uid+'/on').set(true);render()});
 const init=()=>{R.child('meta').once('value').then(m=>{const mv=m.val();DF.host=!!mv&&mv.host===uid;DF.hostUid=mv&&mv.host;
-R.child('players').on('value',s=>{DF.players=s.val()||{};render()});
+R.child('players').on('value',s=>{DF.players=s.val()||{};const mine=DF.players[uid];if(mine&&mine.on===false&&DF.conn)R.child('players/'+uid+'/on').set(true);render()});
 R.child('pub').on('value',s=>{const v=s.val();if(typeof v!=='string'||/[<>`]/.test(v))return;try{const P=JSON.parse(v);if(!DF.P||(P.seq||0)>=(DF.P.seq||0)){const old=DF.P;DF.P=P;dfSeen(old,P)}}catch(e){}render()});
 R.child('hands/'+uid).on('value',s=>{const v=s.val();try{DF.hand=v?JSON.parse(v):[]}catch(e){DF.hand=[]}DF.sel=DF.sel.filter(c=>DF.hand.includes(c));render()});
 if(DF.host){R.child('pub').once('value').then(ps=>{let ord=[];try{ord=JSON.parse(ps.val()).order||[]}catch(e){}return Promise.all(ord.map(u=>R.child('hands/'+u).once('value').then(h=>{try{DF.HD[u]=JSON.parse(h.val())||[]}catch(e){DF.HD[u]=[]}})))}).catch(()=>{}).then(()=>{
@@ -545,7 +545,7 @@ if(fresh){const nm=dfMyName();R.child('meta').set({g:'daifugo',host:uid}).then((
 }).catch(e=>{DF.err='通信の準備に失敗しました（'+String(e&&(e.code||e.message)||e&&e.type||'不明').slice(0,80)+'）';render()})}
 function dfMyName(){try{return localStorage.getItem('tm-name')||'ホスト'}catch(e){return'ホスト'}}
 function dfJoin(){const v=($('dfname')&&$('dfname').value||'').trim().slice(0,12);if(!v){$('dfname')&&$('dfname').focus();return}try{localStorage.setItem('tm-name',v)}catch(e){}
-DF.ref.child('players/'+DF.uid).set({name:v,t:Date.now(),on:true});DF.ref.child('players/'+DF.uid+'/on').onDisconnect().set(false)}
+if(DF.players[DF.uid])DF.ref.child('players/'+DF.uid).update({name:v,on:true});else DF.ref.child('players/'+DF.uid).set({name:v,t:Date.now(),on:true});DF.ref.child('players/'+DF.uid+'/on').onDisconnect().set(false)}
 let dfLastAnn=0;
 function dfSeen(old,P){if(P.ann&&P.ann.t!==dfLastAnn){const fresh=Date.now()-P.ann.t<8000;dfLastAnn=P.ann.t;if(fresh&&old)dfCall(P.ann.x)}}
 function dfCall(x){document.querySelectorAll('.callout').forEach(e=>e.remove());const c=document.createElement('div'),sp=document.createElement('span');c.className='callout df';sp.textContent=x;c.appendChild(sp);document.body.appendChild(c);snd(/革命|都落ち|大富豪/.test(x)?'fan':'chk');setTimeout(()=>c.remove(),2100)}
@@ -556,7 +556,7 @@ if(DF.err)return`<p class="banner">${esc(DF.err)}</p>`;
 if(!P)return`<p class="banner">接続しています…</p>`;
 if(P.phase==='lobby'){const list=Object.entries(pl).filter(([k,v])=>v&&v.name).sort((a,b)=>a[1].t-b[1].t);const joined=!!pl[me];const R=P.rules||DFDEF;
 return`<div class="lob"><h2>大富豪の部屋</h2><p class="lead">3〜6人で遊べます。招待リンクを送って、みんなが入ったら${DF.host?'「ゲーム開始」を押してください':'ホストの開始を待ちましょう'}。</p>
-${joined?'':`<div class="joinbox"><label for="dfname">あなたの名前</label><div class="row"><input id="dfname" maxlength="12" autocomplete="nickname" value="${esc((()=>{try{return localStorage.getItem('tm-name')||''}catch(e){return''}})())}"><button class="btn" data-df="join">参加する</button></div></div>`}
+<div class="joinbox"><label for="dfname">あなたの名前</label><div class="row"><input id="dfname" maxlength="12" autocomplete="nickname" value="${esc(joined?pl[me].name:(()=>{try{return localStorage.getItem('tm-name')||''}catch(e){return''}})())}"><button class="btn${joined?' alt':''}" data-df="join">${joined?'名前を変更':'参加する'}</button></div></div>
 <h3>参加者 ${list.length} / 6</h3><ul class="plist">${list.map(([k,v],i)=>`<li${v.on===false?' class="off"':''}><span class="av">${esc(String(v.name).slice(0,1))}</span><b>${esc(v.name)}</b>${k===me?'<small>あなた</small>':''}${k===DF.hostUid?'<small>ホスト</small>':''}${v.on===false?'<small>切断中</small>':''}</li>`).join('')}</ul>
 <h3>ルール</h3><div class="rules">${DFR.map(([k,t,d])=>`<label class="rl"><input type="checkbox" data-rule="${k}"${R[k]?' checked':''}${DF.host?'':' disabled'}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}
 <label class="rl"><span><b>ジョーカー</b><small>デッキに入れる枚数</small></span><select data-rule="jk"${DF.host?'':' disabled'}>${[0,1,2].map(n=>`<option value="${n}"${+R.jk===n?' selected':''}>${n}枚</option>`).join('')}</select></label></div>
@@ -599,7 +599,7 @@ render();return true}
 function dfChange(e){const t=e.target;if(!DF||!DF.host||!t.dataset||!t.dataset.rule||!DF.P||DF.P.phase!=='lobby')return;const k=t.dataset.rule;DF.P.rules={...DF.P.rules,[k]:k==='jk'?+t.value:(t.checked?1:0)};dfWrite()}
 
 const invUrl=()=>DF?`${BASE}?r=${DF.room}&g=daifugo${DBG}`:`${BASE}?r=${ON.room}&g=${S.g}&s=1${DBG}`;
-function showInv(){$('invurl').value=invUrl();$('inv').hidden=false;$('invmsg').textContent=''}
+function showInv(){$('invp').textContent=DF?'このリンクをLINEなどで送ると、みんな自分のスマホで部屋に入れます（3〜6人）。':'このリンクを送ると、相手は自分のスマホで部屋に入れます。あなたが先手（下側）です。';$('invurl').value=invUrl();$('inv').hidden=false;$('invmsg').textContent=''}
 
 function render(){if(DF){dfRender();return}const g=S.g&&GAMES[S.g];document.body.classList.toggle('face',!!S.face&&!ON);$('face').setAttribute('aria-pressed',!!S.face);
 $('back').hidden=!g||!!ON;$('leave').hidden=!ON;$('tools').hidden=!g;$('ttl').textContent=g?g.name+(ON?'（オンライン）':''):'対面ゲーム';
