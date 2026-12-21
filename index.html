@@ -35,14 +35,36 @@ header h1{font-size:20px;margin:0 auto 0 4px;font-weight:900;white-space:nowrap}
 </style>
 <header>
 <button class="hb" id="back" hidden>← 戻る</button>
+<button class="hb" id="leave" hidden>退出</button>
 <h1 id="ttl">対面ゲーム</h1>
 <span id="tools" hidden style="display:flex;gap:6px;flex-wrap:wrap">
+<button class="hb" id="online" hidden>友達と対戦</button>
+<button class="hb" id="invite" hidden>招待リンク</button>
 <button class="hb" id="face" aria-pressed="true">向かい合わせ</button>
 <button class="hb" id="snd" aria-pressed="true">音</button>
 <button class="hb" id="undo">待った</button>
 <button class="hb" id="reset">最初から</button>
 </span>
 </header>
+<style>
+#net{display:flex;align-items:center;gap:8px;justify-content:center;padding:6px 12px;font-size:14px;background:rgba(0,0,0,.25)}
+#netdot{width:10px;height:10px;border-radius:50%;background:#c44}#netdot.wait{background:#e2b77a}#netdot.ok{background:#5fd08a}
+#inv{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:20;padding:16px}
+#inv>div{background:var(--bg2);border-radius:20px;padding:20px;max-width:420px;width:100%}
+#inv h3{margin:0 0 6px;font-size:22px}#inv p{margin:0 0 12px;color:var(--soft);font-size:15px}
+#invurl{width:100%;font:inherit;font-size:16px;padding:10px;border-radius:10px;border:2px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:var(--ink)}
+body.guest .play .bd{transform:rotate(180deg)}
+body.guest .play .bd .pc{transform:rotate(180deg)}
+.pl.opp .row{display:none}.pl.opp .yr.pot{pointer-events:none;color:var(--soft);background:rgba(0,0,0,.2);font-weight:400}.pl.opp .yr.pot b{visibility:hidden}.pl.opp .hk{pointer-events:none}
+</style>
+<div id="net" hidden><span id="netdot"></span><span id="netst"></span></div>
+<div id="inv" hidden><div>
+<h3>友達を招待</h3>
+<p>このリンクを送ると、相手は自分のスマホで部屋に入れます。あなたが先手（下側）です。</p>
+<input id="invurl" readonly aria-label="招待リンク">
+<div class="row"><button class="btn" id="invshare">LINEなどで送る</button><button class="btn alt" id="invcopy">コピー</button><button class="btn alt" id="invclose">閉じる</button></div>
+<p id="invmsg" style="margin:10px 0 0" aria-live="polite"></p>
+</div></div>
 <style>
 .home{max-width:960px;margin:0 auto;padding:28px 16px 40px}
 .home h2{font-size:clamp(32px,7vw,50px);line-height:1.05;margin:0 0 10px;font-weight:900}
@@ -310,7 +332,7 @@ yacht:`<div style="display:flex;gap:4px;transform:scale(.55)">${die(5)}${die(5)}
 const DESC={reversi:'白黒の石を挟んでひっくり返す',shogi:'持ち駒も使える日本の将棋',chess:'キャスリングも昇格もあり',chinchiro:'3つのサイコロで役を競う',yacht:'5つのサイコロで役を作る'};
 const HOME=`<h2>向かい合って、遊ぼう。</h2><p class="lead">スマホやタブレットを2人の間に置いて対戦できます。「向かい合わせ」がオンだと、上側の表示が相手の向きに回転します。1台を手渡しで遊ぶときはオフにしてください。</p>
 <div class="cards">${Object.keys(GAMES).map(k=>`<a class="card" href="#${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${DESC[k]}</small></a>`).join('')}</div>
-<p class="note">試作版です。別々のスマホで同じ部屋に入って対戦する機能は、今後追加する予定です。</p>`;
+<p class="note">別々のスマホで遊ぶときは、ゲームを開いて「友達と対戦」から招待リンクを送ってください。</p>`;
 
 let S={g:null,st:null,h:[],face:true,saved:{},snd:true};
 let AC=null,lastAnim=0;
@@ -330,23 +352,71 @@ const fin=()=>{tray.classList.remove('shake');app.classList.remove('busy');showF
 ds.forEach((d,i)=>{const f=+d.getAttribute('aria-label'),end=performance.now()+(calm?0:420+i*170);
 const tick=()=>{if(performance.now()<end){const v=rnd();d.innerHTML=face(v);d.classList.toggle('one',red&&v===1);d.style.setProperty('--r',Math.round((Math.random()-.5)*50));setTimeout(tick,60)}
 else{d.innerHTML=face(f);d.classList.toggle('one',red&&f===1);d.style.removeProperty('--r');d.classList.remove('roll');d.classList.add('land');snd('tick');if(++done===ds.length)fin()}};tick()})}
-const save=()=>{try{window.claude?.hot?.snapshot(()=>S)}catch(e){}};
-function render(){const g=S.g&&GAMES[S.g];document.body.classList.toggle('face',S.face);$('face').setAttribute('aria-pressed',S.face);
-$('back').hidden=!g;$('tools').hidden=!g;$('ttl').textContent=g?g.name:'対面ゲーム';$('undo').hidden=!g||!!g.noUndo;$('snd').hidden=!g||!g.noUndo;$('snd').setAttribute('aria-pressed',S.snd!==false);$('undo').disabled=!S.h.length;
+const save=()=>{if(ON)return;try{localStorage.setItem('taimen',JSON.stringify(S))}catch(e){}};
+R.seat=s=>s.turn-1;CH.seat=s=>s.turn==='w'?0:1;SH.seat=s=>s.turn;CC.seat=s=>s.turn;Y.seat=s=>s.turn;
+
+/* ---------- オンライン対戦 ---------- */
+const BROKER='wss://broker.hivemq.com:8884/mqtt',LIB='https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js';
+const BASE=location.origin+location.pathname;
+let ON=null;
+const rid=()=>{const c='abcdefghjkmnpqrstuvwxyz23456789';let r='';const a=new Uint32Array(12);crypto.getRandomValues(a);for(const x of a)r+=c[x%c.length];return r};
+const TP=()=>'taimen/v1/'+ON.room;
+const swap=h=>h.replace(/あなた|相手/g,m=>m==='あなた'?'相手':'あなた');
+function bar(){const el=$('net');if(!ON){el.hidden=true;return}el.hidden=false;
+const peer=ON.peer&&Date.now()-ON.peer<25000;
+$('netst').textContent=!ON.conn?'接続しています…':!S.st?(ON.seat?'部屋に入っています…':'部屋を準備しています…'):peer?'相手とつながっています':'相手を待っています。招待リンクを送ってください';
+$('netdot').className=ON.conn&&peer?'ok':ON.conn?'wait':'';$('invite').hidden=ON.seat!==0}
+function pub(){if(!ON||!ON.c)return;ON.seq++;ON.c.publish(TP()+'/state',JSON.stringify({g:S.g,st:S.st,seq:ON.seq}),{retain:true,qos:1})}
+function ping(){if(ON&&ON.c&&ON.conn)ON.c.publish(TP()+'/p',JSON.stringify({seat:ON.seat}))}
+function loadLib(cb){if(window.mqtt)return cb();const sc=document.createElement('script');sc.src=LIB;sc.onload=cb;sc.onerror=()=>{$('netst').textContent='通信の準備に失敗しました。電波の良い場所で再読み込みしてください'};document.head.appendChild(sc)}
+function connect(){loadLib(()=>{const c=mqtt.connect(BROKER,{clientId:'tm_'+rid(),reconnectPeriod:2500,connectTimeout:10000,clean:true});ON.c=c;
+c.on('connect',()=>{ON.conn=true;c.subscribe([TP()+'/state',TP()+'/p'],{qos:1});ping();bar();
+if(ON.seat===0&&!S.st)setTimeout(()=>{if(!S.st){S.st=GAMES[S.g].init();pub();render()}},3500)});
+c.on('close',()=>{ON.conn=false;bar()});c.on('offline',()=>{ON.conn=false;bar()});
+c.on('message',(t,pl)=>{const txt=pl.toString();if(txt.length>200000)return;let d;try{d=JSON.parse(txt)}catch(e){return}
+if(t===TP()+'/p'){if(d&&d.seat!==ON.seat){const first=!(ON.peer&&Date.now()-ON.peer<25000);ON.peer=Date.now();bar();if(first)ping()}return}
+if(t!==TP()+'/state'||!d||typeof d.seq!=='number'||!GAMES[d.g]||!d.st||typeof d.st!=='object')return;
+const js=JSON.stringify(d.st);if(/[<>`]|\\"|'/.test(js))return;
+if(d.seq>ON.seq||!S.st){ON.seq=d.seq;S.g=d.g;S.st=d.st;render()}})});
+setInterval(()=>{ping();bar()},8000)}
+function goOnline(room,seat,g,fresh){ON={room,seat,seq:0,conn:false,peer:0};S.g=g;S.face=false;S.h=[];S.st=fresh?GAMES[g].init():null;
+history.replaceState(null,'',`?r=${room}&g=${g}&s=${seat}`);document.body.classList.toggle('guest',seat===1);connect();render();if(fresh){const w=setInterval(()=>{if(ON.conn){clearInterval(w);pub()}},300)}}
+const invUrl=()=>`${BASE}?r=${ON.room}&g=${S.g}&s=1`;
+function showInv(){$('invurl').value=invUrl();$('inv').hidden=false;$('invmsg').textContent=''}
+
+function render(){const g=S.g&&GAMES[S.g];document.body.classList.toggle('face',!!S.face&&!ON);$('face').setAttribute('aria-pressed',!!S.face);
+$('back').hidden=!g||!!ON;$('leave').hidden=!ON;$('tools').hidden=!g;$('ttl').textContent=g?g.name:'対面ゲーム';
+$('undo').hidden=!g||!!g.noUndo||!!ON;$('face').hidden=!!ON;$('online').hidden=!g||!!ON;$('snd').hidden=!g||!g.noUndo;$('snd').setAttribute('aria-pressed',S.snd!==false);$('undo').disabled=!S.h.length;bar();
 if(!g){clearInterval(spinT);app.className='home';app.innerHTML=HOME;save();return}
+if(!S.st){app.className='play';app.innerHTML='<p class="banner" style="align-self:center">接続しています…</p>';return}
 const v=g.view(S.st);app.className='play '+S.g;
-app.innerHTML=`<section class="pl top${v.top.on?' turn':''}">${v.top.html}</section><div class="mid">${v.mid}</div><section class="pl bot${v.bot.on?' turn':''}">${v.bot.html}</section>`;save();animDice(S.st);startSpin()}
-function route(){const k=location.hash.slice(1);if(S.g&&S.g!==k)S.saved[S.g]={st:S.st,h:S.h};
+let top=v.top,bot=v.bot,tc='',bc='';
+if(ON){const me=ON.seat===0?v.bot:v.top,op=ON.seat===0?v.top:v.bot;bot=me;top={on:op.on,html:swap(op.html)};tc=' opp'}
+app.innerHTML=`<section class="pl top${tc}${top.on?' turn':''}">${top.html}</section><div class="mid">${v.mid}</div><section class="pl bot${bc}${bot.on?' turn':''}">${bot.html}</section>`;save();animDice(S.st);startSpin()}
+function route(){if(ON)return;const k=location.hash.slice(1);if(S.g&&S.g!==k)S.saved[S.g]={st:S.st,h:S.h};
 if(GAMES[k]){if(S.g!==k){const sv=S.saved[k];S.g=k;S.st=sv?sv.st:GAMES[k].init();S.h=sv?sv.h:[]}}else S.g=null;render()}
-app.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||!S.g)return;if(t.dataset.a==='roll')audio();const snap=JSON.stringify(S.st);const r=GAMES[S.g].act(S.st,t.dataset.a,t.dataset.v);if(r==='move'){S.h.push(snap);if(S.h.length>300)S.h.shift()}if(r==='spin')snd('rattle');if(r==='stop')snd('tick');render()});
+app.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||!S.g||!S.st)return;const g=GAMES[S.g],a=t.dataset.a;
+if(ON&&a!=='next'&&g.seat(S.st)!==ON.seat)return;
+if(a==='roll')audio();const snap=JSON.stringify(S.st);const r=g.act(S.st,a,t.dataset.v);if(r==='move'&&!ON){S.h.push(snap);if(S.h.length>300)S.h.shift()}if(r==='spin')snd('rattle');if(r==='stop')snd('tick');
+if(ON&&JSON.stringify(S.st)!==snap)pub();render()});
 $('back').addEventListener('click',()=>{location.hash=''});
+$('leave').addEventListener('click',()=>{location.href=BASE+'#'+S.g});
+$('online').addEventListener('click',()=>{goOnline(rid(),0,S.g,true);showInv()});
+$('invite').addEventListener('click',showInv);
+$('invclose').addEventListener('click',()=>{$('inv').hidden=true});
+$('invshare').addEventListener('click',async()=>{const url=invUrl(),text=`${GAMES[S.g].name}で対戦しよう！`;
+if(navigator.share){try{await navigator.share({title:'対面ゲーム',text,url});return}catch(e){if(e.name==='AbortError')return}}
+try{await navigator.clipboard.writeText(text+' '+url);$('invmsg').textContent='コピーしました。LINEなどに貼り付けて送ってください'}catch(e){$('invurl').select();$('invmsg').textContent='リンクを長押ししてコピーしてください'}});
+$('invcopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(invUrl());$('invmsg').textContent='コピーしました'}catch(e){$('invurl').select();$('invmsg').textContent='リンクを長押ししてコピーしてください'}});
 $('face').addEventListener('click',()=>{S.face=!S.face;render()});
 $('snd').addEventListener('click',()=>{S.snd=S.snd===false;if(S.snd)audio();render()});
 $('undo').addEventListener('click',()=>{if(!S.h.length)return;S.st=JSON.parse(S.h.pop());if('sel'in S.st)S.st.sel=S.st.sel===-1||typeof S.st.sel==='number'?-1:null;if('promo'in S.st)S.st.promo=null;render()});
-let rt=0;$('reset').addEventListener('click',()=>{const b=$('reset');if(!rt){b.textContent='本当に？';rt=setTimeout(()=>{rt=0;b.textContent='最初から'},2500);return}clearTimeout(rt);rt=0;b.textContent='最初から';S.st=GAMES[S.g].init();S.h=[];render()});
+let rt=0;$('reset').addEventListener('click',()=>{const b=$('reset');if(!rt){b.textContent='本当に？';rt=setTimeout(()=>{rt=0;b.textContent='最初から'},2500);return}clearTimeout(rt);rt=0;b.textContent='最初から';S.st=GAMES[S.g].init();S.h=[];if(ON)pub();render()});
 addEventListener('hashchange',route);
-function start(d){if(d&&d.saved)S=d;route()}
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+function start(){const q=new URLSearchParams(location.search),r=q.get('r'),g=q.get('g');
+if(r&&/^[a-z0-9]{6,20}$/.test(r)&&GAMES[g]){try{const d=JSON.parse(localStorage.getItem('taimen'));if(d&&d.saved)S={...d,g:null,st:null}}catch(e){}goOnline(r,q.get('s')==='0'?0:1,g,false);return}
+try{const d=JSON.parse(localStorage.getItem('taimen'));if(d&&d.saved)S=d}catch(e){}if(S.face===undefined)S.face=true;route()}
+start();
 }
 </script>
 </body>
