@@ -112,7 +112,7 @@ P={'ja':('プライバシーについて｜ちゃぶあそび','ちゃぶあそ�
 def path(slug,l): return ('en/' if l=='en' else '')+slug+'/'
 def page(slug,l,title,desc,h1,body,faq=None,cta=None,game=None):
     o='en' if l=='ja' else 'ja';p=path(slug,l);up='../'*p.count('/');q='?lang='+l
-    top=up+q;solo=f'{top}#solo-{game}';near=f'{top}#{game}'
+    top=up+q;solo=f'{top}#set-{game}';near=f'{top}#{game}'
     ld=[]
     if faq: ld.append({'@context':'https://schema.org','@type':'FAQPage','inLanguage':l,'mainEntity':[{'@type':'Question','name':a,'acceptedAnswer':{'@type':'Answer','text':b}} for a,b in faq]})
     if faq: body+=f'<h2>{"よくある質問" if l=="ja" else "Common questions"}</h2>'+''.join(f'<h3>{a}</h3><p>{b}</p>' for a,b in faq)
