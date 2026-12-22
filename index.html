@@ -770,10 +770,12 @@ else if(a==='copy'&&RV){const x=tr(GAMES[RV.g].name+'の棋譜')+'\n'+RV.L.map((
 /* ---------- アクセス計測 ----------
    GA に測定ID（G-で始まる）を入れると動く。空なら何も送らない。招待リンクの部屋番号は送らない。
    自分のアクセスを除くには、その端末で一度 ?nocount=1 を付けて開く（戻すときは ?nocount=0） */
-const GA='';let gaOn=false;
+const GA='G-N5FME81988';let gaOn=false;
 (()=>{let no=null;try{const q=new URLSearchParams(location.search).get('nocount');if(q==='1')localStorage.setItem('tm-nocount','1');if(q==='0')localStorage.removeItem('tm-nocount');no=localStorage.getItem('tm-nocount')}catch(e){}
-if(!GA||no||location.protocol!=='https:')return;gaOn=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
-gtag('config',GA,{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
+if(!GA||no||location.protocol!=='https:')return;gaOn=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};/* 欧州では同意なしにCookieを使わない。広告用の利用はどこでも切る */
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+const cut=u=>u.split(/[?#]/)[0],loc={page_location:cut(location.href),page_referrer:cut(document.referrer)};gtag('js',new Date());gtag('set',loc);
+gtag('config',GA,{...loc,allow_google_signals:false,allow_ad_personalization_signals:false});
 const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s)})();
 function track(ev,x){const d={...x,ui_lang:LANG};(window.__track=window.__track||[]).push([ev,d]);if(window.__track.length>50)window.__track.shift();if(gaOn)gtag('event',ev,d)}
 const gmode=()=>ON?'online':S.cpu?'solo':'near',ginfo=()=>({game:S.g,play_mode:gmode(),...(S.cpu?{level:['easy','normal','hard'][S.cpu.lv]}:{})});
