@@ -10,6 +10,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="description" content="ちゃぶ台を囲むみたいに遊べる、無料のゲーム詰め合わせ。1台を挟んで、離れた友達と、1人でコンピュータと。リバーシ、将棋、チェス、五目並べなど。登録不要。">
+<link rel="canonical" href="https://96sjhn9dcs-crypto.github.io/taimen-games/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ちゃぶあそび"><meta property="og:title" content="ちゃぶあそび｜無料で遊べる2人用ゲーム集"><meta property="og:description" content="1台を挟んで、離れた友達と、1人でコンピュータと。登録なしで遊べます。"><meta property="og:url" content="https://96sjhn9dcs-crypto.github.io/taimen-games/"><meta property="og:image" content="https://96sjhn9dcs-crypto.github.io/taimen-games/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3a2618">
 <meta name="apple-mobile-web-app-title" content="ちゃぶあそび">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -85,6 +87,7 @@ button.card{font:inherit;text-align:left;cursor:pointer}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .mode{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:24px;text-decoration:none;color:#2a0f05;transition:transform .2s}
 .mode:hover{transform:translateY(-3px)}
+.foot{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:28px;font-size:15px}.foot a{color:var(--soft);padding:10px 0}
 .mode.solo{background:#6cc795;color:#0f2a1c}.opts{display:grid;gap:10px;margin:0 0 22px}.opts div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.opts span{min-width:4.2em;font-weight:700}.opts .hb{min-height:44px;padding:0 12px;font-size:15px}
 .pl .cpn{color:var(--soft);font-size:13px}
 .mode.near{background:#ff7a52}.mode.far{background:#e2b77a}
@@ -657,10 +660,11 @@ chinchiro:`<div style="display:flex;gap:6px;transform:scale(.7)">${sdie(1,{red:1
 yacht:`<div style="display:flex;gap:4px;transform:scale(.42)">${sdie(5)}${sdie(5)}${sdie(5)}${sdie(5)}${sdie(5)}</div>`};
 const DESC={reversi:'白黒の石を挟んでひっくり返す',shogi:'持ち駒も使える日本の将棋',chess:'キャスリングも昇格もあり',gomoku:'先に5つ並べた方の勝ち',hasami:'相手の駒をはさんで取る',mancala:'石を配って、ゴールに集める',chinchiro:'3つのサイコロで役を競う',yacht:'5つのサイコロで役を作る'};
 const LIST=m=>`<div class="cards">${Object.keys(GAMES).map(k=>m==='far'||m==='pick'?`<button class="card" ${m==='pick'?`data-e="pick" data-g`:'data-far'}="${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${DESC[k]}</small></button>`:`<a class="card" href="#${m==='solo'?'solo-':''}${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${DESC[k]}</small></a>`).join('')}${m==='far'?`<button class="card" data-dfnew="1"><div class="art"><span class="cardart"><i>♠\uFE0E</i><i class="r">♥\uFE0E</i></span></div><b>大富豪</b><small>3〜6人で遊べるトランプ</small></button>`:''}</div>`;
+const FOOT=()=>{const u=LANG==='en'?'en/':'';return`<nav class="foot" aria-label="案内"><a href="${u}howto/mancala/">マンカラの遊び方</a><a href="${u}howto/yacht/">ヨットの遊び方</a><a href="${u}privacy/">プライバシー</a></nav>`};
 const HOME=m=>!m?`<h2>だれと遊ぶ？</h2><p class="lead">スマホ1台を囲んで遊ぶことも、離れた友達とそれぞれのスマホで対戦することも、1人で遊ぶこともできます。</p>
 <div class="modes"><a class="mode near" href="#near"><span class="mart"><img src="icon-192.png" alt=""></span><b>すぐそばの友達と</b><small>1台のスマホやタブレットを2人の間に置いて遊ぶ</small></a>
 <a class="mode far" href="#far"><span class="mart"><span class="ph1"></span><span class="wave"></span><span class="ph1 b"></span></span><b>遠くの友達と</b><small>招待リンクを送って、それぞれのスマホで対戦する</small></a>
-<a class="mode solo" href="#solo"><span class="mart"><svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true"><path d="M60 16V6" stroke="#0f2a1c" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="6" r="6" fill="#ff7a52"/><rect x="26" y="16" width="68" height="54" rx="16" fill="#0f2a1c"/><rect x="34" y="25" width="52" height="36" rx="9" fill="#bff0d2"/><circle cx="49" cy="41" r="5" fill="#0f2a1c"/><circle cx="71" cy="41" r="5" fill="#0f2a1c"/><path d="M52 51q8 6 16 0" stroke="#0f2a1c" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="82" rx="54" ry="10" fill="#a56c38"/><ellipse cx="60" cy="79" rx="54" ry="10" fill="#e2b77a"/><ellipse cx="44" cy="77" rx="8" ry="4" fill="#1c1410"/><ellipse cx="68" cy="79" rx="8" ry="4" fill="#fff"/></svg></span><b>コンピュータと</b><small>1人で遊ぶ。強さは3段階</small></a></div>`
+<a class="mode solo" href="#solo"><span class="mart"><svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true"><path d="M60 16V6" stroke="#0f2a1c" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="6" r="6" fill="#ff7a52"/><rect x="26" y="16" width="68" height="54" rx="16" fill="#0f2a1c"/><rect x="34" y="25" width="52" height="36" rx="9" fill="#bff0d2"/><circle cx="49" cy="41" r="5" fill="#0f2a1c"/><circle cx="71" cy="41" r="5" fill="#0f2a1c"/><path d="M52 51q8 6 16 0" stroke="#0f2a1c" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="82" rx="54" ry="10" fill="#a56c38"/><ellipse cx="60" cy="79" rx="54" ry="10" fill="#e2b77a"/><ellipse cx="44" cy="77" rx="8" ry="4" fill="#1c1410"/><ellipse cx="68" cy="79" rx="8" ry="4" fill="#fff"/></svg></span><b>コンピュータと</b><small>1人で遊ぶ。強さは3段階</small></a></div>${FOOT()}`
 :m==='solo'?`<h2>コンピュータと</h2><p class="lead">強さと順番を選んでから、ゲームを選んでください。</p>
 <div class="opts"><div role="group" aria-label="強さ"><span>強さ</span>${LVN.map((t,i)=>`<button class="hb" data-e="lv" data-n="${i}" aria-pressed="${(S.lv??1)===i}">${t}</button>`).join('')}</div>
 <div role="group" aria-label="順番"><span>あなたは</span>${['先手','後手'].map((t,i)=>`<button class="hb" data-e="first" data-n="${i}" aria-pressed="${(S.first||0)===i}">${t}</button>`).join('')}</div></div>${LIST('solo')}<p class="note">チンチロは運だけの勝負なので、強さは関係ありません。もう一度対戦すると、先手と後手が入れ替わります。</p>`
@@ -706,7 +710,7 @@ const result=()=>S.g&&S.st&&S.st.over?RES[S.g](S.st):null;
 let resKey='',resT=[];
 function clearBands(){resT.forEach(clearTimeout);resT=[];document.querySelectorAll('.rb').forEach(x=>x.remove())}
 function showBands(){const r=result();if(!r){resKey='';clearBands();return}
-const key=S.g+'|'+JSON.stringify(S.st);if(key===resKey)return;resKey=key;clearBands();
+const key=S.g+'|'+JSON.stringify(S.st);if(key===resKey)return;resKey=key;clearBands();if(!ON||ON.seat===0)track('game_end',{...ginfo(),result:r.w<0?'draw':S.cpu?(r.w===S.cpu.seat?'win':'lose'):r.w===0?'first':'second'});
 const mk=(p,cls)=>{const e=document.createElement('div'),b=document.createElement('b'),t=document.createElement('small'),k=r.w<0?'draw':p===null||r.w===p?'win':'lose';
 e.className='rb '+k+cls;e.setAttribute('role','status');b.textContent=r.w<0?'引き分け':p===null?NM[S.g][r.w]+'の勝ち！':k==='win'?'あなたの勝ち！':'あなたの負け…';t.textContent=r.why(p===null?Math.max(r.w,0):p);
 e.append(b,t);e.addEventListener('click',()=>e.remove());document.body.appendChild(e)};
@@ -763,6 +767,17 @@ else if(a==='close'){PK=false;RV=null;render();scrollTo(0,0)}
 else if(a==='go'&&RV){const id=t.id;RV.i=+t.dataset.j;render();if(id&&$(id)&&!$(id).disabled)$(id).focus({preventScroll:true})}
 else if(a==='copy'&&RV){const x=tr(GAMES[RV.g].name+'の棋譜')+'\n'+RV.L.map((l,j)=>`${j+RV.zero}. ${tr(l)}`).join('\n');try{await navigator.clipboard.writeText(x);t.textContent='コピーしました'}catch(e){t.textContent='コピーできませんでした'}}}
 
+/* ---------- アクセス計測 ----------
+   GA に測定ID（G-で始まる）を入れると動く。空なら何も送らない。招待リンクの部屋番号は送らない。
+   自分のアクセスを除くには、その端末で一度 ?nocount=1 を付けて開く（戻すときは ?nocount=0） */
+const GA='';let gaOn=false;
+(()=>{let no=null;try{const q=new URLSearchParams(location.search).get('nocount');if(q==='1')localStorage.setItem('tm-nocount','1');if(q==='0')localStorage.removeItem('tm-nocount');no=localStorage.getItem('tm-nocount')}catch(e){}
+if(!GA||no||location.protocol!=='https:')return;gaOn=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());
+gtag('config',GA,{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
+const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.appendChild(s)})();
+function track(ev,x){const d={...x,ui_lang:LANG};(window.__track=window.__track||[]).push([ev,d]);if(window.__track.length>50)window.__track.shift();if(gaOn)gtag('event',ev,d)}
+const gmode=()=>ON?'online':S.cpu?'solo':'near',ginfo=()=>({game:S.g,play_mode:gmode(),...(S.cpu?{level:['easy','normal','hard'][S.cpu.lv]}:{})});
+
 /* ---------- コンピュータ対戦の進行 ---------- */
 const LVN=['よわい','ふつう','つよい'];
 /* 自分の席：オンラインとコンピュータ戦では決まっている。対面なら null */
@@ -785,7 +800,7 @@ r.hold.forEach((v,i)=>{if(!!v!==!!s.held[i])s.held[i]=v?1:0});cpBusy=JSON.string
 const t0=Date.now(),wait=g==='mancala'&&s.sow.length?500+s.sow.length*110:650;
 later(120,()=>cpAsk(g,JSON.parse(key),S.cpu.lv).then(A=>{if(!ok())return;later(Math.max(0,wait-(Date.now()-t0)),()=>A.forEach(([a,v],i)=>doAct(a,String(v),i<A.length-1)))}))}
 /* 1操作を実行して記録・描画する。人もコンピュータもここを通る */
-function doAct(a,v,quiet){const g=GAMES[S.g],snap=JSON.stringify(S.st),r=g.act(S.st,a,v);record(JSON.parse(snap),a,v,r);if(r==='move'&&!ON){S.h.push(snap);if(S.h.length>300)S.h.shift()}if(r==='spin')snd('rattle');if(r==='stop')snd('tick');
+function doAct(a,v,quiet){const g=GAMES[S.g],snap=JSON.stringify(S.st),r=g.act(S.st,a,v);const k0=S.st.k&&S.st.k.length;record(JSON.parse(snap),a,v,r);if(k0===0&&S.st.k&&S.st.k.length===1)track('game_start',ginfo());if(r==='move'&&!ON){S.h.push(snap);if(S.h.length>300)S.h.shift()}if(r==='spin')snd('rattle');if(r==='stop')snd('tick');
 if(ON){const strip=o=>JSON.stringify({...o,sel:0,promo:0});if(strip(S.st)!==strip(JSON.parse(snap))&&!(r==='stop'&&S.st.spin&&S.st.spin.length))pub()}if(!quiet)render()}
 
 /* ---------- オンライン対戦 ---------- */
@@ -978,9 +993,9 @@ if(t.dataset.rule){return true}
 const a=t.dataset.df,P=DF.P;
 if(a==='join')dfJoin();
 else if(a==='invite')showInv();
-else if(a==='start'&&DF.host){const list=Object.entries(DF.players).filter(([k,v])=>v&&v.name&&v.on!==false).sort((x,y)=>x[1].t-y[1].t).slice(0,6).map(x=>x[0]);if(list.length<3)return true;
+else if(a==='start'&&DF.host){const list=Object.entries(DF.players).filter(([k,v])=>v&&v.name&&v.on!==false).sort((x,y)=>x[1].t-y[1].t).slice(0,6).map(x=>x[0]);if(list.length<3)return true;track('game_start',{game:'daifugo',play_mode:'online'});
 P.order=list;P.round=0;P.prev=null;P.scores={};P.titles={};P.log=[];DF.HD={};dfDeal(P,DF.HD,dfNames());dfWrite()}
-else if(a==='next'&&DF.host&&P.phase==='end'){dfDeal(P,DF.HD,dfNames());dfWrite()}
+else if(a==='next'&&DF.host&&P.phase==='end'){track('game_start',{game:'daifugo',play_mode:'online'});dfDeal(P,DF.HD,dfNames());dfWrite()}
 else if(a==='lobby'&&DF.host){P.phase='lobby';P.order=[];P.prev=null;P.scores={};P.titles={};DF.HD={};dfWrite()}
 else if(a==='play')dfAct({t:'play',cs:DF.sel.slice()});
 else if(a==='pass')dfAct({t:'pass'});
@@ -1034,7 +1049,7 @@ try{const d=JSON.parse(localStorage.getItem('taimen'));if(d&&d.saved)S=d}catch(e
    画面は日本語で組み立て、表示の直前に文字だけを英訳する。
    新しい文言を足したら EN（そのままの文）か ENP（数字や名前が入る文）にも足す。 */
 const JP=/[ぁ-んァ-ヶ一-龥々：（）！・]/;
-const EN={'ちゃぶあそび':'Chabu Asobi','トップ':'Home','← 戻る':'← Back','退出':'Leave','招待リンク':'Invite link','向かい合わせ':'Face to face','音':'Sound','待った':'Undo','最初から':'Restart','本当に？':'Sure?',
+const EN={'ちゃぶあそび':'Chabu Asobi','トップ':'Home','マンカラの遊び方':'How to play mancala','ヨットの遊び方':'How to play Yacht','プライバシー':'Privacy','案内':'Site links','← 戻る':'← Back','退出':'Leave','招待リンク':'Invite link','向かい合わせ':'Face to face','音':'Sound','待った':'Undo','最初から':'Restart','本当に？':'Sure?',
 '友達を招待':'Invite a friend','このリンクを送ると、相手は自分のスマホで部屋に入れます。あなたが先手（下側）です。':'Send this link and your friend can join on their own phone. You play first (bottom side).','このリンクをLINEなどで送ると、みんな自分のスマホで部屋に入れます（3〜6人）。':'Send this link and everyone can join on their own phone (3–6 players).','LINEなどで送る':'Send','コピー':'Copy','閉じる':'Close','コピーしました':'Copied','コピーできませんでした':'Could not copy','コピーしました。LINEなどに貼り付けて送ってください':'Copied. Paste it into a message to send','リンクを長押ししてコピーしてください':'Press and hold the link to copy it',
 'リバーシ':'Reversi','将棋':'Shogi','チェス':'Chess','五目並べ':'Gomoku','はさみ将棋':'Hasami Shogi','マンカラ':'Mancala','チンチロ':'Chinchiro','ヨット':'Yacht','大富豪':'Daifugo',
 '白黒の石を挟んでひっくり返す':'Trap and flip the discs','持ち駒も使える日本の将棋':'Japanese chess with piece drops','キャスリングも昇格もあり':'With castling and promotion','先に5つ並べた方の勝ち':'First to five in a row wins','相手の駒をはさんで取る':'Sandwich pieces to capture','石を配って、ゴールに集める':'Sow stones and fill your store','3つのサイコロで役を競う':'Three-dice showdown','5つのサイコロで役を作る':'Make hands with five dice','3〜6人で遊べるトランプ':'Card game for 3–6 players',
@@ -1092,7 +1107,7 @@ function trTree(x){if(LANG!=='en')return;if(x.nodeType===3){trText(x);return}if(
 function setLang(l){LANG=l;document.documentElement.lang=l;$('lang').textContent=l==='en'?'日本語':'English';$('lang').lang=l==='en'?'ja':'en';document.title=tr('ちゃぶあそび')+(l==='en'?': free two-player games':'');
 if(l==='en')trTree(document.body);else{const w=document.createTreeWalker(document.body,5);while(w.nextNode()){const n=w.currentNode,o=trOrg.get(n);if(!o)continue;if(n.nodeType===3){if(n.data===o[1])n.data=o[0]}else if(n.getAttribute('aria-label')===o[1])n.setAttribute('aria-label',o[0])}}}
 new MutationObserver(L=>{if(LANG==='en')for(const m of L){if(m.type==='characterData')trText(m.target);else m.addedNodes.forEach(trTree)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
-$('lang').addEventListener('click',()=>{const l=LANG==='en'?'ja':'en';try{localStorage.setItem(LKEY,l)}catch(e){}setLang(l)});
+$('lang').addEventListener('click',()=>{const l=LANG==='en'?'ja':'en';try{localStorage.setItem(LKEY,l)}catch(e){}setLang(l);if(!S.g&&!DF&&!ON)render()});
 setLang(LANG);
 
 start();
