@@ -3,7 +3,7 @@
 使い方: python3 tools/build.py
 ドメインやGoogleアナリティクスを変えるときは、下の2行と index.html の GA を直す。"""
 import json,math,os
-BASE='https://96sjhn9dcs-crypto.github.io/taimen-games/'
+BASE='https://chabuasobi.com/'
 GA='G-N5FME81988'  # 例: 'G-XXXXXXXXXX'。空なら計測しない
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS=''':root{--bg:#3a2618;--bg2:#4a3120;--ink:#f6efe2;--soft:#d8c9b3;--acc:#ff7a52;--wood:#e2b77a;--felt:#1f7a4d;color-scheme:dark}

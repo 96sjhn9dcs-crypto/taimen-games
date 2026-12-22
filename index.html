@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="description" content="ちゃぶ台を囲むみたいに遊べる、無料のゲーム詰め合わせ。1台を挟んで、離れた友達と、1人でコンピュータと。リバーシ、将棋、チェス、五目並べなど。登録不要。">
-<link rel="canonical" href="https://96sjhn9dcs-crypto.github.io/taimen-games/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="ちゃぶあそび"><meta property="og:title" content="ちゃぶあそび｜無料で遊べる2人用ゲーム集"><meta property="og:description" content="1台を挟んで、離れた友達と、1人でコンピュータと。登録なしで遊べます。"><meta property="og:url" content="https://96sjhn9dcs-crypto.github.io/taimen-games/"><meta property="og:image" content="https://96sjhn9dcs-crypto.github.io/taimen-games/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://chabuasobi.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ちゃぶあそび"><meta property="og:title" content="ちゃぶあそび｜無料で遊べる2人用ゲーム集"><meta property="og:description" content="1台を挟んで、離れた友達と、1人でコンピュータと。登録なしで遊べます。"><meta property="og:url" content="https://chabuasobi.com/"><meta property="og:image" content="https://chabuasobi.com/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3a2618">
 <meta name="apple-mobile-web-app-title" content="ちゃぶあそび">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -323,6 +323,20 @@ body.guest .mb{transform:rotate(180deg)}
 .tosenbo .bd.wm .sq{pointer-events:none}.qx{border:0;background:none;padding:0;margin:-14px;z-index:3;cursor:pointer;display:grid;place-items:center}.qx::after{content:"";width:12px;height:12px;border-radius:50%;background:#ffe9a8;box-shadow:0 1px 3px #0008}.qx.on::after{background:#ff7a52}.review .qx{display:none}
 </style>
 <style>
+.hsg{display:grid;gap:6px;grid-template-columns:repeat(var(--c,3),minmax(0,1fr))}.hsg.n1{--c:1;max-width:220px;margin:auto}.hsg.n2,.hsg.n4{--c:2}.hsg.n5{--c:6}.hsg.n5 .hs{grid-column:span 2}.hsg.n5 .hs:nth-child(n+4){grid-column:span 3}
+.play.holdem:has(.hsg) .pl.top{padding:6px;background:none;box-shadow:none}
+.hs{position:relative;background:var(--bg2);border-radius:14px;padding:6px 8px;display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-items:center;box-shadow:inset 0 0 0 2px transparent}.hs.now{box-shadow:0 0 0 3px var(--acc)}.hs.wn{box-shadow:0 0 0 3px #ffd27a}
+.hsn{grid-column:1/-1;display:flex;align-items:center;gap:5px;font-size:15px;line-height:1.3;white-space:nowrap}.hs>.dl{position:absolute;left:-4px;top:-5px;padding:0 6px;box-shadow:0 1px 3px #0008;line-height:1.5}.hs i[class^=c],.who i{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid #fff}
+i.c0{background:#4fae6d}i.c1{background:#f0a23d}i.c2{background:#e2603d}i.c3{background:#9b7b5c}i.c4{background:#7f8df0}
+.hsc{display:flex;gap:3px;height:38px;align-items:center;min-width:55px}.hsc .crd{width:26px;height:38px;border-radius:5px;font-size:14px;animation:none}.hsc .crd i{font-size:13px}.hsc .crd.bk{border-width:2px}.hsc small{color:var(--soft)}
+.hsv{font-weight:900;font-size:16px;margin-left:auto}.hsa{display:grid;justify-items:end;align-content:center;gap:1px;white-space:nowrap;line-height:1.25}.hsa small{font-size:12.5px;color:var(--soft)}.hsa b{background:var(--wood);color:#2a1408;border-radius:99px;padding:0 8px;font-size:14px}.hs.now .hsa small{color:var(--ink);font-weight:700}
+.hsg:is(.n3,.n5) .hsn{font-size:14px;gap:4px}.hsg:is(.n3,.n5) .hsv{font-size:14.5px}.hsg:is(.n3,.n5) .hsn i{width:11px;height:11px}.hs.wn .hsa .hh{color:#ffd27a;font-weight:700}.hsg:is(.n3,.n5) .hs{padding:6px 7px;column-gap:4px}.hsa .hh{white-space:normal;text-align:right;font-size:11.5px;line-height:1.15;color:var(--ink);word-break:break-all}.hsc:has(+.hsa .hh) .crd+.crd{margin-left:-9px}.hsc:has(+.hsa .hh){min-width:44px}
+.hs.fd .hsn,.hs.fd .hsa,.hole.fd .crd{opacity:.55}.hs.ko{opacity:.45}
+.hmw{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center}.hmw li{display:flex;gap:8px;align-items:baseline}.hmw b{color:#ffd27a;font-size:17px}.hmw em{font-style:normal;font-weight:900}
+.holdem:has(.hsg) .felt{padding:6px 10px 10px}.holdem:has(.hsg) .potl{margin-bottom:2px;line-height:1.3}.play.holdem:has(.hsg){gap:6px}.holdem:has(.hsg) .mid{gap:6px}.holdem:has(.hsg) .bdc{min-height:56px}.holdem:has(.hsg) :is(.bdc,.hole) .crd{height:56px;width:42px;font-size:19px}.holdem:has(.hsg) .hole{min-height:56px;margin-top:4px}.holdem:has(.hsg) .pl .st{margin-top:2px}.holdem:has(.hsg) .bot .row{margin-top:8px}
+.lvs.five{grid-template-columns:repeat(5,minmax(0,1fr))}.who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}.who li{display:flex;align-items:center;gap:7px;white-space:nowrap}.who span{color:var(--soft);font-size:14px}
+</style>
+<style>
 .setup{max-width:460px;margin:0 auto}.setup .art{height:130px;border-radius:24px;margin-bottom:18px}.setup h2{font-size:32px;margin:0 0 4px}.setup h3{font-size:17px;margin:22px 0 10px}
 .lvs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.lvs button,.fst button{min-height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.22);background:var(--bg2);font-size:20px;font-weight:900;cursor:pointer;padding:0}.fst button{font-size:17px}
 .lvs [aria-pressed=true],.fst [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#2a0f05}.lvt{margin:10px 0 0;display:flex;gap:10px;align-items:baseline;font-size:17px}.lvt b{color:var(--wood)}.fst{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -618,8 +632,8 @@ function pkShow(s){const v=[0,1].map(p=>pkEval([...s.hole[p],...s.bd]));pkEnd(s,
 function pkRaises(s,p){const o=1-p,cap=Math.min(s.bet[p]+s.ch[p],s.bet[o]+s.ch[o]);if(cap<=s.bet[o])return[];const lo=Math.min(cap,s.bet[o]+s.minr),P=s.pot+s.bet[o]*2,rd=x=>Math.min(cap,Math.max(lo,Math.round((s.bet[o]+x)/10)*10));
 const o2=[['min',lo],['half',rd(P/2)],['pot',rd(P)],['all',cap]],seen=new Set();return o2.reverse().filter(([,v])=>!seen.has(v)&&seen.add(v)).reverse()}
 const HD={name:'テキサスホールデム',noUndo:1,
-init(){const s={ch:[PCH,PCH],b:0,hand:0,over:false};pkDeal(s);return s},
-view(s){const pan=p=>{const o=1-p,on=!s.over&&!s.done&&s.turn===p,call=Math.min(s.bet[o]-s.bet[p],s.ch[p]),e=eye(p),sd=s.res&&s.res.v,open=e==='all'||sd,hn=s.bd.length>2?pkName(pkEval([...s.hole[p],...s.bd])):'';
+init(){if(S.cpu&&!ON)return hmInit(hmN()+1);const s={ch:[PCH,PCH],b:0,hand:0,over:false};pkDeal(s);return s},
+view(s){if(s.m)return hmView(s);const pan=p=>{const o=1-p,on=!s.over&&!s.done&&s.turn===p,call=Math.min(s.bet[o]-s.bet[p],s.ch[p]),e=eye(p),sd=s.res&&s.res.v,open=e==='all'||sd,hn=s.bd.length>2?pkName(pkEval([...s.hole[p],...s.bd])):'';
 let st;if(s.over){const w=s.ch[p]-s.ch[o];st=w>0?'あなたの勝ち！':w<0?'あなたの負け…':'引き分け'}else if(s.done){const r=s.res;st=r.w<0?`引き分け。チップを分けました`:sd?(r.w===p?`${pkName(r.v[p])}で勝ち！　+${r.pot}`:`${pkName(r.v[p])}で負け`):r.w===p?`相手が降りました　+${r.pot}`:'フォールドしました'}
 else st=on?(call>0?`あなたの番です。続けるには ${call}`:'あなたの番です'):'相手の番です';
 const cards=open?s.hole[p].map(crd).join(''):e==='peek'?`<button class="peek" data-peek="1" aria-label="押している間だけカードを見る"><span class="pkf">${s.hole[p].map(crd).join('')}${hn?`<span class="hn">${hn}</span>`:''}</span><span class="pkb">${crd()}${crd()}</span></button>`:crd()+crd();
@@ -629,11 +643,61 @@ return{on,html:`<div class="ph"><b>プレイヤー${p+1}</b>${s.b===p?'<span cla
 ${on?`<div class="row"><button class="btn alt" data-a="fold">フォールド</button><button class="btn" data-a="call">${call>0?`コール ${call}`:'チェック'}</button></div>${R.length?`<div class="row rz">${R.map(([k,v])=>`<button class="btn alt sm" data-a="raise" data-v="${v}"><small>${LB[k]}</small><b>${v}</b></button>`).join('')}</div>`:''}`:''}`}};
 const bd=[0,1,2,3,4].map(i=>s.bd[i]?crd(s.bd[i],i<3?i:0):'<span class="crd em"></span>').join('');
 return{top:pan(1),bot:pan(0),mid:`<div class="felt"><p class="potl">ポット <b>${s.done?s.res.pot:s.pot+s.bet[0]+s.bet[1]}</b></p><div class="bdc">${bd}</div></div>${s.done&&!s.over?'<button class="btn" data-a="next">次のハンドへ</button>':''}<p class="st" style="text-align:center;margin:0">${s.hand} / ${PMAX} ハンド　ブラインド ${pkBB(s.hand)/2}・${pkBB(s.hand)}</p>`}},
-act(s,a,v){if(s.over)return;if(a==='next'&&s.done){s.b=1-s.b;pkDeal(s);return}if(s.done)return;const p=s.turn,o=1-p;
+act(s,a,v){if(s.m)return hmAct(s,a,v);if(s.over)return;if(a==='next'&&s.done){s.b=1-s.b;pkDeal(s);return}if(s.done)return;const p=s.turn,o=1-p;
 if(a==='fold'){s.la[p]='フォールド';pkEnd(s,o);return}
 if(a==='call'){const x=s.bet[o]-s.bet[p];s.la[p]=x>0?'コール':'チェック';pkPut(s,p,Math.max(0,x));s.acted[p]=1;s.turn=o;pkGo(s);return}
 if(a==='raise'){v=+v;const R=pkRaises(s,p);if(!R.length||!(v>=R[0][1]&&v<=R[R.length-1][1]))return;const d=v-s.bet[o];if(d>=s.minr)s.minr=d;s.la[p]=s.bet[o]?'レイズ':'ベット';pkPut(s,p,v-s.bet[p]);if(!s.ch[p])s.la[p]='オールイン';s.acted[p]=1;s.acted[o]=0;s.turn=o;pkGo(s)}}};
 HD.seat=s=>s.turn;
+
+/* ---------- テキサスホールデム（コンピュータ戦・2〜6人） ----------
+   席0が人、1以降がコンピュータ。tot はそのハンドで出した合計で、サイドポットの計算に使う */
+const HMC=['カメ','トラ','キツネ','イヌ','サル'],HMS=['慎重','強気','はったり好き','よくコール','気まぐれ'];
+const hmName=(s,p)=>p?HMC[s.who[p]]:'あなた',hmIn=(s,p)=>!s.fold[p]&&!s.out[p],hmNext=(s,p,f)=>{for(let i=1;i<=s.n;i++){const q=(p+i)%s.n;if(f(q))return q}return-1};
+const hmSeats=s=>s.ch.map((_,i)=>i),hmLive=s=>hmSeats(s).filter(p=>hmIn(s,p)),hmAll=s=>s.pot+s.bet.reduce((a,b)=>a+b,0);
+function hmInit(n){const w=[0,1,2,3,4];for(let i=4;i;i--){const j=Math.floor(Math.random()*(i+1));[w[i],w[j]]=[w[j],w[i]]}
+const s={m:1,n,who:[-1,...w.slice(0,n-1)],ch:Array(n).fill(PCH),out:Array(n).fill(0),b:Math.floor(Math.random()*n),hand:0,over:false};hmDeal(s);return s}
+function hmPut(s,p,x){x=Math.max(0,Math.min(x,s.ch[p]));s.ch[p]-=x;s.bet[p]+=x;s.tot[p]+=x}
+function hmDeal(s){s.hand++;const z=v=>Array(s.n).fill(v),bb=pkBB(s.hand);s.out=s.ch.map(c=>c?0:1);const on=q=>!s.out[q];s.b=hmNext(s,s.b,on);
+Object.assign(s,{done:false,bd:[],hole:s.ch.map(()=>[]),street:0,bet:z(0),tot:z(0),pot:0,acted:z(0),fold:z(0),la:z(''),cur:bb,minr:bb,res:null,skip:0});
+for(let i=0;i<2;i++)for(const p of hmSeats(s))if(on(p))s.hole[p].push(draw1([...s.hole.flat()]));
+const sb=hmLive(s).length===2?s.b:hmNext(s,s.b,on),bg=hmNext(s,sb,on);hmPut(s,sb,bb/2);hmPut(s,bg,bb);hmGo(s,bg)}
+/* from の次から、まだ決めていない人を探す。いなければ次のカードか勝負へ進む */
+function hmGo(s,from){for(;;){const L=hmLive(s);if(L.length===1)return hmEnd(s);
+const can=L.filter(p=>s.ch[p]>0),mx=p=>Math.max(...hmSeats(s).filter(q=>q!==p&&hmIn(s,q)).map(q=>s.bet[q]));
+const p=hmNext(s,from,q=>can.includes(q)&&(s.bet[q]<s.cur||!s.acted[q])&&!(can.length===1&&s.bet[q]>=mx(q)));if(p>=0){s.turn=p;return}
+s.pot=hmAll(s);s.bet=s.bet.map(()=>0);if(s.street===3)return hmEnd(s);
+s.street++;for(let i=s.street===1?3:1;i;i--)s.bd.push(draw1([...s.hole.flat(),...s.bd]));s.acted=s.acted.map(()=>0);s.cur=0;s.minr=pkBB(s.hand);
+s.la=s.la.map((t,q)=>s.fold[q]||(!s.ch[q]&&!s.out[q])?t:'');from=s.b}}
+/* 出した額の段ごとにポットを分ける。だれも受けていない分は、先に本人へ返す */
+function hmPots(s){const L=hmLive(s),t=s.tot.slice(),o=t.map((x,i)=>[x,i]).sort((a,b)=>b[0]-a[0]),bk=o[0][0]-o[1][0];t[o[0][1]]-=bk;
+const P=[];let pr=0;for(const v of[...new Set(L.map(p=>t[p]))].sort((a,b)=>a-b)){const a=t.reduce((q,x)=>q+Math.max(0,Math.min(x,v)-pr),0),e=L.filter(p=>t[p]>=v);if(a>0)P.push({a,e});pr=v}
+const rest=t.reduce((q,x)=>q+Math.max(0,x-pr),0);if(rest)P[P.length-1].a+=rest;return{P,back:[o[0][1],bk]}}
+function hmEnd(s){const L=hmLive(s),{P,back}=hmPots(s),v=s.ch.map((_,p)=>L.length>1&&L.includes(p)?pkEval([...s.hole[p],...s.bd]):null),gain=s.ch.map(()=>0);
+for(const q of P){const m=Math.max(...q.e.map(p=>v[p]||0));q.w=q.e.filter(p=>(v[p]||0)===m).sort((a,b)=>(a-s.b-1+s.n)%s.n-(b-s.b-1+s.n)%s.n);const f=Math.floor(q.a/q.w.length);q.w.forEach((p,i)=>gain[p]+=f+(i<q.a%q.w.length?1:0))}
+s.ch=s.ch.map((c,i)=>c+gain[i]+(i===back[0]?back[1]:0));s.pot=0;s.bet=s.bet.map(()=>0);s.res={v:L.length>1?v:null,gain,pot:P.reduce((a,q)=>a+q.a,0)};s.done=true;
+if(!s.ch[0]||s.ch.filter(c=>c>0).length===1||s.hand>=PMAX)s.over=true}
+/* 選べる賭け額。最低額に足りないオールインの後は、もう賭け終えた人は上げられない */
+function hmRaises(s,p){if(s.acted[p])return[];const cap=Math.min(s.bet[p]+s.ch[p],Math.max(...hmLive(s).filter(q=>q!==p).map(q=>s.bet[q]+s.ch[q])));if(cap<=s.cur)return[];
+const lo=Math.min(cap,s.cur+s.minr),P=hmAll(s)+s.cur-s.bet[p],rd=x=>Math.min(cap,Math.max(lo,Math.round((s.cur+x)/10)*10)),seen=new Set();
+return[['min',lo],['half',rd(P/2)],['pot',rd(P)],['all',cap]].reverse().filter(([,v])=>!seen.has(v)&&seen.add(v)).reverse()}
+const hmRank=s=>1+s.ch.filter(c=>c>s.ch[0]).length;
+function hmAct(s,a,v){if(s.over)return;if(a==='next'&&s.done){hmDeal(s);return}if(s.done)return;const p=s.turn;
+if(a==='fold'){s.fold[p]=1;s.la[p]='フォールド'}
+else if(a==='call'){const x=s.cur-s.bet[p];s.la[p]=x>0?'コール':'チェック';hmPut(s,p,x);if(!s.ch[p])s.la[p]='オールイン'}
+else if(a==='raise'){v=+v;const R=hmRaises(s,p);if(!R.length||!(v>=R[0][1]&&v<=R[R.length-1][1]))return;const d=v-s.cur;s.la[p]=s.cur?'レイズ':'ベット';
+if(d>=s.minr){s.minr=d;s.acted=s.acted.map(()=>0)}s.cur=v;hmPut(s,p,v-s.bet[p]);if(!s.ch[p])s.la[p]='オールイン'}
+else return;s.acted[p]=1;hmGo(s,p)}
+function hmView(s){const rv=eye(1)==='all',sd=s.res&&s.res.v,r=s.res,on=!s.over&&!s.done&&s.turn===0;
+const seat=p=>{const me=!s.done&&!s.over&&s.turn===p,op=s.hole[p].length&&(rv||(sd&&!s.fold[p])),win=s.done&&r.gain[p]>0;
+return`<div class="hs${me?' now':''}${s.fold[p]&&!rv?' fd':''}${s.out[p]?' ko':''}${win?' wn':''}"><div class="hsn"><i class="c${s.who[p]}" aria-hidden="true"></i><b>${hmName(s,p)}</b><span class="hsv">${s.ch[p]}</span></div>${s.b===p&&!s.out[p]?'<span class="dl" aria-label="ディーラー">D</span>':''}<div class="hsc">${s.out[p]?'<small>脱落</small>':(s.fold[p]&&!rv?'':s.hole[p].map(c=>op?crd(c):crd()).join(''))}</div><span class="hsa">${me?'<small>考え中…</small>':win&&!sd?`<small class="hh">+${r.gain[p]}</small>`:s.done&&sd&&v0(p)?`<small class="hh">${pkName(r.v[p])}</small>`:`${s.la[p]?`<small>${s.la[p]}</small>`:''}${s.bet[p]?`<b>${s.bet[p]}</b>`:''}`}</span></div>`};
+function v0(p){return r.v[p]!==null}
+const call=Math.min(s.cur-s.bet[0],s.ch[0]),hn=s.bd.length>2&&s.hole[0].length?pkName(pkEval([...s.hole[0],...s.bd])):'',R=on?hmRaises(s,0):[],LB={min:s.cur?'レイズ':'ベット',half:'半ポット',pot:'ポット',all:'オールイン'};
+let st;if(s.over){const k=hmRank(s);st=k===1?'あなたの勝ち！':`${k}位でした`}else if(s.done)st=r.gain[0]?(sd?`${pkName(r.v[0])}で勝ち！　+${r.gain[0]}`:`全員が降りました　+${r.gain[0]}`):s.fold[0]?'フォールドしました':`${pkName(r.v[0])}で負け`;
+else st=on?(call>0?`あなたの番です。続けるには ${call}`:'あなたの番です'):s.fold[0]?'フォールドしました':!s.ch[0]?'オールイン中です':`${hmName(s,s.turn)}の番です`;
+const bot=`<div class="ph"><b>あなた</b>${s.b===0?'<span class="dl">ディーラー</span>':''}<span class="n">${s.ch[0]}</span></div><p class="st">${st}</p><div class="hole${s.fold[0]?' fd':''}">${s.hole[0].map(crd).join('')}${hn&&!s.fold[0]?`<span class="hn">${hn}</span>`:''}<span class="bt">${s.la[0]?`<small>${s.la[0]}</small>`:''}${s.bet[0]?`<b>${s.bet[0]}</b>`:''}</span></div>
+${on?`<div class="row"><button class="btn alt" data-a="fold">フォールド</button><button class="btn" data-a="call">${call>0?`コール ${call}`:'チェック'}</button></div>${R.length?`<div class="row rz">${R.map(([k,v])=>`<button class="btn alt sm" data-a="raise" data-v="${v}"><small>${LB[k]}</small><b>${v}</b></button>`).join('')}</div>`:''}`:s.fold[0]&&!s.done&&!s.skip?'<div class="row"><button class="btn alt" data-e="skip">結果まで早送り</button></div>':''}`;
+const w=s.done?hmSeats(s).filter(p=>r.gain[p]>0):[];
+return{raw:1,top:{on:false,html:`<div class="hsg n${s.n-1}">${hmSeats(s).slice(1).map(seat).join('')}</div>`},bot:{on,html:bot},mid:`<div class="felt"><p class="potl">ポット <b>${s.done?r.pot:hmAll(s)}</b></p><div class="bdc">${[0,1,2,3,4].map(i=>s.bd[i]?crd(s.bd[i],i<3?i:0):'<span class="crd em"></span>').join('')}</div></div>${w.length?`<ul class="hmw">${w.map(p=>`<li><b>${hmName(s,p)}</b>${sd?`<span>${pkName(r.v[p])}</span>`:''}<em>+${r.gain[p]}</em></li>`).join('')}</ul>`:''}${s.done&&!s.over?'<button class="btn" data-a="next">次のハンドへ</button>':''}<p class="st" style="text-align:center;margin:0">${s.hand} / ${PMAX} ハンド　ブラインド ${pkBB(s.hand)/2}・${pkBB(s.hand)}</p>`}}
 
 /* ---------- ブラックジャック（2人とも親と勝負し、チップの多い方が勝ち） ---------- */
 const BMAX=10,BCH=100;
@@ -810,7 +874,7 @@ const v0=a=>pick(a)[1];let E=ex(v0);if(s.rolls===1){const E0=E;E=ex(a=>Math.max(
 let bv=pick(s.dice)[1],bm=-1;for(let m=0;m<31;m++){const k=s.dice.filter((_,i)=>m>>i&1).sort().join('');if(E[k]>bv+1e-9){bv=E[k];bm=m}}
 return bm<0?{sc:pick(s.dice)[0]}:{hold:s.dice.map((_,i)=>bm>>i&1)}}
 /* テキサスホールデム：相手の手札は渡されない。残りのカードを何度も配って勝率を見積もる */
-function aiHoldem(s,lvl){const lv=lvl<3?0:lvl<6?1:2,nz=[.6,.4,.26,.16,.08,.03,0][lvl-1];const p=s.turn,o=1-p,my=s.hole[p],rest=DECK.filter(c=>!my.includes(c)&&!s.bd.includes(c)),N=[250,900,2500][lv],need=5-s.bd.length;
+function aiHoldem(s,lvl){if(s.m)return aiHoldemN(s,lvl);const lv=lvl<3?0:lvl<6?1:2,nz=[.6,.4,.26,.16,.08,.03,0][lvl-1];const p=s.turn,o=1-p,my=s.hole[p],rest=DECK.filter(c=>!my.includes(c)&&!s.bd.includes(c)),N=[250,900,2500][lv],need=5-s.bd.length;
 const call=Math.min(s.bet[o]-s.bet[p],s.ch[p]),pot=s.pot+s.bet[0]+s.bet[1],bb=pkBB(s.hand);let w=0,tot=0;
 /* つよい：相手が強く賭けているほど、弱い手札を除いて考える */
 const tight=lv===2&&call>bb?Math.min(.55,.18+.3*call/pot):0,qk=h=>{const a=+h[0].slice(1),b=+h[1].slice(1);return s.bd.length?pkEval([...h,...s.bd])/759375:(a===b?1.2+a/14:(a+b)/28+(h[0][0]===h[1][0]?.06:0)+(Math.abs(a-b)<3?.04:0))};
@@ -826,6 +890,28 @@ const odds=call/(pot+call),mar=lv===0?-.1:lv===1?.02:.015;
 if(R.length&&eq>(lv===0?.88:lv===1?.74:.7)&&r<.8)return eq>.86&&lv?(r<.4?[['raise',R[R.length-1][1]]]:size()):size();
 if(lv===2&&R.length&&r<.04&&call<=bb*2)return size();
 return eq>odds+mar?[['call']]:[['fold']]}
+
+/* 3人以上：残っている相手全員に勝つ割合を見積もり、性格ごとに判断をずらす */
+const HMP=[{t:.06,r:.06,b:.2,z:.4},{t:-.02,r:-.09,b:1.6,z:.8},{t:.01,r:-.02,b:3.2,z:.5},{t:-.06,r:.09,b:.3,z:.4},{t:-.01,r:0,b:1.3,z:.6}];
+function aiHoldemN(s,lvl){const lv=lvl<3?0:lvl<6?1:2,p=s.turn,my=s.hole[p],q0=HMP[s.who[p]]||HMP[4],k=lvl>5?.4:1,call=Math.min(s.cur-s.bet[p],s.ch[p]),bb=pkBB(s.hand),L=hmLive(s).filter(q=>q!==p),m=L.length;
+const lim=s.tot[p]+call,pot=s.tot.reduce((a,x)=>a+Math.min(x,lim),0),R=hmRaises(s,p),r=Math.random();
+const rest=DECK.filter(c=>!my.includes(c)&&!s.bd.includes(c)),need=5-s.bd.length,N=Math.ceil([250,700,1600][lv]/(s.skip?3:1));
+const qk=(x,y)=>{const a=+x.slice(1),b=+y.slice(1);return s.bd.length?pkEval([x,y,...s.bd])/759375:(a===b?1.2+a/14:(a+b)/28+(x[0]===y[0]?.06:0)+(Math.abs(a-b)<3?.04:0))};
+/* つよい：強く賭けた相手は、弱い手札ではないと考える */
+let cut=-1;const hot=L.map(q=>s.bet[q]===s.cur&&s.cur>bb&&/レイズ|ベット|オールイン/.test(s.la[q]));
+if(lv===2&&call>0&&hot.some(Boolean)){const q=[];for(let i=0;i<200;i++){const a=Math.floor(Math.random()*rest.length),b=(a+1+Math.floor(Math.random()*(rest.length-1)))%rest.length;q.push(qk(rest[a],rest[b]))}q.sort((x,y)=>x-y);cut=q[Math.floor(q.length*Math.min(.7,.3+.35*call/pot))]}
+let w=0;for(let i=0;i<N;i++){const d=rest.slice();let e=d.length;const take=()=>{const j=Math.floor(Math.random()*e),c=d[j];d[j]=d[--e];d[e]=c;return c};
+const H=L.map((_,j)=>{let a=take(),b=take();if(cut>=0&&hot[j])for(let t=0;t<8&&qk(a,b)<cut;t++){e+=2;a=take();b=take()}return[a,b]}),bd=s.bd.slice();while(bd.length<5)bd.push(take());
+const x=pkEval([...my,...bd]);let tie=1;for(const h of H){const y=pkEval([...h,...bd]);if(y>x){tie=0;break}if(y===x)tie++}if(tie)w+=1/tie}
+const eq=Math.max(0,w/N+(Math.random()-.5)*[.5,.34,.22,.14,.07,.03,0][lvl-1]/Math.sqrt(m)),g=eq**(1/m);/* g：1対1ならどのくらいの強さか */
+if(Math.random()<[.4,.25,.16,.1,.04,.02,0][lvl-1]){const z=Math.random();if(z<.45&&call>0)return[['fold']];if(z<.62&&R.length>1)return[['raise',R[0][1]]];if(call<=bb*3)return[['call']]}
+const c=R.filter(([x])=>x!=='all'),bet=()=>[['raise',(c.length?c[g>.86||Math.random()>q0.z?c.length-1:Math.min(1,c.length-1)]:R[R.length-1])[1]]];
+const rt=q0.r*k,bl=(lv===0?.02:lv===1?.05:.07)*(k<1?1+(q0.b-1)*k:q0.b);
+if(call<=0){if(R.length&&(g>(lv===0?.8:.68)+rt||r<bl/m**.5))return bet();return[['call']]}
+const odds=call/pot,early=!s.bd.length?.02:.03,mar=(lv===0?-.07:early)+q0.t*k;
+if(R.length&&g>(lv===0?.9:.79)+rt&&r<.8)return g>.93&&lv&&r<.25?[['raise',R[R.length-1][1]]]:bet();
+if(lv&&R.length&&call<=bb*2&&r<bl/2/m**.5)return bet();
+return eq>odds+mar*(call>bb?1:.6)?[['call']]:[['fold']]}
 
 /* ブラックジャック：つよいは基本戦略どおり。負けていれば終盤に賭けを増やす */
 function aiBlackjack(s,lvl){const lv=Math.random()<[1,.7,.48,.3,.16,.05,0][lvl-1]?0:lvl<6?1:2;const p=s.turn,c=s.ch[p],B=bjBets(c);
@@ -869,6 +955,7 @@ const DESC={reversi:'白黒の石を挟んでひっくり返す',shogi:'持ち�
 const LIST=m=>`<div class="cards">${Object.keys(GAMES).map(k=>m==='far'||m==='pick'?`<button class="card" ${m==='pick'?`data-e="pick" data-g`:'data-far'}="${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${DESC[k]}</small></button>`:`<a class="card" href="#${m==='solo'?'set-':''}${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${DESC[k]}</small></a>`).join('')}${m==='far'?`<button class="card" data-dfnew="1"><div class="art"><span class="cardart"><i>♠\uFE0E</i><i class="r">♥\uFE0E</i></span></div><b>大富豪</b><small>3〜6人で遊べるトランプ</small></button>`:''}</div>`;
 /* お知らせ：新しいものを上に足す。4件目からは「過去のお知らせ」に入る */
 const NEWS=[
+['2026-12-23','テキサスホールデムのコンピュータ戦が、最大6人で遊べるようになりました。','Solo Texas Hold’em now seats up to six players.'],
 ['2026-12-23','コンピュータの強さを、ゲームごとに7段階から選べるようになりました。','Choose from seven computer levels in each game.'],
 ['2026-12-23','壁で相手をじゃまする「とおせんぼ」を追加しました。','Added Tosenbo, a race where you block your opponent with walls.'],
 ['2026-12-22','テキサスホールデムとブラックジャックを追加しました。チップだけで遊べます。','Added Texas Hold’em and Blackjack, played with free chips.'],
@@ -883,10 +970,11 @@ return`<section class="news"><h3>${en?'News':'お知らせ'}</h3><ul>${li(NEWS.s
 const CONTACT='';
 const FOOT=()=>{const u=LANG==='en'?'en/':'';return`<nav class="foot" aria-label="案内"><a href="${u}howto/mancala/">マンカラの遊び方</a><a href="${u}howto/yacht/">ヨットの遊び方</a><a href="${u}privacy/">プライバシー</a>${CONTACT?`<a href="${CONTACT}" target="_blank" rel="noopener">お問い合わせ</a>`:''}</nav>`};
 /* コンピュータ戦の前に、強さと順番を選ぶ画面 */
-const SETUP=g=>{const n=lvOf(g),lucky=g==='chinchiro';return`<div class="setup"><div class="art">${ART[g]}</div><h2>${GAMES[g].name}</h2>
+const SETUP=g=>{const n=lvOf(g),lucky=g==='chinchiro',hm=g==='holdem',o=hmN();return`<div class="setup"><div class="art">${ART[g]}</div><h2>${GAMES[g].name}</h2>
 ${lucky?'<p class="lead">チンチロは運だけの勝負なので、強さは選べません。</p>':`<h3 id="lvh">コンピュータの強さ</h3><div class="lvs" role="group" aria-labelledby="lvh">${LVN.map((t,i)=>`<button data-e="lv" data-n="${i+1}" aria-pressed="${n===i+1}" aria-label="レベル${i+1} ${t}">${i+1}</button>`).join('')}</div><p class="lvt" aria-live="polite"><b>レベル${n}</b><span>${LVN[n-1]}</span></p>`}
-<h3 id="fsh">あなたの順番</h3><div class="fst" role="group" aria-labelledby="fsh">${['先手','後手'].map((t,i)=>`<button data-e="first" data-n="${i}" aria-pressed="${(S.first||0)===i}">${t}</button>`).join('')}</div>
-<button class="btn go" data-e="start">対戦をはじめる</button><p class="note">もう一度対戦すると、先手と後手が入れ替わります。</p></div>`};
+${hm?`<h3 id="nph">相手の人数</h3><div class="lvs five" role="group" aria-labelledby="nph">${[1,2,3,4,5].map(i=>`<button data-e="nop" data-n="${i}" aria-pressed="${o===i}" aria-label="相手${i}人">${i}</button>`).join('')}</div><p class="lvt" aria-live="polite"><b>相手${o}人</b><span>全部で${o+1}人のテーブル</span></p>
+<h3>テーブルに来る相手</h3><ul class="who">${HMC.map((c,i)=>`<li><i class="c${i}" aria-hidden="true"></i><b>${c}</b><span>${HMS[i]}</span></li>`).join('')}</ul>`:`<h3 id="fsh">あなたの順番</h3><div class="fst" role="group" aria-labelledby="fsh">${['先手','後手'].map((t,i)=>`<button data-e="first" data-n="${i}" aria-pressed="${(S.first||0)===i}">${t}</button>`).join('')}</div>`}
+<button class="btn go" data-e="start">対戦をはじめる</button><p class="note">${hm?'だれが来るかは、対戦のたびに変わります。':'もう一度対戦すると、先手と後手が入れ替わります。'}</p></div>`};
 const HOME=m=>!m?`<h2>だれと遊ぶ？</h2><p class="lead">スマホ1台を囲んで遊ぶことも、離れた友達とそれぞれのスマホで対戦することも、1人で遊ぶこともできます。</p>
 <div class="modes"><a class="mode near" href="#near"><span class="mart"><img src="icon-192.png" alt=""></span><b>すぐそばの友達と</b><small>1台のスマホやタブレットを2人の間に置いて遊ぶ</small></a>
 <a class="mode far" href="#far"><span class="mart"><span class="ph1"></span><span class="wave"></span><span class="ph1 b"></span></span><b>遠くの友達と</b><small>招待リンクを送って、それぞれのスマホで対戦する</small></a>
@@ -923,7 +1011,7 @@ R.seat=s=>s.turn-1;CH.seat=s=>s.turn==='w'?0:1;SH.seat=s=>s.turn;CC.seat=s=>s.tu
 
 /* ---------- 勝敗の帯・もう一度対戦・棋譜 ---------- */
 const NM={reversi:['黒','白'],chess:['白','黒'],shogi:['先手','後手'],gomoku:['黒','白'],hasami:['歩','と'],tosenbo:['赤','青'],mancala:['先手','後手'],chinchiro:['プレイヤー1','プレイヤー2'],yacht:['プレイヤー1','プレイヤー2'],holdem:['プレイヤー1','プレイヤー2'],blackjack:['プレイヤー1','プレイヤー2']};
-const fresh=k=>({...GAMES[k].init(),k:[]});
+const fresh=k=>{if(k==='holdem'&&S.cpu&&!ON)S.cpu.seat=0;return{...GAMES[k].init(),k:[]}};
 const byScore=(a,b)=>({w:a>b?0:b>a?1:-1,why:p=>p?`${b} 対 ${a}`:`${a} 対 ${b}`});
 /* 終局していれば {w:勝った側(0=下/1=上/-1=引き分け), why:理由} */
 const RES={reversi(s){const f=s.g.flat();return byScore(f.filter(v=>v===1).length,f.filter(v=>v===2).length)},
@@ -932,14 +1020,14 @@ shogi:s=>({w:1-s.turn,why:()=>'詰み'}),
 gomoku:s=>s.over==='win'?{w:s.turn,why:()=>'五目達成'}:{w:-1,why:()=>'盤が埋まりました'},
 tosenbo:s=>({w:s.win,why:()=>'先にゴール'}),
 hasami:s=>({w:s.win,why:()=>s.got[s.win]>=HW?`先に${HW}枚取り`:'動かせる駒なし'}),
-mancala:s=>byScore(s.b[6],s.b[13]),holdem:s=>byScore(s.ch[0],s.ch[1]),blackjack:s=>byScore(s.ch[0],s.ch[1]),chinchiro:s=>byScore(s.sc[0],s.sc[1]),yacht:s=>byScore(ytot(s.card[0]).all,ytot(s.card[1]).all)};
+mancala:s=>byScore(s.b[6],s.b[13]),holdem(s){if(!s.m)return byScore(s.ch[0],s.ch[1]);const k=hmRank(s);return{w:k===1?0:1,t:k===1?'':`${k}位でした`,why:()=>`${s.n}人中${k}位　チップ ${s.ch[0]}`}},blackjack:s=>byScore(s.ch[0],s.ch[1]),chinchiro:s=>byScore(s.sc[0],s.sc[1]),yacht:s=>byScore(ytot(s.card[0]).all,ytot(s.card[1]).all)};
 const result=()=>S.g&&S.st&&S.st.over?RES[S.g](S.st):null;
 let resKey='',resT=[];
 function clearBands(){resT.forEach(clearTimeout);resT=[];document.querySelectorAll('.rb').forEach(x=>x.remove())}
 function showBands(){const r=result();if(!r){resKey='';clearBands();return}
 const key=S.g+'|'+JSON.stringify(S.st);if(key===resKey)return;resKey=key;clearBands();if(!ON||ON.seat===0)track('game_end',{...ginfo(),result:r.w<0?'draw':S.cpu?(r.w===S.cpu.seat?'win':'lose'):r.w===0?'first':'second'});
 const mk=(p,cls)=>{const e=document.createElement('div'),b=document.createElement('b'),t=document.createElement('small'),k=r.w<0?'draw':p===null||r.w===p?'win':'lose';
-e.className='rb '+k+cls;e.setAttribute('role','status');b.textContent=r.w<0?'引き分け':p===null?NM[S.g][r.w]+'の勝ち！':k==='win'?'あなたの勝ち！':'あなたの負け…';t.textContent=r.why(p===null?Math.max(r.w,0):p);
+e.className='rb '+k+cls;e.setAttribute('role','status');b.textContent=r.t?r.t:r.w<0?'引き分け':p===null?NM[S.g][r.w]+'の勝ち！':k==='win'?'あなたの勝ち！':'あなたの負け…';t.textContent=r.why(p===null?Math.max(r.w,0):p);
 e.append(b,t);e.addEventListener('click',()=>e.remove());document.body.appendChild(e)};
 resT.push(setTimeout(()=>{document.querySelectorAll('.callout').forEach(x=>x.remove());
 if(mySeat()!==null)mk(mySeat(),'');else if(S.face){mk(1,' a');mk(0,' b')}else mk(null,'');
@@ -968,7 +1056,7 @@ hasami:(b,a,e)=>`${b.turn?'と':'歩'} ${sq9(Math.floor(e.e/9),e.e%9)}→${sq9(M
 tosenbo:(b,a,e)=>{const n=b.turn?'青':'赤',q=(r,c)=>'abcdefghi'[c]+(9-r);return e.a!=='mv'?`${n} 壁 ${q((e.v>>3)+1,e.v%8)}（${e.e.o==='h'?'横':'縦'}）`:`${n} ${q(Math.floor(e.v/9),e.v%9)}へ`},
 mancala:(b,a,e)=>`${b.turn?'後手' :'先手'} 左から${e.v%7+1}番目（${b.b[e.v]}個）${a.msg==='again'?'　もう1回':a.msg==='cap'?'　横取り':''}`,
 chinchiro:(b,a,e)=>{const r=ccEval(e.s.dice);return`プレイヤー${e.t+1}：${e.s.dice.join('・')}　${r?r.n:'目なし'}`},
-holdem:(b,a,e)=>{const s=e.s,r=s.res;return`第${s.hand}ハンド　${r.w<0?'引き分け':`プレイヤー${r.w+1} +${r.pot}`}${r.v?`（${pkName(r.v[Math.max(0,r.w)])}）`:'（フォールド）'}`},
+holdem:(b,a,e)=>{const s=e.s,r=s.res;if(s.m){const w=hmSeats(s).filter(p=>r.gain[p]>0);return`第${s.hand}ハンド　${w.map(p=>`${hmName(s,p)} +${r.gain[p]}`).join('、')}（${r.v?pkName(r.v[w.reduce((x,y)=>r.v[y]>r.v[x]?y:x)]):'フォールド'}）`}return`第${s.hand}ハンド　${r.w<0?'引き分け':`プレイヤー${r.w+1} +${r.pot}`}${r.v?`（${pkName(r.v[Math.max(0,r.w)])}）`:'（フォールド）'}`},
 blackjack:(b,a,e)=>{const g=e.s.gain.map(x=>(x>0?'+':'')+x);return`第${e.s.round}回　プレイヤー1 ${g[0]} / プレイヤー2 ${g[1]}`},
 yacht:(b,a,e)=>`プレイヤー${e.s.turn+1}：${YC[e.v]}に${ysc(e.v,e.s.dice)}点`};
 let RV=null,PK=false;
@@ -990,10 +1078,12 @@ app.innerHTML=`<section class="pl top">${T.html}</section><div class="mid">${v.m
 const l=app.querySelector('.rvl'),c=l.querySelector('[aria-current]');l.scrollTop=c.offsetTop-l.offsetTop-64}
 async function endAct(t){const a=t.dataset.e;
 if(a==='lv'){S.lvl={...S.lvl,[S.sg]:+t.dataset.n};render();const q=app.querySelector('.lvs [aria-pressed=true]');if(q)q.focus({preventScroll:true});return}
+if(a==='nop'){S.nop=+t.dataset.n;render();const q=app.querySelector('[data-e=nop][aria-pressed=true]');if(q)q.focus({preventScroll:true});return}
+if(a==='skip'){if(S.st&&S.st.m&&S.st.fold[0]&&!S.st.done){cpStop();S.st.skip=1;render()}return}
 if(a==='first'){S.first=+t.dataset.n;render();return}
 if(a==='start'){audio();location.hash='solo-'+S.sg;return}
 if(a==='relv'&&S.cpu){location.hash='set-'+S.g;return}
-if(a==='again'){if(!S.st||!S.st.over)return;audio();RV=null;clearBands();cpStop();if(S.cpu){S.cpu.seat=1-S.cpu.seat;S.first=S.cpu.seat}S.st=fresh(S.g);S.h=[];if(ON)pub();render();scrollTo(0,0)}
+if(a==='again'){if(!S.st||!S.st.over)return;audio();RV=null;clearBands();cpStop();if(S.cpu&&S.g!=='holdem'){S.cpu.seat=1-S.cpu.seat;S.first=S.cpu.seat}S.st=fresh(S.g);S.h=[];if(ON)pub();render();scrollTo(0,0)}
 else if(a==='review'&&S.st&&S.st.over&&S.st.k)openReview();
 else if(a==='other'){clearBands();RV=null;if(ON){PK=true;render();scrollTo(0,0)}else location.hash=S.cpu?'solo':'near'}
 else if(a==='pick'&&ON&&PK&&GAMES[t.dataset.g]){audio();PK=false;S.g=t.dataset.g;S.st=fresh(S.g);S.h=[];pub();render();scrollTo(0,0)}
@@ -1020,13 +1110,15 @@ const lvOf=g=>{const v=S.lvl&&S.lvl[g];return v>=1&&v<=7?v:LVD};
 /* 自分の席：オンラインとコンピュータ戦では決まっている。対面なら null */
 const mySeat=()=>ON?ON.seat:S.cpu?S.cpu.seat:null;
 const AISRC=SELF.slice(SELF.indexOf('const rnd'+'='),SELF.indexOf('/* ---------- '+'共通'))+';onmessage=e=>{const d=e.data;postMessage({id:d.id,r:AI[d.g](d.s,d.lv)})}';
-const hideHand=(g,s)=>{if(g==='holdem')s.hole[S.cpu.seat]=null;return s};
+const hideHand=(g,s)=>{if(g==='holdem'){if(s.m)s.hole=s.hole.map((h,i)=>i===s.turn?h:null);else s.hole[S.cpu.seat]=null}return s};
+/* ホールデムのコンピュータ戦で選んだ相手の人数（1〜5） */
+const hmN=()=>S.nop>=1&&S.nop<=5?S.nop:3;
 let cpT=0,cpId=0,cpW=null,cpBusy='';
 function cpStop(){clearTimeout(cpT);cpId++;cpBusy=''}
 function cpAsk(g,s,lv){return new Promise(res=>{const id=cpId,local=()=>setTimeout(()=>res(AI[g](s,lv)),30);
 try{if(!cpW)cpW=new Worker(URL.createObjectURL(new Blob([AISRC],{type:'text/javascript'})));
 cpW.onmessage=e=>{if(e.data.id===id)res(e.data.r)};cpW.onerror=()=>{cpW=null;local()};cpW.postMessage({id,g,s,lv})}catch(e){local()}})}
-const cpTurn=()=>S.cpu&&!ON&&!DF&&!RV&&S.st&&!S.st.over&&!S.st.done&&GAMES[S.g].seat(S.st)===1-S.cpu.seat;
+const cpTurn=()=>S.cpu&&!ON&&!DF&&!RV&&S.st&&!S.st.over&&!S.st.done&&GAMES[S.g].seat(S.st)!==S.cpu.seat;
 /* 描画のたびに呼ばれ、コンピュータの番なら1手（サイコロは1操作）進める */
 function cpKick(){if(!cpTurn()){if(cpBusy)cpStop();return}const key=JSON.stringify(S.st);if(cpBusy===key)return;cpStop();cpBusy=key;const id=cpId,s=S.st,g=S.g,ok=()=>id===cpId&&cpTurn();
 const later=(ms,f)=>{cpT=setTimeout(()=>{if(ok())f()},ms)};
@@ -1035,8 +1127,8 @@ if(g==='yacht'){if(s.spin&&s.spin.length){later(900,()=>doAct('stopall'));return
 later(1500,()=>cpAsk(g,s,S.cpu.lv).then(r=>{if(!ok())return;if('sc'in r){doAct('sc',r.sc);return}
 if(r.hold.every((v,i)=>!!v===!!s.held[i])){doAct('roll');return}
 r.hold.forEach((v,i)=>{if(!!v!==!!s.held[i])s.held[i]=v?1:0});cpBusy=JSON.stringify(s);render();later(900,()=>doAct('roll'))}));return}
-const t0=Date.now(),wait=g==='mancala'&&s.sow.length?500+s.sow.length*110:g==='holdem'||g==='blackjack'?1100:650;
-later(120,()=>cpAsk(g,hideHand(g,JSON.parse(key)),S.cpu.lv).then(A=>{if(!ok())return;later(Math.max(0,wait-(Date.now()-t0)),()=>A.forEach(([a,v],i)=>doAct(a,String(v),i<A.length-1)))}))}
+const t0=Date.now(),wait=s.skip?0:s.m?1000:g==='mancala'&&s.sow.length?500+s.sow.length*110:g==='holdem'||g==='blackjack'?1100:650;
+later(s.skip?0:120,()=>cpAsk(g,hideHand(g,JSON.parse(key)),S.cpu.lv).then(A=>{if(!ok())return;later(Math.max(0,wait-(Date.now()-t0)),()=>A.forEach(([a,v],i)=>doAct(a,String(v),i<A.length-1)))}))}
 /* 1操作を実行して記録・描画する。人もコンピュータもここを通る */
 function doAct(a,v,quiet){const g=GAMES[S.g],snap=JSON.stringify(S.st),r=g.act(S.st,a,v);const k0=S.st.k&&S.st.k.length;record(JSON.parse(snap),a,v,r);if(k0===0&&S.st.k&&S.st.k.length===1)track('game_start',ginfo());if(r==='move'&&!ON){S.h.push(snap);if(S.h.length>300)S.h.shift()}if(r==='spin')snd('rattle');if(r==='stop')snd('tick');
 if(ON){const strip=o=>JSON.stringify({...o,sel:0,promo:0});if(strip(S.st)!==strip(JSON.parse(snap))&&!(r==='stop'&&S.st.spin&&S.st.spin.length))pub()}if(!quiet)render()}
@@ -1253,8 +1345,8 @@ if(!g){clearInterval(spinT);app.className='home';app.innerHTML=HOME(S.mode);save
 if(!S.st){app.className='play';app.innerHTML='<p class="banner" style="align-self:center">接続しています…</p>';return}
 const v=g.view(S.st);app.className='play '+S.g+(VS&&g.seat(S.st)!==M?' wait':'');
 let top=v.top,bot=v.bot,tc='',bc='';
-if(VS){const me=M===0?v.bot:v.top,op=M===0?v.top:v.bot;bot=me;let oh=swap(op.html);if(!op.on)oh=oh.replace(/あなたの番です[^<]*/,'');else oh=oh.replace(/(相手の番です)[^<]*/,'$1');if(S.cpu)oh=oh.replace('相手の番です','考えています…').replace('</b>',`</b><small class="cpn">コンピュータ${S.g==='chinchiro'?'':'・レベル'+S.cpu.lv}</small>`);top={on:op.on,html:oh};tc=' opp'}
-const rs=result();if(rs&&rs.w>=0){const bw=rs.w===(M||0);tc+=bw?' lost':' won';bc+=bw?' won':' lost'}
+if(v.raw)tc=' opp';else if(VS){const me=M===0?v.bot:v.top,op=M===0?v.top:v.bot;bot=me;let oh=swap(op.html);if(!op.on)oh=oh.replace(/あなたの番です[^<]*/,'');else oh=oh.replace(/(相手の番です)[^<]*/,'$1');if(S.cpu)oh=oh.replace('相手の番です','考えています…').replace('</b>',`</b><small class="cpn">コンピュータ${S.g==='chinchiro'?'':'・レベル'+S.cpu.lv}</small>`);top={on:op.on,html:oh};tc=' opp'}
+const rs=result();if(rs&&rs.w>=0){const bw=rs.w===(M||0);if(!v.raw)tc+=bw?' lost':' won';bc+=bw?' won':' lost'}
 app.innerHTML=`<section class="pl top${tc}${top.on?' turn':''}">${top.html}</section><div class="mid">${v.mid}${endRow()}</div><section class="pl bot${bc}${bot.on?' turn':''}">${bot.html}</section>`;save();animDice(S.st);startSpin();slideMv();if(g.after)g.after(S.st);cpKick();
 if(g.alert){const al=g.alert(S.st),key=S.g+'|'+JSON.stringify(S.st.last)+'|'+al;if(al&&key!==lastCall){document.querySelectorAll('.callout').forEach(x=>x.remove());const c=document.createElement('div'),sp=document.createElement('span');const tp=S.g==='chess'?S.st.turn==='b':S.st.turn===1;c.className='callout'+(S.st.over?' mate':'')+(S.face&&!VS&&tp&&!S.st.over?' flip':'');sp.textContent=al;c.appendChild(sp);document.body.appendChild(c);if(!S.st.over)setTimeout(()=>c.remove(),2100);app.querySelector('.bd')?.classList.add('hit');snd(S.st.over?'fan':'chk')}lastCall=key}}
 function route(){if(ON)return;RV=null;clearBands();resKey='';cpStop();const h=location.hash.slice(1),sl=h.startsWith('solo-'),k=sl?h.slice(5):h;S.saved={};
@@ -1288,8 +1380,8 @@ try{const d=JSON.parse(localStorage.getItem('taimen'));if(d&&d.saved)S=d}catch(e
 const HELP={
 tosenbo:{ja:{goal:'自分の駒を、先に向こう側の一番奥の列まで進めた方の勝ちです。',how:['自分の番では、「駒を1マス動かす」か「壁を1枚置く」のどちらかを選びます。','駒は縦か横に1マス動きます。光っているマスをタップします。','「壁を置く」を押して点をタップすると、壁が薄く出ます。「ここに置く」で決定です。向きも変えられます。'],more:['壁は1人10枚。2マス分の長さで、置いたら動かせません。','相手がゴールへ行く道を、完全にふさぐ壁は置けません。','相手の駒ととなり合ったら、飛び越えられます。後ろが壁や盤の端なら、ななめに進めます。']},
 en:{goal:'Be the first to reach the far row with your pawn.',how:['On your turn, either move your pawn one square or place one wall.','Pawns move one square up, down or sideways. Tap a marked square.','Tap “Place a wall”, then a point to preview it. Rotate it if you like, then press “Place here”.'],more:['Each player has 10 walls. A wall is two squares long and never moves.','You may not close off every path to a player’s goal.','If the pawns are next to each other, you can jump over. If a wall or the edge is behind, move diagonally instead.']}},
-holdem:{ja:{goal:'全15ハンドで、チップを多く持っている方の勝ちです。相手のチップを0にしても勝ちです。',how:['2人に2枚ずつ手札が配られます。場には、最大5枚のカードが順番に開きます。','手札と場札の7枚から5枚を選び、強い役を作った方がポット（賭けられたチップ）を取ります。','自分の番では、チェック・ベット・コール・レイズ・フォールド（降りる）から選びます。相手が降りれば、役に関係なく勝ちです。'],more:['強い順：ロイヤルフラッシュ → ストレートフラッシュ → フォーカード → フルハウス → フラッシュ → ストレート → スリーカード → ツーペア → ワンペア → ハイカード','毎回、2人が少額（ブラインド）を先に出します。5ハンドごとに2倍になります。','1台で向かい合うときは、カードを押している間だけ見えます。手で隠して見てください。','使うのはゲーム内のチップだけです。お金は賭けられません。']},
-en:{goal:'Have more chips after 15 hands, or take all of your opponent’s chips.',how:['Each player gets two private cards. Up to five shared cards open on the table.','Make the best five-card hand from the seven cards to win the pot.','On your turn: check, bet, call, raise or fold. If your opponent folds, you win whatever you hold.'],more:['Strongest to weakest: royal flush, straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, one pair, high card.','Both players post small forced bets (blinds) each hand. They double every five hands.','Sharing one phone? Your cards show only while you press them, so shield them with your hand.','Chips are for play only. No real money is involved.']}},
+holdem:{ja:{goal:'全15ハンドで、チップを一番多く持っている人の勝ちです。相手全員のチップを0にしても勝ちです。',how:['1人に2枚ずつ手札が配られます。場には、最大5枚のカードが順番に開きます。','手札と場札の7枚から5枚を選び、強い役を作った方がポット（賭けられたチップ）を取ります。','自分の番では、チェック・ベット・コール・レイズ・フォールド（降りる）から選びます。ほかの全員が降りれば、役に関係なく勝ちです。'],more:['コンピュータ戦は2〜6人、友達とは2人で遊べます。自分のチップが0になると、そこで終わりです。','チップが足りない人は、持っている分だけで勝負できます（オールイン）。その人が取れるのは、自分が出した額に見合う分までです。','強い順：ロイヤルフラッシュ → ストレートフラッシュ → フォーカード → フルハウス → フラッシュ → ストレート → スリーカード → ツーペア → ワンペア → ハイカード','毎回、ディーラーの隣から順に2人が少額（ブラインド）を先に出します。5ハンドごとに2倍になります。','1台で向かい合うときは、カードを押している間だけ見えます。手で隠して見てください。','使うのはゲーム内のチップだけです。お金は賭けられません。']},
+en:{goal:'Have the most chips after 15 hands, or take everyone else’s chips.',how:['Each player gets two private cards. Up to five shared cards open on the table.','Make the best five-card hand from the seven cards to win the pot.','On your turn: check, bet, call, raise or fold. If everyone else folds, you win whatever you hold.'],more:['Solo games seat 2–6 players. Games with a friend are for two. If you run out of chips, the game ends.','Short on chips? Go all in with what you have. You can only win an amount that matches your own bet from each player.','Strongest to weakest: royal flush, straight flush, four of a kind, full house, flush, straight, three of a kind, two pair, one pair, high card.','Two players next to the dealer post small forced bets (blinds) each hand. They double every five hands.','Sharing one phone? Your cards show only while you press them, so shield them with your hand.','Chips are for play only. No real money is involved.']}},
 blackjack:{ja:{goal:'2人とも親と勝負します。10回終わったとき、チップが多い方の勝ちです。',how:['賭けるチップを選ぶと、2枚配られます。','合計が21に近くなるように、「もう1枚」か「止める」を選びます。21を超えると負けです（バースト）。','2人が終わると、親が17以上になるまで引きます。親より21に近ければ、賭けた分だけ増えます。'],more:['J・Q・Kは10、Aは1か11の都合のよい方で数えます。','最初の2枚で21なら「ブラックジャック」。賭けた分の1.5倍がもらえます（端数は切り捨て）。','「ダブル」は、賭けを2倍にして、あと1枚だけ引きます。最初の2枚のときだけ選べます。','途中でどちらかのチップが0になると、そこで終わりです。','使うのはゲーム内のチップだけです。お金は賭けられません。']},
 en:{goal:'You both play against the dealer. Whoever has more chips after 10 rounds wins.',how:['Choose your bet and you are dealt two cards.','Get as close to 21 as you can: hit for another card or stand to stop. Go over 21 and you lose the bet (bust).','The dealer then draws to 17 or more. Finish closer to 21 than the dealer to win your bet.'],more:['J, Q and K count as 10. An ace counts as 1 or 11, whichever helps.','21 with your first two cards is a blackjack and pays 1.5 times your bet, rounded down.','Double doubles your bet for exactly one more card. It is available only on your first two cards.','The game ends early if either player runs out of chips.','Chips are for play only. No real money is involved.']}},
 reversi:{ja:{goal:'最後に、自分の色の石が多い方の勝ちです。',how:['黒が先手です。光っているマスに石を置きます。','相手の石を縦・横・ななめではさむと、はさんだ石が自分の色に変わります。','置ける場所がないときは、自動で相手の番になります。'],more:['2人とも置けなくなったら終わりです。','角に置いた石は、二度と返されません。']},
@@ -1342,7 +1434,7 @@ const EN={'ちゃぶあそび':'Chabu Asobi','トップ':'Home','遊び方':'Rul
 'エース':'Aces','デュース':'Twos','トレイ':'Threes','フォー':'Fours','ファイブ':'Fives','シックス':'Sixes','チョイス':'Choice','フォーダイス':'Four of a Kind','フルハウス':'Full House','S.ストレート':'S. Straight','B.ストレート':'B. Straight','回っているサイコロをタップして止めよう！':'Tap the spinning dice to stop them!','あなたの番です。サイコロを振ってください':'Your turn. Roll the dice','残したいサイコロをタップ。点を入れる欄も選べます':'Tap dice to keep, or pick a box to score','点を入れる欄を選んでください':'Pick a box to score','まとめて止める':'Stop all','回転中のサイコロ':'Spinning die','ゲーム終了':'Game over','タップした瞬間の目で止まります':'Each die stops on the face you tap',
 'もう一度対戦':'Rematch','棋譜を見る':'Review','他のゲームで遊ぶ':'Other games','次のゲーム':'Next game','次は何で遊ぶ？':'What next?','選ぶと、相手の画面も同じゲームに切り替わります。招待リンクを送り直す必要はありません。':"Your opponent's screen switches to the same game. No need to send a new link.",'戻る':'Back','開始':'Start','最終結果':'Final result','最初':'Start','前へ':'Prev','次へ':'Next','最後':'End','対戦に戻る':'Back to game','棋譜をコピー':'Copy moves','次の対戦が始まっています':'The next game has started',
 '接続しています…':'Connecting…','部屋に入っています…':'Joining the room…','部屋を準備しています…':'Setting up the room…','相手とつながっています':'Connected to your opponent','相手を待っています。招待リンクを送ってください':'Waiting for your opponent. Send the invite link','部屋を作れませんでした':'Could not create the room',
-'ホスト':'Host','あなた':'You','ホストの接続が切れています。戻ってくるまでお待ちください':'The host is offline. Please wait for them to return','大富豪の部屋':'Daifugo room','あなたの名前':'Your name','名前を変更':'Change name','参加する':'Join','切断中':'Offline','切断中（自動でパスします）':'Offline (will auto-pass)','ルール':'Rules','ジョーカー':'Jokers','デッキに入れる枚数':'How many in the deck','ゲーム開始':'Start game','考え中…':'Thinking…','パス':'Pass','革命中':'Revolution','11バック':'Jack Back','場は空です':'The table is empty','渡す':'Give','カード交換中です…':'Swapping cards…','あなたの番です（好きなカードを出せます）':'Your turn. Lead with any cards','出す':'Play','観戦中です':'Watching','次の回戦へ':'Next round','ルールを変える':'Change rules','ホストが次の回戦を始めるのを待っています':'Waiting for the host to start the next round',
+'ホスト':'Host','あなた':'You','ホストの接続が切れています。戻ってくるまでお待ちください':'The host is offline. Please wait for them to return','大富豪の部屋':'Daifugo room','あなたの名前':'Your name','名前を変更':'Change name','参加する':'Join','切断中':'Offline','切断中（自動でパスします）':'Offline (will auto-pass)','ルール':'Rules','ジョーカー':'Jokers','デッキに入れる枚数':'How many in the deck','ゲーム開始':'Start game','カメ':'Turtle','トラ':'Tiger','キツネ':'Fox','イヌ':'Dog','サル':'Ape','慎重':'Careful','強気':'Bold','はったり好き':'Loves to bluff','よくコール':'Calls a lot','気まぐれ':'Unpredictable','脱落':'Out','オールイン中です':'You are all in','フォールドしました':'You folded','結果まで早送り':'Skip to the result','相手の人数':'Opponents','テーブルに来る相手':'Who may join','だれが来るかは、対戦のたびに変わります。':'The line-up changes every game.','考え中…':'Thinking…','パス':'Pass','革命中':'Revolution','11バック':'Jack Back','場は空です':'The table is empty','渡す':'Give','カード交換中です…':'Swapping cards…','あなたの番です（好きなカードを出せます）':'Your turn. Lead with any cards','出す':'Play','観戦中です':'Watching','次の回戦へ':'Next round','ルールを変える':'Change rules','ホストが次の回戦を始めるのを待っています':'Waiting for the host to start the next round',
 '3〜6人で遊べます。招待リンクを送って、みんなが入ったら「ゲーム開始」を押してください。':'For 3–6 players. Send the invite link, then press “Start game” once everyone is in.','3〜6人で遊べます。招待リンクを送って、みんなが入ったらホストの開始を待ちましょう。':'For 3–6 players. Once everyone is in, wait for the host to start.',
 '革命':'Revolution','4枚以上（階段は5枚以上）で強さが逆転':'Four of a kind (or a run of 5+) reverses card strength','8切り':'8 Stop','8を出すと場が流れて、もう一度出せる':'Playing an 8 clears the table and you lead again','階段':'Runs','同じマークの3枚以上の連番を出せる':'Play 3+ cards in sequence in one suit','しばり':'Suit Lock','同じマークが続くと、そのマークしか出せない':'Repeat a suit and only that suit can follow','Jを出すと、場が流れるまで強さが逆転':'A Jack reverses strength until the table clears','スペ3返し':'3♠ Beats Joker','ジョーカー1枚にスペードの3で勝てる':'The 3 of spades beats a single Joker','都落ち':'Fallen Tycoon','大富豪が1位を逃すと、その場で大貧民':'A Tycoon who misses 1st place drops to Beggar','カード交換':'Card Swap','2回戦から、大富豪⇔大貧民で2枚、富豪⇔貧民で1枚交換':'From round 2: Tycoon and Beggar swap 2 cards, Rich and Poor swap 1','反則上がり':'Illegal Finish','2・ジョーカー・8で上がると最下位':'Finishing on a 2, Joker or 8 puts you last',
 '大貧民':'Beggar','平民':'Commoner','富豪':'Rich','貧民':'Poor','カード交換：貧しい人から強いカードが渡されました':'Card swap: the poor handed over their best cards','ゲーム開始！':'Game start!','しばり！':'Suit Lock!','革命！':'Revolution!','革命返し！':'Counter-revolution!','イレブンバック！':'Jack Back!','8切り！':'8 Stop!','スペ3返し！':'3♠ beats Joker!','反則上がり…':'Illegal finish','都落ち！':'Fallen Tycoon!'};
@@ -1362,6 +1454,8 @@ const ENP=[
 /* とおせんぼ */
 [/^(赤|青)の勝ち！$/,a=>a==='赤'?'Red wins!':'Blue wins!'],[/^(赤|青) ([a-i]\d)へ$/,(a,b)=>`${a==='赤'?'Red':'Blue'} to ${b}`],[/^(赤|青) 壁 ([a-i]\d)（(横|縦)）$/,(a,b,c)=>`${a==='赤'?'Red':'Blue'} wall ${b} (${c==='横'?'horizontal':'vertical'})`],[/^壁の場所 (.+)$/,a=>`Wall point ${a}`],
 /* トランプ */
+[/^(カメ|トラ|キツネ|イヌ|サル)の番です$/,a=>`${tr(a)}’s turn`],[/^全員が降りました　(\+\d+)$/,a=>`Everyone folded  ${a}`],[/^(\d)位でした$/,a=>`You finished ${ord(a)}`],[/^(\d)人中(\d)位　チップ (\d+)$/,(a,b,c)=>`${ord(b)} of ${a}  Chips ${c}`],[/^相手(\d)人$/,a=>pl(a,'opponent')],[/^全部で(\d)人のテーブル$/,a=>`${a} players at the table`],
+[/^第(\d+)ハンド　(.+)（(.+)）$/,(a,b,c)=>b[0]==='引'||b[0]==='プ'?`Hand ${a}: ${b[0]==='引'?'split':b.replace('プレイヤー','Player ')} (${tr(c).toLowerCase()})`:`Hand ${a}: ${b.split('、').map(x=>x.replace(/^\S+/,y=>tr(y))).join(', ')} (${tr(c).toLowerCase()})`],
 [/^あなたの番です。続けるには (\d+)$/,a=>`Your turn. ${a} to call`],[/^(コール|レイズ|ベット|オールイン|ポット|ポットの半分|全部) (\d+)$/,(a,n)=>`${{'ポットの半分':'Half pot','全部':'All in'}[a]||tr(a)} ${n}`],[/^(あなた|相手)が降りました　(\+\d+)$/,(a,n)=>`${a==='あなた'?'You':'Opponent'} folded  ${n}`],[/^(.+)で勝ち！　(\+\d+)$/,(a,n)=>`Won with ${tr(a).toLowerCase()}  ${n}`],[/^(.+)で負け$/,a=>`Lost with ${tr(a).toLowerCase()}`],[/^(バースト|ブラックジャック！|勝ち！|負け|引き分け)　([+-]?\d+)$/,(a,n)=>`${{'勝ち！':'Win!','負け':'Lose','引き分け':'Push'}[a]||tr(a)}  ${n}`],
 [/^(\d+) \/ (\d+) ハンド　ブラインド (\d+)・(\d+)$/,(a,b,c,d)=>`Hand ${a} of ${b}  Blinds ${c}/${d}`],[/^(\d+) \/ (\d+) 回　最後にチップが多い方の勝ち$/,(a,b)=>`Round ${a} of ${b}. Most chips at the end wins`],
 [/^第(\d+)ハンド　(引き分け|プレイヤー(\d) (\+\d+))（(.+)）$/,(a,b,c,d,e)=>`Hand ${a}: ${c?`Player ${c} ${d}`:'split'} (${tr(e).toLowerCase()})`],[/^第(\d+)回　プレイヤー1 (\S+) \/ プレイヤー2 (\S+)$/,(a,b,c)=>`Round ${a}: Player 1 ${b} / Player 2 ${c}`],
