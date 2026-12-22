@@ -44,6 +44,7 @@ header h1{font-size:20px;margin:0 auto 0 4px;font-weight:900;white-space:nowrap}
 <button class="hb" id="leave" hidden>退出</button>
 <h1 id="ttl">ちゃぶあそび</h1>
 <button class="hb" id="lang" lang="en">English</button>
+<button class="hb" id="guide" hidden>遊び方</button>
 <span id="tools" hidden style="display:flex;gap:6px;flex-wrap:wrap">
 <button class="hb" id="invite" hidden>招待リンク</button>
 <button class="hb" id="face" aria-pressed="true">向かい合わせ</button>
@@ -64,6 +65,7 @@ body.guest .play .bd .pc{transform:rotate(180deg)}
 .pl.opp .row{display:none}.pl.opp .yr.pot{pointer-events:none;color:var(--soft);background:rgba(0,0,0,.2);font-weight:400}.pl.opp .yr.pot b{visibility:hidden}.pl.opp .hk{pointer-events:none}
 </style>
 <div id="net" hidden><span id="netdot"></span><span id="netst"></span></div>
+<dialog id="guidebox" aria-labelledby="guide"><div id="guidebody"></div><button class="btn" id="guideclose">閉じる</button></dialog>
 <div id="inv" hidden><div>
 <h3>友達を招待</h3>
 <p id="invp">このリンクを送ると、相手は自分のスマホで部屋に入れます。あなたが先手（下側）です。</p>
@@ -87,6 +89,10 @@ button.card{font:inherit;text-align:left;cursor:pointer}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .mode{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:24px;text-decoration:none;color:#2a0f05;transition:transform .2s}
 .mode:hover{transform:translateY(-3px)}
+#guidebox{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 48px);overflow:hidden;padding:0;border:0;border-radius:24px;background:var(--bg2);color:var(--ink);box-shadow:0 20px 60px #000a}
+#guidebox::backdrop{background:#000000a6}#guidebox h2{font-size:24px;line-height:1.3;margin:0 0 8px;font-weight:900}#guidebox h3{font-size:16px;margin:18px 0 4px;color:var(--wood)}#guidebox .gg{font-size:17px;font-weight:700;margin:0}
+#guidebox ol,#guidebox ul{margin:0;padding-left:1.4em}#guidebox li{margin:0 0 7px;line-height:1.65}#guidebox a{color:var(--wood);display:inline-block;padding:8px 0}#guidebox[open]{display:flex;flex-direction:column}#guidebody{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:22px 20px 12px}#guideclose{flex:none;margin:12px 20px 18px}
+.news{margin-top:32px;padding:18px 18px 8px;border-radius:20px;background:var(--bg2)}.news h3{margin:0 0 6px;font-size:18px;font-weight:900}.news ul{list-style:none;margin:0;padding:0}.news li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:10px 0;border-top:1px solid #ffffff1f;font-size:15px;line-height:1.6}.news time{color:var(--soft);font-variant-numeric:tabular-nums}.news summary{padding:12px 0;cursor:pointer;color:var(--wood);font-size:15px}
 .foot{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:28px;font-size:15px}.foot a{color:var(--soft);padding:10px 0}
 .mode.solo{background:#6cc795;color:#0f2a1c}.opts{display:grid;gap:10px;margin:0 0 22px}.opts div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.opts span{min-width:4.2em;font-weight:700}.opts .hb{min-height:44px;padding:0 12px;font-size:15px}
 .pl .cpn{color:var(--soft);font-size:13px}
@@ -660,11 +666,22 @@ chinchiro:`<div style="display:flex;gap:6px;transform:scale(.7)">${sdie(1,{red:1
 yacht:`<div style="display:flex;gap:4px;transform:scale(.42)">${sdie(5)}${sdie(5)}${sdie(5)}${sdie(5)}${sdie(5)}</div>`};
 const DESC={reversi:'白黒の石を挟んでひっくり返す',shogi:'持ち駒も使える日本の将棋',chess:'キャスリングも昇格もあり',gomoku:'先に5つ並べた方の勝ち',hasami:'相手の駒をはさんで取る',mancala:'石を配って、ゴールに集める',chinchiro:'3つのサイコロで役を競う',yacht:'5つのサイコロで役を作る'};
 const LIST=m=>`<div class="cards">${Object.keys(GAMES).map(k=>m==='far'||m==='pick'?`<button class="card" ${m==='pick'?`data-e="pick" data-g`:'data-far'}="${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${DESC[k]}</small></button>`:`<a class="card" href="#${m==='solo'?'solo-':''}${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${DESC[k]}</small></a>`).join('')}${m==='far'?`<button class="card" data-dfnew="1"><div class="art"><span class="cardart"><i>♠\uFE0E</i><i class="r">♥\uFE0E</i></span></div><b>大富豪</b><small>3〜6人で遊べるトランプ</small></button>`:''}</div>`;
-const FOOT=()=>{const u=LANG==='en'?'en/':'';return`<nav class="foot" aria-label="案内"><a href="${u}howto/mancala/">マンカラの遊び方</a><a href="${u}howto/yacht/">ヨットの遊び方</a><a href="${u}privacy/">プライバシー</a></nav>`};
+/* お知らせ：新しいものを上に足す。4件目からは「過去のお知らせ」に入る */
+const NEWS=[
+['2026-12-22','各ゲームの画面から「遊び方」を見られるようにしました。','You can now read the rules from inside every game.'],
+['2026-12-22','マンカラとヨットの、図解つきの遊び方ページを作りました。','Illustrated guides for Mancala and Yacht are here.'],
+['2026-12-22','英語で遊べるようになりました。','Chabu Asobi is now available in English.'],
+['2026-12-22','1人で遊べるコンピュータ対戦を追加しました。','You can now play solo against the computer.'],
+['2026-12-22','五目並べ・はさみ将棋・マンカラを追加しました。','Added Gomoku, Hasami Shogi and Mancala.']];
+const NEWSBOX=()=>{const en=LANG==='en',li=a=>a.map(([d,j,e])=>`<li><time datetime="${d}">${d.replace(/-/g,'.')}</time><span>${en?e:j}</span></li>`).join('');
+return`<section class="news"><h3>${en?'News':'お知らせ'}</h3><ul>${li(NEWS.slice(0,3))}</ul>${NEWS.length>3?`<details><summary>${en?'Older news':'過去のお知らせ'}</summary><ul>${li(NEWS.slice(3))}</ul></details>`:''}</section>`};
+/* お問い合わせフォーム（Googleフォーム）のURL。空の間はリンクを出さない */
+const CONTACT='';
+const FOOT=()=>{const u=LANG==='en'?'en/':'';return`<nav class="foot" aria-label="案内"><a href="${u}howto/mancala/">マンカラの遊び方</a><a href="${u}howto/yacht/">ヨットの遊び方</a><a href="${u}privacy/">プライバシー</a>${CONTACT?`<a href="${CONTACT}" target="_blank" rel="noopener">お問い合わせ</a>`:''}</nav>`};
 const HOME=m=>!m?`<h2>だれと遊ぶ？</h2><p class="lead">スマホ1台を囲んで遊ぶことも、離れた友達とそれぞれのスマホで対戦することも、1人で遊ぶこともできます。</p>
 <div class="modes"><a class="mode near" href="#near"><span class="mart"><img src="icon-192.png" alt=""></span><b>すぐそばの友達と</b><small>1台のスマホやタブレットを2人の間に置いて遊ぶ</small></a>
 <a class="mode far" href="#far"><span class="mart"><span class="ph1"></span><span class="wave"></span><span class="ph1 b"></span></span><b>遠くの友達と</b><small>招待リンクを送って、それぞれのスマホで対戦する</small></a>
-<a class="mode solo" href="#solo"><span class="mart"><svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true"><path d="M60 16V6" stroke="#0f2a1c" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="6" r="6" fill="#ff7a52"/><rect x="26" y="16" width="68" height="54" rx="16" fill="#0f2a1c"/><rect x="34" y="25" width="52" height="36" rx="9" fill="#bff0d2"/><circle cx="49" cy="41" r="5" fill="#0f2a1c"/><circle cx="71" cy="41" r="5" fill="#0f2a1c"/><path d="M52 51q8 6 16 0" stroke="#0f2a1c" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="82" rx="54" ry="10" fill="#a56c38"/><ellipse cx="60" cy="79" rx="54" ry="10" fill="#e2b77a"/><ellipse cx="44" cy="77" rx="8" ry="4" fill="#1c1410"/><ellipse cx="68" cy="79" rx="8" ry="4" fill="#fff"/></svg></span><b>コンピュータと</b><small>1人で遊ぶ。強さは3段階</small></a></div>${FOOT()}`
+<a class="mode solo" href="#solo"><span class="mart"><svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true"><path d="M60 16V6" stroke="#0f2a1c" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="6" r="6" fill="#ff7a52"/><rect x="26" y="16" width="68" height="54" rx="16" fill="#0f2a1c"/><rect x="34" y="25" width="52" height="36" rx="9" fill="#bff0d2"/><circle cx="49" cy="41" r="5" fill="#0f2a1c"/><circle cx="71" cy="41" r="5" fill="#0f2a1c"/><path d="M52 51q8 6 16 0" stroke="#0f2a1c" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="82" rx="54" ry="10" fill="#a56c38"/><ellipse cx="60" cy="79" rx="54" ry="10" fill="#e2b77a"/><ellipse cx="44" cy="77" rx="8" ry="4" fill="#1c1410"/><ellipse cx="68" cy="79" rx="8" ry="4" fill="#fff"/></svg></span><b>コンピュータと</b><small>1人で遊ぶ。強さは3段階</small></a></div>${NEWSBOX()}${FOOT()}`
 :m==='solo'?`<h2>コンピュータと</h2><p class="lead">強さと順番を選んでから、ゲームを選んでください。</p>
 <div class="opts"><div role="group" aria-label="強さ"><span>強さ</span>${LVN.map((t,i)=>`<button class="hb" data-e="lv" data-n="${i}" aria-pressed="${(S.lv??1)===i}">${t}</button>`).join('')}</div>
 <div role="group" aria-label="順番"><span>あなたは</span>${['先手','後手'].map((t,i)=>`<button class="hb" data-e="first" data-n="${i}" aria-pressed="${(S.first||0)===i}">${t}</button>`).join('')}</div></div>${LIST('solo')}<p class="note">チンチロは運だけの勝負なので、強さは関係ありません。もう一度対戦すると、先手と後手が入れ替わります。</p>`
@@ -742,14 +759,14 @@ chinchiro:(b,a,e)=>{const r=ccEval(e.s.dice);return`プレイヤー${e.t+1}：${
 yacht:(b,a,e)=>`プレイヤー${e.s.turn+1}：${YC[e.v]}に${ysc(e.v,e.s.dice)}点`};
 let RV=null,PK=false;
 /* オンライン：同じ部屋のまま次のゲームを選ぶ */
-function pkRender(){document.body.classList.remove('face');for(const i of['back','leave','tools'])$(i).hidden=true;$('home').hidden=false;$('ttl').textContent='次のゲーム';bar();app.className='home';
+function pkRender(){document.body.classList.remove('face');for(const i of['back','leave','tools','guide'])$(i).hidden=true;$('home').hidden=false;$('ttl').textContent='次のゲーム';bar();app.className='home';
 app.innerHTML=`<h2>次は何で遊ぶ？</h2><p class="lead">選ぶと、相手の画面も同じゲームに切り替わります。招待リンクを送り直す必要はありません。</p>${LIST('pick')}<div class="endrow" style="margin-top:20px"><button class="btn alt" data-e="close">戻る</button></div>`}
 function openReview(){const g=GAMES[S.g],k=S.st.k,cp=o=>JSON.parse(JSON.stringify(o)),F=[g.init()],L=['開始'];
 if(k[0]&&k[0].s){if(S.g==='yacht'){F.length=0;L.length=0;k.forEach(e=>{F.push(e.s);L.push(NOTE.yacht(0,0,e))});F.push(frz(S.st));L.push('最終結果')}else k.forEach(e=>{F.push(e.s);L.push(NOTE.chinchiro(0,0,e))})}
 else for(const e of k){const b=F[F.length-1],a=cp(b);if('e'in e)a.sel=e.e;if(e.p)a.promo=cp(e.p);if(g.act(a,e.a,e.v)!=='move')break;F.push(a);L.push(NOTE[S.g](b,a,e))}
 clearBands();RV={F,L,i:F.length-1,g:S.g,zero:S.g==='yacht'?1:0};render();scrollTo(0,0)}
 function rvRender(){const g=GAMES[RV.g],s=RV.F[RV.i],n=RV.F.length-1;clearInterval(spinT);document.body.classList.remove('face');
-for(const i of['back','leave','tools'])$(i).hidden=true;$('home').hidden=false;$('ttl').textContent=g.name+'の棋譜';bar();
+for(const i of['back','leave','tools','guide'])$(i).hidden=true;$('home').hidden=false;$('ttl').textContent=g.name+'の棋譜';bar();
 const v=g.view(s),me=mySeat()===1;const T=me?v.bot:v.top,B=me?v.top:v.bot;app.className='play review '+RV.g;
 app.innerHTML=`<section class="pl top">${T.html}</section><div class="mid">${v.mid}</div><section class="pl bot">${B.html}</section>
 <section class="rv">${S.st&&!S.st.over?'<p class="hostoff" style="margin-bottom:10px">'+(S.g===RV.g?'次の対戦':GAMES[S.g].name+'の対戦')+'が始まっています</p>':''}<p class="cur" aria-live="polite">${RV.L[RV.i]}<small>${RV.i+RV.zero} / ${n+RV.zero}</small></p>
@@ -985,7 +1002,7 @@ const mine=inGame?`<section class="me${myTurn?' now':''}"><div class="meh"><b>${
 const wu=dfWait(P),skp=DF.host&&wu&&wu!==me&&(dfIsOff(wu)||DF.sk===wu+'|'+P.seq)?`<div class="row" style="justify-content:center;margin:0"><button class="btn alt" data-df="skip" data-u="${wu}">${esc(N[wu]||'?')}さんを飛ばす</button></div>`:'';
 const hoff=!DF.host&&DF.hostUid&&pl[DF.hostUid]&&dfIsOff(DF.hostUid)?'<p class="hostoff">ホストの接続が切れています。戻ってくるまでお待ちください</p>':'';
 return`${hoff}${skp}<div class="ops">${opp}</div><div class="table">${res||`<div class="flags">${flags}</div>${fieldH}<ul class="log">${(P.log||[]).slice(0,3).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`}</div>${mine}`}
-function dfRender(){$('back').hidden=true;$('leave').hidden=true;$('tools').hidden=true;$('home').hidden=false;$('lang').hidden=!!(DF.P&&DF.P.phase!=='lobby');$('ttl').textContent='大富豪（オンライン）';
+function dfRender(){$('back').hidden=true;$('leave').hidden=true;$('tools').hidden=true;$('guide').hidden=false;$('home').hidden=false;$('lang').hidden=!!(DF.P&&DF.P.phase!=='lobby');$('ttl').textContent='大富豪（オンライン）';
 const el=$('net');el.hidden=false;const pl=DF.players||{},n=Object.values(pl).filter(v=>v&&v.on!==false).length;
 $('netst').textContent=DF.err||(!DF.conn?'接続しています…':`つながっています（${n}人）`);$('netdot').className=DF.conn?'ok':'';
 app.className='play dfp';app.innerHTML=dfView()}
@@ -1011,7 +1028,7 @@ function showInv(){$('invp').textContent=DF?'このリンクをLINEなどで送�
 
 function render(){if(DF){dfRender();return}if(RV){rvRender();return}if(PK){if(S.st&&S.st.over){pkRender();return}PK=false}const g=S.g&&GAMES[S.g];const M=mySeat(),VS=M!==null;document.body.classList.toggle('face',!!S.face&&!VS);document.body.classList.toggle('guest',!!g&&M===1);$('face').setAttribute('aria-pressed',!!S.face);
 $('back').hidden=!g||!!ON;$('leave').hidden=true;$('tools').hidden=!g;$('ttl').textContent=g?g.name+(ON?'（オンライン）':''):'ちゃぶあそび';
-$('undo').hidden=!g||!!g.noUndo||!!ON;$('face').hidden=VS;$('snd').hidden=!g;$('home').hidden=!(g||S.mode);$('lang').hidden=!!g;$('snd').setAttribute('aria-pressed',S.snd!==false);$('undo').disabled=!S.h.length;bar();
+$('undo').hidden=!g||!!g.noUndo||!!ON;$('face').hidden=VS;$('snd').hidden=!g;$('home').hidden=!(g||S.mode);$('lang').hidden=!!g;$('guide').hidden=!g;$('snd').setAttribute('aria-pressed',S.snd!==false);$('undo').disabled=!S.h.length;bar();
 showBands();
 if(!g){clearInterval(spinT);app.className='home';app.innerHTML=HOME(S.mode);save();return}
 if(!S.st){app.className='play';app.innerHTML='<p class="banner" style="align-self:center">接続しています…</p>';return}
@@ -1042,16 +1059,43 @@ $('face').addEventListener('click',()=>{S.face=!S.face;render()});
 $('snd').addEventListener('click',()=>{S.snd=S.snd===false;if(S.snd)audio();render()});
 $('undo').addEventListener('click',()=>{if(!S.h.length)return;cpStop();do S.st=JSON.parse(S.h.pop());while(S.cpu&&S.h.length&&GAMES[S.g].seat(S.st)!==S.cpu.seat);if('sel'in S.st)S.st.sel=S.st.sel===-1||typeof S.st.sel==='number'?-1:null;if('promo'in S.st)S.st.promo=null;render()});
 let rt=0;$('reset').addEventListener('click',()=>{const b=$('reset');if(!rt){b.textContent='本当に？';rt=setTimeout(()=>{rt=0;b.textContent='最初から'},2500);return}clearTimeout(rt);rt=0;b.textContent='最初から';cpStop();S.st=fresh(S.g);S.h=[];if(ON)pub();render()});
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{if($('guidebox').open)$('guidebox').close();route()});
 function start(){const q=new URLSearchParams(location.search),r=q.get('r'),g=q.get('g');
 if(r&&/^[a-z0-9]{6,20}$/.test(r)&&g==='daifugo'){dfOpen(r,false);return}
 if(r&&/^[a-z0-9]{6,20}$/.test(r)&&GAMES[g]){try{const d=JSON.parse(localStorage.getItem('taimen'));if(d&&d.saved)S={...d,g:null,st:null,cpu:null}}catch(e){}goOnline(r,q.get('s')==='0'?0:1,g,false);return}
 try{const d=JSON.parse(localStorage.getItem('taimen'));if(d&&d.saved)S=d}catch(e){}if(S.face===undefined)S.face=true;route()}
+/* ---------- 各ゲームの遊び方（画面内） ----------
+   goal=勝ち方、how=手順、more=知っておくと困らないこと。ルールの処理を変えたら、ここも直す */
+const HELP={
+reversi:{ja:{goal:'最後に、自分の色の石が多い方の勝ちです。',how:['黒が先手です。光っているマスに石を置きます。','相手の石を縦・横・ななめではさむと、はさんだ石が自分の色に変わります。','置ける場所がないときは、自動で相手の番になります。'],more:['2人とも置けなくなったら終わりです。','角に置いた石は、二度と返されません。']},
+en:{goal:'Have more discs of your color at the end.',how:['Black goes first. Tap a marked square to place a disc.','Trap enemy discs in a straight line, in any direction, and they flip to your color.','If you have no move, the turn passes automatically.'],more:['The game ends when neither player can move.','A disc in a corner can never be flipped.']}},
+shogi:{ja:{goal:'相手の玉を、逃げられない形（詰み）にすると勝ちです。',how:['駒をタップすると、動ける場所が光ります。行き先をタップして動かします。','取った駒は「持ち駒」になり、自分の番に空いているマスへ打てます。','相手側の3段に入る・動く・出るときは、駒を裏返して強くできます（成り）。'],more:['自分の歩がある縦の列に、もう1枚の歩は打てません（二歩）。「と金」は数えません。','歩を打って詰ませるのは反則なので、その場所は選べません（打ち歩詰め）。','同じ局面のくり返し（千日手）は判定しません。続きそうなら、話し合って引き分けにしてください。']},
+en:{goal:'Checkmate the enemy king.',how:['Tap a piece to see where it can go, then tap a square to move.','Captured pieces join your hand. On your turn you can drop one on an empty square instead of moving.','A piece that enters, moves within or leaves the far three rows may promote.'],more:['You cannot drop a pawn on a file that already has your unpromoted pawn.','You cannot give checkmate by dropping a pawn.','Repeated positions are not detected. If the game loops, agree on a draw.','The small letters on the pieces: K king, R rook, B bishop, G gold, S silver, N knight, L lance, P pawn. A + means promoted.']}},
+chess:{ja:{goal:'相手のキングを、逃げられない形（チェックメイト）にすると勝ちです。',how:['白が先手です。駒をタップすると、動ける場所が光ります。','相手の駒がいるマスに進むと、その駒を取れます。','ポーンが一番奥まで進むと、クイーンなどに変われます（昇格）。'],more:['キャスリングは、キングを横に2マス動かすとできます。','アンパッサンにも対応しています。','チェックされていないのに動かせる駒がないと、引き分けです（ステイルメイト）。','同じ局面のくり返しなどによる引き分けは判定しません。続きそうなら、話し合って決めてください。']},
+en:{goal:'Checkmate the enemy king.',how:['White goes first. Tap a piece to see where it can go.','Move onto an enemy piece to capture it.','A pawn that reaches the far row is promoted to a queen, rook, bishop or knight.'],more:['To castle, move the king two squares sideways.','En passant is supported.','If a player has no legal move and is not in check, it is a draw (stalemate).','Draws by repetition and similar rules are not detected. Agree on a draw if the game loops.']}},
+gomoku:{ja:{goal:'縦・横・ななめのどれかに、自分の石を5つ以上並べると勝ちです。',how:['黒が先手です。線の交わるところをタップすると、石が薄く出ます。','同じ場所をもう一度タップすると決定です。'],more:['盤は13×13です。','三々などの禁じ手はありません。6つ以上並んでも勝ちです。','両はしが空いた3つ並びは、早めに止めましょう。']},
+en:{goal:'Get five or more of your stones in a row, in any direction.',how:['Black goes first. Tap a point to preview your stone.','Tap the same point again to confirm.'],more:['The board is 13 by 13.','There are no forbidden moves, and six or more in a row also wins.','Block a row of three early if both ends are open.']}},
+hasami:{ja:{goal:'相手の駒を、先に5枚取った方の勝ちです。',how:['駒は、縦か横に好きなだけまっすぐ進めます。ほかの駒は飛び越せません。','相手の駒を、縦か横に2枚ではさむと取れます。並んだ駒は、まとめて取れます。'],more:['自分から相手の駒の間に入ったときは、取られません。','すみの駒は、となりの2マスをふさぐと取れます。','相手が1枚も動かせなくなっても勝ちです。','はさみ将棋は地域でルールが違います。これは「ちゃぶあそび」のルールです。']},
+en:{goal:'Be the first to capture five enemy pieces.',how:['Pieces move any distance in a straight line, up, down or sideways. They cannot jump.','Trap enemy pieces between two of yours, in a row or column, to capture them. A whole line can be taken at once.'],more:['Moving in between two enemy pieces is safe.','Capture a corner piece by blocking the two squares next to it.','You also win if your opponent has no move.','Rules vary by region. These are the ones used in Chabu Asobi.']}},
+mancala:{ja:{goal:'自分のゴール（右はし）に、石を多く集めた方の勝ちです。',how:['自分側の穴を1つ選ぶと、中の石が反時計回りに1つずつ配られます。相手のゴールは飛ばします。','最後の石が自分のゴールに入ったら、もう1回動かせます。','最後の石が自分側の空の穴に入ると、その石と向かいの石をまとめて取れます（向かいに石があるとき）。'],more:['どちらかの穴が全部空になったら終わりです。残った石は、その側の人のものになります。','これは「カラハ」というルールです。']},
+en:{goal:'Collect more stones in your store, on your right.',how:['Pick one of your pits. Its stones are dropped one by one, counterclockwise, skipping the opponent’s store.','If the last stone lands in your store, go again.','If the last stone lands in an empty pit on your side, you take it and the stones opposite, if there are any.'],more:['The game ends when all pits on one side are empty. The stones left go to the player on that side.','This version is called Kalah.']}},
+chinchiro:{ja:{goal:'3つのサイコロで役を比べます。先に5勝した方の勝ちです。',how:['役が出るまで、1回の番に最大3回まで振れます。','2つが同じ目なら、残りの1つが自分の「目」になります。大きいほど強いです。','2人が振り終わったら、役の強い方が1勝。同じ強さなら引き分けです。'],more:['強い順：ピンゾロ（1・1・1）→ ゾロ目（6が最強）→ シゴロ（4・5・6）→ 6の目 〜 1の目 → 目なし → ヒフミ（1・2・3）','先に振る人は、1勝負ごとに入れ替わります。','チンチロは場所によって役や強さが違います。これは「ちゃぶあそび」のルールです。']},
+en:{goal:'Compare hands with three dice. First to five wins.',how:['Roll up to three times on your turn, until you make a hand.','If two dice match, the third is your point. Higher is better.','When both have rolled, the stronger hand wins the round. Equal hands draw.'],more:['Strongest to weakest: 1-1-1, other triples (6s highest), 4-5-6, point 6 down to point 1, no point, 1-2-3.','The first roller switches every round.','Chinchiro rules vary. These are the ones used in Chabu Asobi.']}},
+yacht:{ja:{goal:'12個の欄を全部埋めて、合計点の高い方の勝ちです。',how:['5つのサイコロを振り、タップして止めます。','残したいサイコロを選んで、振り直します。最初を入れて3回まで振れます。','空いている欄を1つ選んで、点を入れます。合う役がなければ0点です。'],more:['エース〜シックスの合計が63点以上で、ボーナス35点。','フォーダイス・フルハウス・チョイスは、5つの目の合計点。','S.ストレート（4つ続く）15点、B.ストレート（5つ続く）30点、ヨット（全部同じ）50点。']},
+en:{goal:'Fill all 12 boxes. The higher total wins.',how:['Roll five dice and tap them to stop.','Choose the dice to keep and roll the rest. You get three rolls in total.','Pick an open box to score. If nothing fits, it scores zero.'],more:['63 or more from Aces to Sixes earns a 35-point bonus.','Four of a Kind, Full House and Choice score the total of all five dice.','S. Straight (four in a row) 15, B. Straight (five in a row) 30, Yacht (all the same) 50.']}},
+daifugo:{ja:{goal:'手札を早くなくした人ほど上の順位です。1位は大富豪、最下位は大貧民になります。',how:['場に出ているカードと同じ枚数で、もっと強いカードを出します。同じ数字なら、まとめて出せます。','出せないとき、出したくないときは「パス」。ほかの人が出せば、また出せます。','全員がパスしたら場が流れ、最後に出した人が好きなカードから始めます。'],more:['強い順：ジョーカー → 2 → A → K → … → 4 → 3。ジョーカーは、ほかのカードの代わりにもなります。','革命・8切り・階段などのルールは、始める前にホストが選べます。今回のルールは部屋の画面に出ています。','階段には、前の階段の一番強い数字より上から始まる、同じ枚数の階段だけ出せます。','しばらくつながらない人の番は、自動で飛ばします。']},
+en:{goal:'Get rid of your cards early. First place becomes the Tycoon, last place the Beggar.',how:['Play the same number of cards as the last play, but stronger. Cards of the same number can be played together.','Pass if you cannot or do not want to play. You can join in again after someone else plays.','When everyone passes, the table clears and the last player to play leads with any cards.'],more:['Strongest to weakest: Joker, 2, A, K, down to 4, 3. A Joker can also stand in for another card.','The host picks extra rules such as Revolution and 8 Stop before starting. The rules in use are listed in the room.','A run must be beaten by a run of the same length that starts above its highest card.','Players who stay offline are skipped automatically.']}}};
+function openGuide(){const k=DF?'daifugo':S.g;if(!HELP[k])return;const en=LANG==='en',h=HELP[k][en?'en':'ja'],nm=k==='daifugo'?'大富豪':GAMES[k].name,li=a=>a.map(x=>`<li>${x}</li>`).join('');
+$('guidebody').innerHTML=`<h2>${en?`How to play ${tr(nm)}`:nm+'の遊び方'}</h2><p class="gg">${h.goal}</p><h3>${en?'Your turn':'進め方'}</h3><ol>${li(h.how)}</ol><h3>${en?'Good to know':'知っておくと安心'}</h3><ul>${li(h.more)}</ul>${k==='mancala'||k==='yacht'?`<p><a href="${en?'en/':''}howto/${k}/" target="_blank" rel="noopener">${en?'Full guide with pictures and tips':'図解とコツをくわしく見る'}</a></p>`:''}`;
+$('guideclose').textContent=en?'Close':'閉じる';const d=$('guidebox');if(!d.open)d.showModal();$('guidebody').scrollTop=0;track('guide_open',{game:k})}
+$('guide').addEventListener('click',openGuide);$('guideclose').addEventListener('click',()=>$('guidebox').close());
+$('guidebox').addEventListener('click',e=>{if(e.target===$('guidebox'))$('guidebox').close()});
+
 /* ---------- 英語表示 ----------
    画面は日本語で組み立て、表示の直前に文字だけを英訳する。
    新しい文言を足したら EN（そのままの文）か ENP（数字や名前が入る文）にも足す。 */
 const JP=/[ぁ-んァ-ヶ一-龥々：（）！・]/;
-const EN={'ちゃぶあそび':'Chabu Asobi','トップ':'Home','マンカラの遊び方':'How to play mancala','ヨットの遊び方':'How to play Yacht','プライバシー':'Privacy','案内':'Site links','← 戻る':'← Back','退出':'Leave','招待リンク':'Invite link','向かい合わせ':'Face to face','音':'Sound','待った':'Undo','最初から':'Restart','本当に？':'Sure?',
+const EN={'ちゃぶあそび':'Chabu Asobi','トップ':'Home','遊び方':'Rules','お問い合わせ':'Contact','マンカラの遊び方':'How to play mancala','ヨットの遊び方':'How to play Yacht','プライバシー':'Privacy','案内':'Site links','← 戻る':'← Back','退出':'Leave','招待リンク':'Invite link','向かい合わせ':'Face to face','音':'Sound','待った':'Undo','最初から':'Restart','本当に？':'Sure?',
 '友達を招待':'Invite a friend','このリンクを送ると、相手は自分のスマホで部屋に入れます。あなたが先手（下側）です。':'Send this link and your friend can join on their own phone. You play first (bottom side).','このリンクをLINEなどで送ると、みんな自分のスマホで部屋に入れます（3〜6人）。':'Send this link and everyone can join on their own phone (3–6 players).','LINEなどで送る':'Send','コピー':'Copy','閉じる':'Close','コピーしました':'Copied','コピーできませんでした':'Could not copy','コピーしました。LINEなどに貼り付けて送ってください':'Copied. Paste it into a message to send','リンクを長押ししてコピーしてください':'Press and hold the link to copy it',
 'リバーシ':'Reversi','将棋':'Shogi','チェス':'Chess','五目並べ':'Gomoku','はさみ将棋':'Hasami Shogi','マンカラ':'Mancala','チンチロ':'Chinchiro','ヨット':'Yacht','大富豪':'Daifugo',
 '白黒の石を挟んでひっくり返す':'Trap and flip the discs','持ち駒も使える日本の将棋':'Japanese chess with piece drops','キャスリングも昇格もあり':'With castling and promotion','先に5つ並べた方の勝ち':'First to five in a row wins','相手の駒をはさんで取る':'Sandwich pieces to capture','石を配って、ゴールに集める':'Sow stones and fill your store','3つのサイコロで役を競う':'Three-dice showdown','5つのサイコロで役を作る':'Make hands with five dice','3〜6人で遊べるトランプ':'Card game for 3–6 players',
@@ -1102,7 +1146,7 @@ function tr(t){if(LANG!=='en'||!JP.test(t))return t;const k=t.trim();if(Object.h
 const LKEY='tm-lang',pickLang=()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||q==='ja')return q;let v=null;try{v=localStorage.getItem(LKEY)}catch(e){}return v==='en'||v==='ja'?v:/^ja\b/i.test(navigator.language||'ja')?'ja':'en'};
 let LANG=pickLang();const trOrg=new WeakMap();
 /* 駒の字・参加者の名前・言語ボタンは訳さない */
-const trSkip=e=>!e||!!e.closest('.km,#lang,script,style')||(!!e.closest('.op>b,.meh>b,.plist>li>b,.res b,.av')&&e.textContent!=='ホスト');
+const trSkip=e=>!e||!!e.closest('.km,#lang,#guidebody,script,style')||(!!e.closest('.op>b,.meh>b,.plist>li>b,.res b,.av')&&e.textContent!=='ホスト');
 function trText(n){const e=n.parentElement;if(!JP.test(n.data)||trSkip(e))return;const v=e.closest('.ti')&&n.data==='大富豪'?'Tycoon':tr(n.data);if(v!==n.data){trOrg.set(n,[n.data,v]);n.data=v}}
 function trAttr(e){for(const a of['aria-label'])if(e.hasAttribute(a)){const o=e.getAttribute(a),v=tr(o);if(v!==o){trOrg.set(e,[o,v]);e.setAttribute(a,v)}}}
 function trTree(x){if(LANG!=='en')return;if(x.nodeType===3){trText(x);return}if(x.nodeType!==1)return;trAttr(x);const w=document.createTreeWalker(x,5);while(w.nextNode())w.currentNode.nodeType===3?trText(w.currentNode):trAttr(w.currentNode)}
