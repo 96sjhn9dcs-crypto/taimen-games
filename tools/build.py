@@ -6,7 +6,7 @@ import json,math,os
 BASE='https://chabuasobi.com/'
 GA='G-N5FME81988'  # 例: 'G-XXXXXXXXXX'。空なら計測しない
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CSS=''':root{--bg:#3a2618;--bg2:#4a3120;--ink:#f6efe2;--soft:#d8c9b3;--acc:#ff7a52;--wood:#e2b77a;--felt:#1f7a4d;color-scheme:dark}
+CSS=''':root{--bg:#79502f;--bg2:#8f6340;--ink:#fffaf0;--soft:#f6e6cf;--acc:#ff9166;--wood:#ffe0a0;--felt:#2c9360;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Zen Maru Gothic",system-ui,sans-serif;overflow-wrap:break-word}
 header,footer{background:var(--bg2)}header div,footer div{max-width:720px;margin:auto;padding:12px 16px;display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
@@ -20,7 +20,7 @@ p{margin:0 0 14px}li{margin:0 0 6px}ol,ul{padding-left:1.5em}
 table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #ffffff24;vertical-align:top}th{color:var(--soft);font-weight:700}td:first-child{font-weight:700}td:last-child{text-align:right;white-space:nowrap}
 .dice{display:inline-flex;gap:3px;vertical-align:middle}.dice svg{width:22px;height:22px}a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .cs{display:inline-flex;gap:2px;white-space:nowrap}.cs b{display:inline-grid;place-items:center;width:27px;height:36px;border-radius:5px;background:#fbf7ef;color:#1e1a16;font-size:14px;line-height:1.05;text-align:center}.cs b.r{color:#c41e1e}.cs b.x{opacity:.35}
-.ib{display:inline-block}.act td:first-child{white-space:nowrap}.scr{overflow-x:auto}.bj{table-layout:fixed;font-size:14px;border-spacing:2px;border-collapse:separate}.bj th,.bj td{padding:6px 0;text-align:center!important;border:0;border-radius:5px}.bj tr>:first-child{width:64px;text-align:left!important;font-size:13px;line-height:1.25}.bj .H{background:#1f7a4d;color:#fff}.bj .S{background:#6b4a33;color:#fff}.bj .D{background:#ffd27a;color:#2a1408;font-weight:900}
+.ib{display:inline-block}.act td:first-child{white-space:nowrap}.scr{overflow-x:auto}.bj{table-layout:fixed;font-size:14px;border-spacing:2px;border-collapse:separate}.bj th,.bj td{padding:6px 0;text-align:center!important;border:0;border-radius:5px}.bj tr>:first-child{width:64px;text-align:left!important;font-size:13px;line-height:1.25}.bj .H{background:#1f7a4d;color:#fff}.bj .S{background:#4d3220;color:#fff}.bj .D{background:#ffd27a;color:#2a1408;font-weight:900}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:18px 0}.pc{background:var(--bg2);border-radius:16px;padding:14px}.pc h3{margin:0 0 6px}.pc p{font-size:15px;line-height:1.6;margin:8px 0 0}.pc div{display:flex;gap:12px}.pc figure{margin:0;flex:1}.pc figcaption{margin-top:4px;text-align:center}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}'''
 COL=['#ff7a52','#7fd4a0','#6ab0ff','#ffd678','#f3ecff']
@@ -271,7 +271,7 @@ def page(slug,l,title,desc,h1,body,faq=None,cta=None,game=None):
 <title>{title}</title><meta name="description" content="{desc}">
 <link rel="canonical" href="{BASE}{p}"><link rel="alternate" hreflang="{l}" href="{BASE}{p}"><link rel="alternate" hreflang="{o}" href="{BASE}{path(slug,o)}">
 <meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{BASE}{p}"><meta property="og:image" content="{BASE}{img}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{up}favicon.png"><meta name="theme-color" content="#3a2618">
+<link rel="icon" href="{up}favicon.png"><meta name="theme-color" content="#79502f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style>{''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}{ga}</head>
 <body><header><div><a href="{top}">{N[0]}</a><a href="{up}{path(slug,o)}" lang="{o}">{N[2]}</a></div></header>
