@@ -1317,7 +1317,9 @@ r.hold.forEach((v,i)=>{if(!!v!==!!s.held[i])s.held[i]=v?1:0});cpBusy=JSON.string
 const t0=Date.now(),wait=s.skip&&s.turn>=0?0:s.m?bmWait(s):g==='mancala'&&s.sow.length?500+s.sow.length*110:g==='holdem'||g==='blackjack'?1100:650;
 later(s.skip?0:120,()=>cpAsk(g,hideHand(g,JSON.parse(key)),S.cpu.lv).then(A=>{if(!ok())return;later(Math.max(0,wait-(Date.now()-t0)),()=>A.forEach(([a,v],i)=>doAct(a,String(v),i<A.length-1)))}))}
 /* 1操作を実行して記録・描画する。人もコンピュータもここを通る */
-function doAct(a,v,quiet){const g=GAMES[S.g],snap=JSON.stringify(S.st),r=g.act(S.st,a,v);const k0=S.st.k&&S.st.k.length;record(JSON.parse(snap),a,v,r);if(k0===0&&S.st.k&&S.st.k.length===1)track('game_start',ginfo());if(r==='move'&&!ON){S.h.push(snap);if(S.h.length>300)S.h.shift()}if(r==='spin')snd('rattle');
+/* 対局の開始は、最初の1手（駒を選んだだけは除く）で1回だけ数える。gs は数え終わった印で、待ったでも消えない */
+const moved=(snap,s)=>{const f=o=>JSON.stringify({...o,sel:0,promo:0,anim:0,msg:0,k:0});return f(JSON.parse(snap))!==f(s)};
+function doAct(a,v,quiet){const g=GAMES[S.g],snap=JSON.stringify(S.st),r=g.act(S.st,a,v);const k0=S.st.k&&S.st.k.length;record(JSON.parse(snap),a,v,r);const first=!S.st.gs&&!k0&&moved(snap,S.st);if(first){S.st.gs=1;track('game_start',ginfo())}if(r==='move'&&!ON){S.h.push(first?JSON.stringify({...JSON.parse(snap),gs:1}):snap);if(S.h.length>300)S.h.shift()}if(r==='spin')snd('rattle');
 if(ON){const strip=o=>JSON.stringify({...o,sel:0,promo:0});if(strip(S.st)!==strip(JSON.parse(snap)))pub()}if(!quiet)render()}
 
 /* ---------- オンライン対戦 ---------- */
