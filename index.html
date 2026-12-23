@@ -13,13 +13,13 @@
 <meta name="google-site-verification" content="05rlX-12QIDyf77QV3Sa61EbY7pXKzMuo0FPEKzvhFo" />
 <link rel="canonical" href="https://chabuasobi.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ちゃぶあそび"><meta property="og:title" content="ちゃぶあそび｜無料で遊べる2人用ゲーム集"><meta property="og:description" content="1台を挟んで、離れた友達と、1人でコンピュータと。登録なしで遊べます。"><meta property="og:url" content="https://chabuasobi.com/"><meta property="og:image" content="https://chabuasobi.com/og.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#79502f">
+<meta name="theme-color" content="#3a2618">
 <meta name="apple-mobile-web-app-title" content="ちゃぶあそび">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#79502f;--bg2:#8f6340;--felt:#2c9360;--line:#12603b;--ink:#fffaf0;--soft:#f6e6cf;--acc:#ff9166;--wood:#ffe0a0;--wood2:#c8955a}
+:root{color-scheme:light dark;--bg:light-dark(#3a2618,#1e140c);--bg2:light-dark(#4a3120,#2a1c11);--felt:light-dark(#1f7a4d,#17603c);--line:light-dark(#0e4a2e,#0a3a23);--ink:#f6efe2;--soft:#d8c9b3;--acc:#ff7a52;--wood:#e2b77a;--wood2:#c8955a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* 連続タップで画面が拡大されないようにする（2本指での拡大は残す） */
 *{box-sizing:border-box;min-width:0;touch-action:manipulation}
@@ -95,9 +95,9 @@ button.card{font:inherit;text-align:left;cursor:pointer}
 #guidebox ol,#guidebox ul{margin:0;padding-left:1.4em}#guidebox li{margin:0 0 7px;line-height:1.65}#guidebox a{color:var(--wood);display:inline-block;padding:8px 0}#guidebox[open]{display:flex;flex-direction:column}#guidebody{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:22px 20px 12px}#guideclose{flex:none;margin:12px 20px 18px}
 .news{margin-top:32px;padding:18px 18px 8px;border-radius:20px;background:var(--bg2)}.news h3{margin:0 0 6px;font-size:18px;font-weight:900}.news ul{list-style:none;margin:0;padding:0}.news li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;padding:10px 0;border-top:1px solid #ffffff1f;font-size:15px;line-height:1.6}.news time{color:var(--soft);font-variant-numeric:tabular-nums}.news summary{padding:12px 0;cursor:pointer;color:var(--wood);font-size:15px}
 .foot{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:28px;font-size:15px}.foot a{color:var(--soft);padding:10px 0}
-.mode.solo{background:#93ddb0;color:#0f2a1c}.opts{display:grid;gap:10px;margin:0 0 22px}.opts div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.opts span{min-width:4.2em;font-weight:700}.opts .hb{min-height:44px;padding:0 12px;font-size:15px}
+.mode.solo{background:#6cc795;color:#0f2a1c}.opts{display:grid;gap:10px;margin:0 0 22px}.opts div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.opts span{min-width:4.2em;font-weight:700}.opts .hb{min-height:44px;padding:0 12px;font-size:15px}
 .pl .cpn{color:var(--soft);font-size:13px}
-.mode.near{background:#ff9a70}.mode.far{background:#f6cf8c}
+.mode.near{background:#ff7a52}.mode.far{background:#e2b77a}
 .mode b{font-size:26px;font-weight:900;line-height:1.2}.mode small{font-size:15px}
 .mart{height:110px;display:flex;align-items:center;gap:12px}
 .mart img{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 16px rgba(0,0,0,.3)}
@@ -1081,7 +1081,7 @@ const LIST=m=>`<div class="cards">${Object.keys(GAMES).map(k=>m==='far'||m==='pi
 /* お知らせ：新しいものを上に足す。4件目からは「過去のお知らせ」に入る */
 const NEWS=[
 ['2026-12-23','大富豪をコンピュータと遊べるようになりました。オンラインの部屋では、決めた人数に足りない席にコンピュータが入ります。','Play Daifugo against the computer. In online rooms, the computer now fills empty seats up to the table size you choose.'],
-['2026-12-23','全体の色を明るくし、アイコンを新しくしました。','A brighter look and a new icon.'],
+['2026-12-23','アイコンを新しくしました。','A new icon.'],
 ['2026-12-23','将棋の「パチッ」をはじめ、すべてのゲームに音を付けました。「音」ボタンで切れます。','Every game now has its own sounds, like the snap of a shogi piece. Use the Sound button to turn them off.'],
 ['2026-12-23','ブラックジャックが、2〜6人でディーラーに挑むテーブルになりました。コンピュータ戦でもオンラインでも遊べます。','Blackjack is now a table for 2–6 players against the dealer, solo or online.'],
 ['2026-12-23','ヨットの振り方と見た目を新しくしました。カップを振って、赤いマットにまとめて転がします。','Yacht has a new look: shake the cup and throw all the dice onto the red mat.'],
