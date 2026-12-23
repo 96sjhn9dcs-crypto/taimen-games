@@ -88,7 +88,7 @@ b=f'''<p class="lead">ヨットは、5個のサイコロで役を作り、合計
 <h2 id="hands">役と点数の一覧</h2>{tbl('ja')}
 <h3>ボーナスは35点</h3><p>エースからシックスまでの合計が63点以上になると、35点が加わります。それぞれの目を3個ずつそろえると、ちょうど63点です。</p>
 <h2>勝つためのコツ</h2><ul><li><b>5と6は4個を狙う。</b>大きい目で多めに取っておくと、1や2が少なくてもボーナスに届きます。</li><li><b>エースの欄は逃げ場にする。</b>うまくいかなかったときに使えば、失う点が少なくて済みます。</li><li><b>チョイスは後まで残す。</b>どんな目でも点が入るので、困ったときに助かります。</li><li><b>ヨットを追いかけすぎない。</b>3回とも狙い続けても、そろうのは22回に1回ほどです。同じ目が3個そろってから考えても遅くありません。</li></ul>''',
-cta=('役を覚えたら、振ってみよう','回っているサイコロを、自分でタップして止められます。登録はいりません。','コンピュータと遊ぶ','2人で向かい合って遊ぶ'))
+cta=('役を覚えたら、振ってみよう','湯のみを振って、お盆にサイコロを転がします。登録はいりません。','コンピュータと遊ぶ','2人で向かい合って遊ぶ'))
 G['yacht','en']=dict(t='Yacht Dice Game Rules: Scoring Chart and Tips',d='How to play Yacht with five dice: the turn order, every scoring box with examples, the 35-point bonus and simple strategy. Then play free against the computer.',h='How to play Yacht',
 faq=[('Why are these scores different from the ones I know?','Yacht has several scoring systems. Older rules, for example, have no 35-point bonus, and their two straights (1 to 5 and 2 to 6) both score 30. Agree on the scores before you play.'),('What is the difference between Yacht and Yahtzee?','Yahtzee is a close relative with 13 boxes. It adds Three of a Kind and gives fixed scores: 25 for a Full House, 30 and 40 for the straights.'),('What if my dice fit nothing?','Pick an open box and score zero. You must fill exactly one box each turn.'),('Does five of a kind count as a Full House?','Not in Chabu Asobi. A Full House needs three of one number and two of a different one.')],
 b=f'''<p class="lead">Yacht is a dice game. Roll five dice, build hands and add up your points. Luck helps, but which dice you keep and which box you fill decide the game.</p>
@@ -98,7 +98,7 @@ b=f'''<p class="lead">Yacht is a dice game. Roll five dice, build hands and add 
 <h2 id="hands">Scoring chart</h2>{tbl('en')}
 <h3>The 35-point bonus</h3><p>Score 63 or more in total from Aces to Sixes and you get 35 extra points. Three of each number comes to exactly 63.</p>
 <h2>Tips for winning</h2><ul><li><b>Aim for four 5s or 6s.</b> Extra points there make up for a poor score in Aces or Twos.</li><li><b>Use Aces as your escape.</b> When a turn goes wrong, that box costs you the least.</li><li><b>Save Choice for later.</b> It scores with any dice, so it rescues a bad roll.</li><li><b>Don't chase the Yacht.</b> Even if you go for it on all three rolls, it comes about once in 22 turns. Wait until you have three of a kind.</li></ul>''',
-cta=('Know the boxes? Roll','Tap each spinning die to stop it yourself. No sign-up needed.','Play the computer','Play face to face'))
+cta=('Know the boxes? Roll','Shake the cup and throw the dice onto the tray. No sign-up needed.','Play the computer','Play face to face'))
 P={'ja':('プライバシーについて｜ちゃぶあそび','ちゃぶあそびで扱う情報と、その使い道について。','プライバシーについて','''<p class="lead">ちゃぶあそびは、会員登録なしで遊べます。住所や電話番号などを入力してもらうことはありません。</p>
 <h2>アクセスの計測</h2><p>どのゲームがどれくらい遊ばれているかを知り、改善に役立てるために、Googleアナリティクスを使っています。Cookieを使い、見たページ、遊んだゲームと遊び方、おおまかな地域、端末の種類などの情報がGoogleに送られます。名前は送りません。招待リンクの部屋番号も、送らない設定にしています。広告のための利用は切っています。ヨーロッパからのアクセスでは、計測用のCookieを使いません。</p><p>計測を止めたいときは、ブラウザでCookieを無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja">Googleのオプトアウト用アドオン</a>を使ってください。Googleでの扱いは<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Googleの説明ページ</a>にあります。</p>
 <h2>オンライン対戦</h2><p>離れた友達との対戦には、GoogleのFirebaseを使っています。対戦の内容、端末ごとに自動で付く番号、大富豪で入力した名前が送られ、同じ部屋の人に表示されます。名前には、本名ではなくニックネームを使ってください。</p>
