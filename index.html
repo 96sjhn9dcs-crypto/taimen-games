@@ -1316,7 +1316,7 @@ const ok=new Set;for(let r=0;r<8;r++)for(let c=0;c<8;c++)for(const m of chLegal(
 const r=R.length<2?{m:R[0]}:aiDeep(G,me,T,40,R);const f=r.m&127,t=r.m>>7&127,pr=r.m>>14&7;return[['sq',(f>>4)*8+(f&7)],['sq',(t>>4)*8+(t&7)],...(pr?[['pr',NM[pr]]]:[])]}
 
 /* 将棋：11x11の番兵つき盤。先手の駒は正、後手の駒は負、成り駒は+8 */
-function dShogi(s,T){const W=99,B=new Int8Array(121).fill(W),ID={P:1,L:2,N:3,S:4,G:5,B:6,R:7,K:8},NMS='.PLNSGBRK',V=[0,100,270,300,460,530,820,980,0,540,510,520,530,0,1130,1330],HV=[0,115,290,320,500,580,920,1100];
+function dShogi(s,T,pre){const W=99,B=new Int8Array(121).fill(W),ID={P:1,L:2,N:3,S:4,G:5,B:6,R:7,K:8},NMS='.PLNSGBRK',V=[0,100,270,300,460,530,820,980,0,540,510,520,530,0,1130,1330],HV=[0,115,290,320,500,580,920,1100];
 const GD=[-12,-11,-10,-1,1,11],SD=[-12,-11,-10,10,12],KD=[-12,-11,-10,-1,1,10,11,12],ST=[0,[-11],0,[-23,-21],SD,GD,0,0,KD,GD,GD,GD,GD,0,[-11,-1,1,11],[-12,-10,10,12]],SL=[0,0,[-11],0,0,0,[-12,-10,10,12],[-11,-1,1,11],0,0,0,0,0,0,[-12,-10,10,12],[-11,-1,1,11]];
 /* 王手の判定用：向きごとに、1歩・遠くまで利く駒 */
 const AS=[],AL=[];for(let t=0;t<16;t++){AS.push(KD.map(d=>(ST[t]||[]).includes(d)||(SL[t]||[]).includes(d)));AL.push(KD.map(d=>(SL[t]||[]).includes(d)))}
@@ -1355,7 +1355,15 @@ init(s.b,s.hand);const o=s.turn,me=o?-1:1;if(me<0){G.a^=Z0[4000];G.b^=Z1[4000]}
 /* 最初の手は、ルールどおりの手だけにする（打ち歩詰めなどもここで外れる） */
 const ok=new Map;for(let r=0;r<9;r++)for(let c=0;c<9;c++){const q=s.b[r][c];if(q&&q.o===o)for(const[y,x]of shBM(s,r,c)){const cp=canP(q,r,y),mu=mustP(q.t,o,y),A=[['sq',r*9+c],['sq',y*9+x]],b=at(y,x)|at(r,c)<<7;if(cp)ok.set(b|1<<15,mu?A:[...A,['pr','1']]);if(!cp||!mu)ok.set(b,cp?[...A,['pr','0']]:A)}}
 for(const t of HO)if(s.hand[o][t]>0)for(const[y,x]of shDrops(s,t,o))ok.set(at(y,x)|(120+ID[t])<<7,[['hd',o+t],['sq',y*9+x]]);
-G.wd=1;const L=G.gen(me,false).filter(m=>ok.has(m));G.wd=0;const r=L.length<2?{m:L[0]}:aiDeep(G,me,T,40,L);return ok.get(r.m)||[...ok.values()][0]}
+G.wd=1;const L=G.gen(me,false).filter(m=>ok.has(m));G.wd=0;const get=m=>ok.get(m)||[...ok.values()][0];if(L.length<2)return pre||get(L[0]);
+/* 取られるだけの手（捨て駒）か。そのマスで駒を取り合ったときの損で見る */
+const tk=(t,p)=>{let b=0,a=1e9,bm=0;for(const m of G.gen(p,true)){if((m&127)!==t)continue;G.mk(m,p);const x=G.ill(p);G.un(m,p);if(x)continue;const q=V[B[m>>7&127]*p]||2e3;if(q<a){a=q;bm=m}}if(bm){const w=V[Math.abs(B[t])]||0;G.mk(bm,p);b=Math.max(0,w-tk(t,-p));G.un(bm,p)}return b},
+waste=m=>{const t=m&127,w=V[Math.abs(B[t])]||0;G.mk(m,me);const x=tk(t,-me)-w;G.un(m,me);return x>=80};
+let m0=0;if(pre){const j=JSON.stringify(pre);for(const[m,a]of ok)if(JSON.stringify(a)===j)m0=m;if(!m0||!waste(m0))return pre}
+const r=aiDeep(G,me,T,40,L),bad=pre?m0:r.m;
+/* 負けているときに、読みの外へ負けを先送りするだけの捨て駒をしない。捨て駒を外して、いちばん粘れる自然な手を選びなおす */
+if(r.v>-700||!waste(bad))return pre||get(r.m);const N=L.filter(m=>!waste(m));if(!N.length)return pre||get(r.m);
+const u=N.length<2?{m:N[0],v:-DW}:aiDeep(G,me,Math.min(T*.6,2500),40,N);if(u.v<-DW+1e3&&r.v>-2200)return get(pre&&r.v>-700?bad:r.m);return get(u.m)}
 
 /* 五目並べ：線の形を1手ごとに更新しながら読む */
 const GT=new Int16Array(177147).fill(-1);
@@ -1395,6 +1403,8 @@ const DEEP={reversi:dReversi,mancala:dMancala,hasami:dHasami,tosenbo:dTosenbo,ch
 const AI={tosenbo:aiTosenbo,holdem:aiHoldem,blackjack:aiBlackjack,reversi:aiReversi,chess:aiChess,shogi:aiShogi,gomoku:aiGomoku,hasami:aiHasami,mancala:aiMancala,yacht:aiYacht,bozu:()=>[['draw',0]]};
 /* レベル8〜10は深い読みを使う。最初の1手だけは、毎回同じ対局にならないようレベル7に任せる */
 for(const g in DEEP){const f=AI[g];AI[g]=(s,l)=>{if(l<8||s.k&&s.k.length<2)return f(s,Math.min(l,7));try{return DEEP[g](s,D3[g][Math.min(l,10)-8])}catch(e){return f(s,7)}}}
+/* レベル4〜7の将棋も、負けぎわの捨て駒だけは同じ目で見なおす */
+{const f=AI.shogi;AI.shogi=(s,l)=>{const a=f(s,l);if(l<4||l>7||!s.k||s.k.length<30)return a;try{return dShogi(s,500,a)}catch(e){return a}}}
 
 /* ---------- 共通 ---------- */
 const GAMES={reversi:R,shogi:SH,chess:CH,gomoku:GM,hasami:HS,tosenbo:TWG,mancala:MK,chinchiro:CC,yacht:Y,holdem:HD,blackjack:BJ,bozu:BZ};
@@ -1417,6 +1427,7 @@ const XN={daifugo:'大富豪',hockey:'エアホッケー',pong:'卓球',badminto
 const LIST=m=>`<div class="cards">${Object.keys(GAMES).map(k=>m==='far'||m==='pick'?`<button class="card" ${m==='pick'?`data-e="pick" data-g`:'data-far'}="${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${m==='far'&&isMulti(k)?(k==='holdem'?'2〜6人で遊べるポーカー':k==='bozu'?DESC[k]:'2〜6人でディーラーに挑む'):DESC[k]}</small></button>`:`<a class="card" href="#${m==='solo'?'set-':''}${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${DESC[k]}</small></a>`).join('')}${m==='far'?`<button class="card" data-dfnew="1"><div class="art"><span class="cardart"><i>♠\uFE0E</i><i class="r">♥\uFE0E</i></span></div><b>大富豪</b><small>3〜6人で遊べるトランプ</small></button>${['hockey','pong','badminton'].map(k=>`<button class="card" data-net="${k}"><div class="art">${XA[k]}</div><b>${XN[k]}</b><small>${XD[k]}</small></button>`).join('')}`:m==='solo'?`<a class="card" href="#set-daifugo"><div class="art"><span class="cardart"><i>♠\uFE0E</i><i class="r">♥\uFE0E</i></span></div><b>大富豪</b><small>3〜6人で遊べるトランプ</small></a>`:''}${m==='near'||m==='solo'?['hockey','pong','badminton'].map(k=>`<a class="card" href="#${m==='solo'?'set-':''}${k}"><div class="art">${XA[k]}</div><b>${XN[k]}</b><small>${XD[k]}</small></a>`).join(''):''}</div>`;
 /* お知らせ：新しいものを上に足す。4件目からは「過去のお知らせ」に入る */
 const NEWS=[
+['2026-12-29','将棋のコンピュータが、負けそうなときに意味のない捨て駒を続けないようにしました。','The shogi computer no longer throws pieces away when it is losing.'],
 ['2026-12-29','バドミントンの打ち方を分かりやすくしました。「前へ振る・当てるだけ・引く」の3つで打ち分けられます。','Badminton shots are easier to control: swing, touch or pull back.'],
 ['2026-12-27','坊主めくりで、特別ルール「蝉丸」が最初からオンになりました。オフにもできます。','In Bozu Mekuri, the special rule Semimaru is now on by default. You can turn it off.'],
 ['2026-12-27','「バドミントン」を追加しました。スマッシュ、ドロップ、ヘアピン、クリア、ロブを打ち分けられます。','Added Badminton, with smashes, drops, hairpins, clears and lobs.'],
@@ -1543,7 +1554,9 @@ const tick=()=>{if(performance.now()<end){const v=rnd();d.innerHTML=face(v);d.cl
 else{d.innerHTML=face(f);d.classList.toggle('one',red&&f===1);d.style.removeProperty('--r');d.classList.remove('roll');d.classList.add('land');hit(red?'bowl':'die',0,.9+Math.random()*.2);if(++done===ds.length)fin()}};tick()})}
 /* 盤のゲームは、スクロールなしで1画面に収める。はみ出した分だけ盤を縮め、対局中は大きさを変えない */
 let FT={k:'',px:0};function fitBd(){if(!app.querySelector('.bd')||app.querySelector('.endrow .btn'))return;const k=S.g+innerWidth+(ON?'o':''),R=document.documentElement;if(FT.k!==k){FT={k,px:0};R.style.setProperty('--fit','0px')}
-const o=R.scrollHeight-innerHeight;if(o>0&&FT.px<160){FT.px+=o;R.style.setProperty('--fit',FT.px+'px')}}
+/* 盤の大きさと同じ物差し（100dvh）で、本当にはみ出した分だけ縮める。縮めても収まらないときは元に戻し、描くたびに小さくなるのを防ぐ */
+let P=$('dvh');if(!P){P=document.createElement('i');P.id='dvh';P.style.cssText='position:fixed;top:0;left:0;width:0;height:100dvh;visibility:hidden;pointer-events:none';document.body.append(P)}
+const H=P.offsetHeight||innerHeight,ov=()=>{const l=app.lastElementChild;return Math.ceil(l.getBoundingClientRect().bottom+scrollY+parseFloat(getComputedStyle(app).paddingBottom)-H)},set=v=>{FT.px=v;R.style.setProperty('--fit',v+'px')},o=ov(),b=FT.px;if(o>0&&b<160){set(Math.min(160,b+o));if(ov()>o-Math.min(o,160-b)*.5)set(b)}}
 let fitH=innerHeight;addEventListener('resize',()=>{if(innerHeight===fitH)return;if(innerHeight<fitH-1||innerHeight>fitH+120)FT.k='';fitH=innerHeight;if(S.g&&!DF)fitBd()});
 const save=()=>{if(ON||DF)return;try{localStorage.setItem('taimen',JSON.stringify(S))}catch(e){}};
 CH.alert=s=>{if(s.over)return'';const k=findK(s.b,s.turn);return chAtt(s.b,k[0],k[1],s.turn==='w'?'b':'w')?'チェック！':''};
