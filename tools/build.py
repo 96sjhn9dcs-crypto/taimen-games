@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}th,td{t
 .ib{display:inline-block}.act td:first-child{white-space:nowrap}.scr{overflow-x:auto}.bj{table-layout:fixed;font-size:14px;border-spacing:2px;border-collapse:separate}.bj th,.bj td{padding:6px 0;text-align:center!important;border:0;border-radius:5px}.bj tr>:first-child{width:64px;text-align:left!important;font-size:13px;line-height:1.25}.bj .H{background:#1f7a4d;color:#fff}.bj .S{background:#6b4a33;color:#fff}.bj .D{background:#ffd27a;color:#2a1408;font-weight:900}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:18px 0}.pc{background:var(--bg2);border-radius:16px;padding:14px}.pc h3{margin:0 0 6px}.pc p{font-size:15px;line-height:1.6;margin:8px 0 0}.pc div{display:flex;gap:12px}.pc figure{margin:0;flex:1}.pc figcaption{margin-top:4px;text-align:center}
 .gl{list-style:none;padding:0;display:grid;gap:10px;margin:14px 0}.gl li{margin:0}.gl a{display:flex;align-items:center;gap:12px;background:var(--bg2);border-radius:16px;padding:12px 16px;color:var(--ink);text-decoration:none;line-height:1.5}.gl b{display:block;font-size:17px}.gl span{flex:1;font-size:15px;color:var(--soft)}.gl i{font-style:normal;font-weight:900;color:var(--wood);white-space:nowrap}
-.sh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.sh figure{margin:0}.sh img{display:block;width:100%;height:auto;border-radius:16px}.mood td:last-child{text-align:left;white-space:normal}.mood td:first-child{width:46%}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.sh figure{margin:0}.sh img{display:block;width:100%;height:auto;border-radius:16px}.fd{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.fd.two{grid-template-columns:repeat(2,minmax(0,150px))}.fd figure{margin:0}.fd img{display:block;width:100%;height:auto;border-radius:8px}.fd figcaption b{display:block;color:var(--ink);font-size:16px}.scr{margin-bottom:16px}.lo td:last-child{text-align:left;white-space:normal}.lo td:first-child{width:34%}.mood td:last-child{text-align:left;white-space:normal}.mood td:first-child{width:46%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}'''
 COL=['#ff7a52','#7fd4a0','#6ab0ff','#ffd678','#f3ecff']
 def board(b,alt,hot=(),src=None):
@@ -278,7 +278,7 @@ def page(slug,l,title,desc,h1,body,faq=None,cta=None,game=None,one=False):
 <style>{CSS}</style>{''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}{ga}</head>
 <body><header><div><a href="{top}">{N[0]}</a><a href="{up}{'?lang='+o if one else path(slug,o)}" lang="{o}">{N[2]}</a></div></header>
 <main><h1>{h1}</h1>{body}</main>
-<footer><div>{f'<a href="{up}futari/">2人で遊べるゲーム</a>' if l=='ja' else ''}{''.join(f'<a href="{up}{path("howto/"+k,l)}">{v[l=="en"]}</a>' for k,v in HOW.items())}<a href="{up}{path('privacy',l)}">{N[1]}</a></div></footer></body></html>
+<footer><div>{f'<a href="{up}futari/">2人で遊べるゲーム</a>' if l=='ja' else ''}{f'<a href="{up}howto/bozu/">坊主めくりのルール</a>' if l=='ja' else ''}{''.join(f'<a href="{up}{path("howto/"+k,l)}">{v[l=="en"]}</a>' for k,v in HOW.items())}<a href="{up}{path('privacy',l)}">{N[1]}</a></div></footer></body></html>
 '''
     f=os.path.join(ROOT,p,'index.html');os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf8').write(html);return p
 # 場面から探す人のためのページ（日本語だけ）。@g/ はゲームへのリンク、@up/ はサイトの一番上
@@ -306,8 +306,25 @@ b=f'''<p class="lead">2人でいるのに、なんとなくやることがない
 <h2>遊び方は3つの手順だけ</h2><ol><li>遊びたいゲームの「遊ぶ」を押します。</li><li>スマホを、2人の間に置きます。</li><li>そのまま対戦を始めます。ルールは、画面の「遊び方」でいつでも見られます。</li></ol>
 <h2>もっと楽しむコツ</h2><ul><li><b>何かを決める勝負にする。</b>飲み物を取りに行く係や、次に見る映画を決めると、急に本気になります。</li><li><b>3回勝負にする。</b>1回目は練習と思うと、初めてのゲームでも気楽です。</li><li><b>力の差があるなら、運のゲームにする。</b>坊主めくりなら、子どもと大人でも差がつきません。</li><li><b>お店や電車では、音を消す。</b>静かに遊べる盤のゲームが向いています。</li></ul>
 <div class="cta"><a class="btn" href="@g/near">15種類から選ぶ</a></div>''')
+def fuda(k,n,t): return f'<figure><img src="@up/img/fuda-{k}.svg" width="240" height="336" alt="{n}の札の絵"><figcaption><b>{n}</b>{t}</figcaption></figure>'
+BZP=dict(t='坊主めくりのルールと遊び方｜札がなくても無料で遊べる',d='坊主めくりのルールを絵つきで解説。殿・姫・坊主の札の意味、枚数、蝉丸や天皇の特別ルールまで。百人一首がなくても、スマホ1台で2〜6人まで無料で遊べます。',h='<span class="ib">坊主めくりの</span><span class="ib">ルールと遊び方</span>',
+faq=[('坊主の札は何枚ある？','蝉丸を入れて13枚です。残りは姫が21枚、殿が66枚で、全部で100枚になります。'),('何人で遊べる？','2人から遊べます。このサイトでは、スマホ1台で2〜6人まで遊べます。'),('蝉丸は坊主？それとも殿？','家や地域で分かれます。坊主として数えることも、特別な札にすることもあります。始める前に決めておきましょう。'),('歌を知らなくても遊べる？','遊べます。使うのは絵だけなので、字が読めない小さな子でも大丈夫です。'),('コツはある？','ありません。完全に運の勝負です。最後の1枚まで、だれが勝つか分かりません。')],
+b=f'''<p class="lead">坊主めくりは、百人一首の絵札を1枚ずつめくって、最後に一番多く持っていた人が勝つ遊びです。覚えるのは、札3種類だけ。歌を知らなくても遊べます。</p>
+<div class="cta"><a class="btn" href="@g/bozu">みんなで遊ぶ（2〜6人）</a><a class="btn alt" href="@g/set-bozu">1人で遊ぶ</a></div>
+<p>手元に百人一首がなくても、スマホを真ん中に置けばすぐ始められます。無料で、アプリも登録もいりません。</p>
+<h2>札は3種類だけ</h2><div class="fd">{fuda('tono','殿','めくった札をもらえます。')}{fuda('hime','姫','場の札を全部もらえます。')}{fuda('bozu','坊主','持ち札を全部、場に出します。')}</div>
+<div class="scr"><table><thead><tr><th>札</th><th>枚数（100枚中）</th></tr></thead><tbody><tr><td>殿（男の人）</td><td>66枚</td></tr><tr><td>姫（女の人）</td><td>21枚</td></tr><tr><td>坊主（お坊さん）</td><td>13枚</td></tr></tbody></table></div>
+<p>坊主は、だいたい8枚に1枚です。忘れたころに出てきます。</p>
+<h2>遊び方</h2><ol><li>絵札100枚をよく混ぜて、裏向きに積みます。これが山札です。</li><li>順番に、山札から1枚めくります。</li><li>殿なら、その札を自分のものにします。</li><li>坊主なら、持っている札を全部、場（真ん中）に出します。</li><li>姫なら、場にたまった札を全部もらいます。場に札がなければ、もう1枚めくれます。</li><li>山札がなくなったら終わりです。札を一番多く持っている人が勝ちます。</li></ol>
+<div class="sh">{pic('bozu','坊主めくりの対戦画面。真ん中に山札と場があり、上下に2人の持ち札がある','スマホを真ん中に置いて、順番に山札をタップします。')}</div>
+<h2>もっと盛り上がる、特別な札</h2><p>坊主めくりは、家や地域でルールがかなり違います。よくあるのが、次の2種類を特別にする遊び方です。</p>
+<div class="fd two">{fuda('semimaru','蝉丸','頭巾をかぶったお坊さん。')}{fuda('tenno','天皇','台座に模様があります。全部で8枚。')}</div>
+<div class="scr"><table class="lo"><thead><tr><th>札</th><th>よくある決め方</th></tr></thead><tbody><tr><td>蝉丸</td><td>全員が持ち札を場に出す／引いた人が最下位になる／ただの坊主と同じ</td></tr><tr><td>天皇</td><td>ほかの全員の持ち札をもらえる／ただの殿と同じ</td></tr><tr><td>姫</td><td>場の札をもらって、さらにもう1枚めくれる</td></tr></tbody></table></div>
+<p>ちゃぶあそびでは、蝉丸は「全員が持ち札を場に出す」、天皇は「ほかの全員の持ち札をもらえる」です。どちらも、始める前にオンとオフを選べます。</p>
+<h2>始める前に決めておくこと</h2><ul><li><b>蝉丸をどうするか。</b>途中でもめやすいので、最初に決めます。</li><li><b>場に札がないときの姫。</b>もう1枚めくるか、姫の札だけもらうか。</li><li><b>枚数。</b>小さな子がいるなら、50枚くらいに減らすと飽きる前に終わります。</li></ul>''')
 urls=['']
 urls.append(page('futari','ja',FU['t'],FU['d'],FU['h'],FU['b'],FU['faq'],one=True))
+urls.append(page('howto/bozu','ja',BZP['t'],BZP['d'],BZP['h'],BZP['b'],BZP['faq'],('札がなくても、今すぐ遊べます','無料です。アプリも登録もいりません。','1人で遊ぶ','みんなで遊ぶ'),'bozu',one=True))
 for (g,l),x in G.items(): urls.append(page('howto/'+g,l,x['t'],x['d'],x['h'],x['b'],x['faq'],x['cta'],g))
 import re
 if not GA: P={l:(t,d,h,re.sub(r'<h2>(アクセスの計測|Visitor statistics)</h2>.*?(?=<h2>)','',b,flags=re.S)) for l,(t,d,h,b) in P.items()}  # 計測していない間は、計測の説明を出さない
