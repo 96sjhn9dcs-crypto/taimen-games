@@ -22,6 +22,8 @@ table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}th,td{t
 .cs{display:inline-flex;gap:2px;white-space:nowrap}.cs b{display:inline-grid;place-items:center;width:27px;height:36px;border-radius:5px;background:#fbf7ef;color:#1e1a16;font-size:14px;line-height:1.05;text-align:center}.cs b.r{color:#c41e1e}.cs b.x{opacity:.35}
 .ib{display:inline-block}.act td:first-child{white-space:nowrap}.scr{overflow-x:auto}.bj{table-layout:fixed;font-size:14px;border-spacing:2px;border-collapse:separate}.bj th,.bj td{padding:6px 0;text-align:center!important;border:0;border-radius:5px}.bj tr>:first-child{width:64px;text-align:left!important;font-size:13px;line-height:1.25}.bj .H{background:#1f7a4d;color:#fff}.bj .S{background:#6b4a33;color:#fff}.bj .D{background:#ffd27a;color:#2a1408;font-weight:900}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:18px 0}.pc{background:var(--bg2);border-radius:16px;padding:14px}.pc h3{margin:0 0 6px}.pc p{font-size:15px;line-height:1.6;margin:8px 0 0}.pc div{display:flex;gap:12px}.pc figure{margin:0;flex:1}.pc figcaption{margin-top:4px;text-align:center}
+.gl{list-style:none;padding:0;display:grid;gap:10px;margin:14px 0}.gl li{margin:0}.gl a{display:flex;align-items:center;gap:12px;background:var(--bg2);border-radius:16px;padding:12px 16px;color:var(--ink);text-decoration:none;line-height:1.5}.gl b{display:block;font-size:17px}.gl span{flex:1;font-size:15px;color:var(--soft)}.gl i{font-style:normal;font-weight:900;color:var(--wood);white-space:nowrap}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.sh figure{margin:0}.sh img{display:block;width:100%;height:auto;border-radius:16px}.mood td:last-child{text-align:left;white-space:normal}.mood td:first-child{width:46%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}'''
 COL=['#ff7a52','#7fd4a0','#6ab0ff','#ffd678','#f3ecff']
 def board(b,alt,hot=(),src=None):
@@ -256,30 +258,56 @@ P={'ja':('プライバシーについて｜ちゃぶあそび','ちゃぶあそ�
 <h2>Contact</h2><p>Use our <a href="https://github.com/96sjhn9dcs-crypto/taimen-games/issues">GitHub page</a>. Messages there are public, so please leave out personal details.</p>''')}
 HOW={'shogi':('将棋のルール','Shogi rules'),'holdem':('ホールデムのルール','Texas Hold’em rules'),'blackjack':('ブラックジャックのルール','Blackjack rules'),'mancala':('マンカラの遊び方','Mancala rules'),'yacht':('ヨットの遊び方','Yacht rules')}
 def path(slug,l): return ('en/' if l=='en' else '')+slug+'/'
-def page(slug,l,title,desc,h1,body,faq=None,cta=None,game=None):
+def page(slug,l,title,desc,h1,body,faq=None,cta=None,game=None,one=False):
     o='en' if l=='ja' else 'ja';p=path(slug,l);up='../'*p.count('/');q='?lang='+l
     top=up+q;solo=f'{top}#set-{game}';near=f'{top}#{cta[4] if cta and len(cta)>4 else game}'
     ld=[]
     if faq: ld.append({'@context':'https://schema.org','@type':'FAQPage','inLanguage':l,'mainEntity':[{'@type':'Question','name':a,'acceptedAnswer':{'@type':'Answer','text':b}} for a,b in faq]})
     if faq: body+=f'<h2>{"よくある質問" if l=="ja" else "Common questions"}</h2>'+''.join(f'<h3>{a}</h3><p>{b}</p>' for a,b in faq)
     if cta: body+=f'<section class="play"><h2>{cta[0]}</h2><p>{cta[1]}</p><div class="cta"><a class="btn" href="{solo}">{cta[2]}</a><a class="btn alt" href="{near}">{cta[3]}</a></div></section>'
-    body=body.replace('@solo',solo);N={'ja':('ちゃぶあそび','プライバシー','English'),'en':('Chabu Asobi','Privacy','日本語')}[l]
+    body=body.replace('@solo',solo).replace('@g/',top+'#').replace('@up/',up);N={'ja':('ちゃぶあそび','プライバシー','English'),'en':('Chabu Asobi','Privacy','日本語')}[l]
     ga=f'''<script>try{{if(!localStorage.getItem('tm-nocount')){{window.dataLayer=[];function gtag(){{dataLayer.push(arguments)}}gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']}});gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'}});var c=function(u){{return u.split(/[?#]/)[0]}},l={{page_location:c(location.href),page_referrer:c(document.referrer)}};gtag('js',new Date());gtag('set',l);gtag('config','{GA}',{{page_location:l.page_location,page_referrer:l.page_referrer,allow_google_signals:false,allow_ad_personalization_signals:false}});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id={GA}';document.head.appendChild(s)}}}}catch(e){{}}</script>''' if GA else ''
     img='og-en.png' if l=='en' else 'og.png'
     html=f'''<!DOCTYPE html>
 <html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
-<link rel="canonical" href="{BASE}{p}"><link rel="alternate" hreflang="{l}" href="{BASE}{p}"><link rel="alternate" hreflang="{o}" href="{BASE}{path(slug,o)}">
+<link rel="canonical" href="{BASE}{p}">{'' if one else f'<link rel="alternate" hreflang="{l}" href="{BASE}{p}"><link rel="alternate" hreflang="{o}" href="{BASE}{path(slug,o)}">'}
 <meta property="og:type" content="article"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{BASE}{p}"><meta property="og:image" content="{BASE}{img}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}favicon.png"><meta name="theme-color" content="#3a2618">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>{CSS}</style>{''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}{ga}</head>
-<body><header><div><a href="{top}">{N[0]}</a><a href="{up}{path(slug,o)}" lang="{o}">{N[2]}</a></div></header>
+<body><header><div><a href="{top}">{N[0]}</a><a href="{up}{'?lang='+o if one else path(slug,o)}" lang="{o}">{N[2]}</a></div></header>
 <main><h1>{h1}</h1>{body}</main>
-<footer><div>{''.join(f'<a href="{up}{path("howto/"+k,l)}">{v[l=="en"]}</a>' for k,v in HOW.items())}<a href="{up}{path('privacy',l)}">{N[1]}</a></div></footer></body></html>
+<footer><div>{f'<a href="{up}futari/">2人で遊べるゲーム</a>' if l=='ja' else ''}{''.join(f'<a href="{up}{path("howto/"+k,l)}">{v[l=="en"]}</a>' for k,v in HOW.items())}<a href="{up}{path('privacy',l)}">{N[1]}</a></div></footer></body></html>
 '''
     f=os.path.join(ROOT,p,'index.html');os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf8').write(html);return p
+# 場面から探す人のためのページ（日本語だけ）。@g/ はゲームへのリンク、@up/ はサイトの一番上
+def glist(x): return '<ul class="gl">'+''.join(f'<li><a href="@g/{k}"><span><b>{n}</b>{t}</span><i>遊ぶ</i></a></li>' for k,n,t in x)+'</ul>'
+def pic(k,alt,cap): return f'<figure><img src="@up/img/{k}.webp" width="480" height="837" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
+FU=dict(t='スマホ1台で2人で遊べるゲーム15選｜アプリなし・無料',d='スマホ1台あれば、2人ですぐ対戦できる無料ゲームを15種類集めました。アプリも登録も不要。エアホッケーや卓球、将棋、ヨットなど、気分に合わせて選べます。',h='スマホ1台で、2人で遊べるゲーム15選',
+faq=[('アプリを入れなくても遊べる？','遊べます。ブラウザで開くだけです。登録もいりません。'),('お金はかかる？','かかりません。15種類とも無料です。通信料だけは、お使いの回線の分がかかります。'),('3人以上でも遊べる？','坊主めくりなら、1台で2〜6人まで遊べます。'),('離れた相手とも遊べる？','遊べます。「遠くの友達と」を選んで、招待リンクを送ってください。相手もアプリは不要です。'),('1人でも遊べる？','どのゲームも、コンピュータと遊べます。将棋やエアホッケーなどは、強さも選べます。')],
+b=f'''<p class="lead">2人でいるのに、なんとなくやることがない。そんなときに、スマホを1台、間に置くだけで遊べるゲームを集めました。アプリも登録もいりません。</p>
+<div class="cta"><a class="btn" href="@g/hockey">エアホッケーを始める</a><a class="btn alt" href="#mood">気分で選ぶ</a></div>
+<h2 id="mood">気分で選ぶ</h2><div class="scr"><table class="mood"><tbody>
+<tr><td>すぐ盛り上がりたい</td><td><a href="@g/hockey">エアホッケー</a>、<a href="@g/pong">卓球</a></td></tr>
+<tr><td>運だけで勝負したい</td><td><a href="@g/bozu">坊主めくり</a>、<a href="@g/chinchiro">チンチロ</a></td></tr>
+<tr><td>話しながら遊ぶ</td><td><a href="@g/yacht">ヨット</a>、<a href="@g/mancala">マンカラ</a></td></tr>
+<tr><td>じっくり考えたい</td><td><a href="@g/shogi">将棋</a>、<a href="@g/chess">チェス</a></td></tr>
+<tr><td>覚えるのが面倒</td><td><a href="@g/gomoku">五目並べ</a>、<a href="@g/reversi">リバーシ</a></td></tr></tbody></table></div>
+<h2>2人同時に動かす、スポーツのゲーム</h2><p>順番を待たずに、2人が同時に画面をさわります。スマホを机に置いて、向かい合って座ってください。</p>
+<div class="sh">{pic('hockey','エアホッケーの対戦画面。上下に青と赤のマレットがある','エアホッケー。上と下から打ち合います。')}{pic('badminton','バドミントンの対戦画面。ネットをはさんで2本のラケットがある','バドミントン。打つ早さで球が変わります。')}</div>
+{glist([('hockey','エアホッケー','先に7点取れば勝ち。最初の1本におすすめです。'),('pong','卓球','横に払うと曲がります。先に11点で勝ち。'),('badminton','バドミントン','慣れるほど、打ち分けが楽しくなります。先に11点で勝ち。')])}
+<h2>サイコロとカードのゲーム</h2><p>運の要素があるので、得意な人がいつも勝つとは限りません。初めての人とも遊びやすいゲームです。</p>
+<div class="sh">{pic('yacht','ヨットの画面。5つのサイコロと得点表が並ぶ','ヨット。サイコロ5つで役を作ります。')}{pic('bozu','坊主めくりの対戦画面。山札と、めくった札が見える','坊主めくり。山札を順番にめくります。')}</div>
+{glist([('bozu','坊主めくり','札をめくるだけ。坊主が出たら、持ち札を全部失います。'),('chinchiro','チンチロ','サイコロ3つで役を比べます。先に5勝で勝ち。'),('yacht','ヨット','サイコロ5つで役を作り、合計点で競います。'),('holdem','テキサスホールデム','2人で遊ぶポーカー。手札は、押している間だけ見えます。'),('blackjack','ブラックジャック','21に近づけて、親と勝負します。')])}
+<h2>頭を使う、盤のゲーム</h2><p>1手ずつ、交代で指します。盤も駒も、出し入れや片づけはいりません。</p>
+<div class="sh">{pic('shogi','将棋の対戦画面。盤と持ち駒が1画面に収まっている','将棋。スクロールなしで指せます。')}{pic('reversi','リバーシの対戦画面。白と黒の石が並ぶ','リバーシ。置ける場所が光ります。')}</div>
+{glist([('reversi','リバーシ','石をはさんで、自分の色に変えます。'),('gomoku','五目並べ','先に5つ並べたら勝ち。'),('hasami','はさみ将棋','駒を2枚ではさんで取ります。先に5枚で勝ち。'),('tosenbo','とおせんぼ','壁でじゃましながら、先に向こう側へ着けば勝ち。'),('mancala','マンカラ','石を配って、自分のゴールに多く集めます。'),('shogi','将棋','持ち駒も成りも、本将棋のルールどおり。'),('chess','チェス','キャスリングや昇格もできます。')])}
+<h2>遊び方は3つの手順だけ</h2><ol><li>遊びたいゲームの「遊ぶ」を押します。</li><li>スマホを、2人の間に置きます。</li><li>そのまま対戦を始めます。ルールは、画面の「遊び方」でいつでも見られます。</li></ol>
+<h2>もっと楽しむコツ</h2><ul><li><b>何かを決める勝負にする。</b>飲み物を取りに行く係や、次に見る映画を決めると、急に本気になります。</li><li><b>3回勝負にする。</b>1回目は練習と思うと、初めてのゲームでも気楽です。</li><li><b>力の差があるなら、運のゲームにする。</b>坊主めくりなら、子どもと大人でも差がつきません。</li><li><b>お店や電車では、音を消す。</b>静かに遊べる盤のゲームが向いています。</li></ul>
+<div class="cta"><a class="btn" href="@g/near">15種類から選ぶ</a></div>''')
 urls=['']
+urls.append(page('futari','ja',FU['t'],FU['d'],FU['h'],FU['b'],FU['faq'],one=True))
 for (g,l),x in G.items(): urls.append(page('howto/'+g,l,x['t'],x['d'],x['h'],x['b'],x['faq'],x['cta'],g))
 import re
 if not GA: P={l:(t,d,h,re.sub(r'<h2>(アクセスの計測|Visitor statistics)</h2>.*?(?=<h2>)','',b,flags=re.S)) for l,(t,d,h,b) in P.items()}  # 計測していない間は、計測の説明を出さない
