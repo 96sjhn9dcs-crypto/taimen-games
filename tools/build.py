@@ -278,7 +278,7 @@ def page(slug,l,title,desc,h1,body,faq=None,cta=None,game=None,one=False):
 <style>{CSS}</style>{''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}{ga}</head>
 <body><header><div><a href="{top}">{N[0]}</a><a href="{up}{'?lang='+o if one else path(slug,o)}" lang="{o}">{N[2]}</a></div></header>
 <main><h1>{h1}</h1>{body}</main>
-<footer><div>{f'<a href="{up}futari/">2人で遊べるゲーム</a>' if l=='ja' else ''}{f'<a href="{up}howto/bozu/">坊主めくりのルール</a>' if l=='ja' else ''}{''.join(f'<a href="{up}{path("howto/"+k,l)}">{v[l=="en"]}</a>' for k,v in HOW.items())}<a href="{up}{path('privacy',l)}">{N[1]}</a></div></footer></body></html>
+<footer><div>{f'<a href="{up}futari/">2人で遊べるゲーム</a>' if l=='ja' else ''}{f'<a href="{up}howto/bozu/">坊主めくりのルール</a>' if l=='ja' else ''}{''.join(f'<a href="{up}{path("howto/"+k,l)}">{v[l=="en"]}</a>' for k,v in HOW.items())}<a href="{up}{path('privacy',l)}">{N[1]}</a><a href="https://www.google.com/preferences/favorites?q=chabuasobi.com" target="_blank" rel="noopener">{'Googleのお気に入りに追加' if l=='ja' else 'Add to Google Favorites'}</a><a href="https://www.instagram.com/chabuasobi/" target="_blank" rel="noopener">{'インスタグラム' if l=='ja' else 'Instagram'}</a></div></footer></body></html>
 '''
     f=os.path.join(ROOT,p,'index.html');os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf8').write(html);return p
 # 場面から探す人のためのページ（日本語だけ）。@g/ はゲームへのリンク、@up/ はサイトの一番上
