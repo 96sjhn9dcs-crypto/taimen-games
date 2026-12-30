@@ -23,7 +23,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}th,td{t
 .ib{display:inline-block}.act td:first-child{white-space:nowrap}.scr{overflow-x:auto}.bj{table-layout:fixed;font-size:14px;border-spacing:2px;border-collapse:separate}.bj th,.bj td{padding:6px 0;text-align:center!important;border:0;border-radius:5px}.bj tr>:first-child{width:64px;text-align:left!important;font-size:13px;line-height:1.25}.bj .H{background:#1f7a4d;color:#fff}.bj .S{background:#6b4a33;color:#fff}.bj .D{background:#ffd27a;color:#2a1408;font-weight:900}
 .pcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:18px 0}.pc{background:var(--bg2);border-radius:16px;padding:14px}.pc h3{margin:0 0 6px}.pc p{font-size:15px;line-height:1.6;margin:8px 0 0}.pc div{display:flex;gap:12px}.pc figure{margin:0;flex:1}.pc figcaption{margin-top:4px;text-align:center}
 .gl{list-style:none;padding:0;display:grid;gap:10px;margin:14px 0}.gl li{margin:0}.gl a{display:flex;align-items:center;gap:12px;background:var(--bg2);border-radius:16px;padding:12px 16px;color:var(--ink);text-decoration:none;line-height:1.5}.gl b{display:block;font-size:17px}.gl span{flex:1;font-size:15px;color:var(--soft)}.gl i{font-style:normal;font-weight:900;color:var(--wood);white-space:nowrap}
-.sh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.sh figure{margin:0}.sh img{display:block;width:100%;height:auto;border-radius:16px}.fd{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.fd.two{grid-template-columns:repeat(2,minmax(0,150px))}.fd figure{margin:0}.fd img{display:block;width:100%;height:auto;border-radius:8px}.fd figcaption b{display:block;color:var(--ink);font-size:16px}.scr{margin-bottom:16px}.lo td:last-child{text-align:left;white-space:normal}.lo td:first-child{width:34%}.mood td:last-child{text-align:left;white-space:normal}.mood td:first-child{width:46%}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.sh figure{margin:0}.sh img{display:block;width:100%;height:auto;border-radius:16px}.cr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:16px 0}.cr b{display:grid;place-items:center;min-width:38px;height:52px;padding:0 6px;border-radius:7px;background:#fffaf0;color:#1d1511;font-size:19px;box-shadow:0 2px 5px #0006}.cr b.r{color:#c8231c}.cr b.k{font-size:12px}.cr i{font-style:normal;font-weight:700;color:var(--wood);font-size:15px}.fd{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.fd.two{grid-template-columns:repeat(2,minmax(0,150px))}.fd figure{margin:0}.fd img{display:block;width:100%;height:auto;border-radius:8px}.fd figcaption b{display:block;color:var(--ink);font-size:16px}.scr{margin-bottom:16px}.lo td:last-child{text-align:left;white-space:normal}.lo td:first-child{width:34%}.mood td:last-child{text-align:left;white-space:normal}.mood td:first-child{width:46%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}'''
 COL=['#ff7a52','#7fd4a0','#6ab0ff','#ffd678','#f3ecff']
 def board(b,alt,hot=(),src=None):
@@ -218,10 +218,11 @@ def pieces(l):
         a=(f'How the {en.lower()} moves' if e else f'{j}の動き')
         o+=f'<section class="pc"><h3>{nm}</h3><div><figure>{smove(k,a)}<figcaption>{"Normal" if e else "そのまま"}</figcaption></figure>'+(f'<figure>{smove(pr,a+(", promoted" if e else "（成り）"))}<figcaption>{"Promoted" if e else "成り"}</figcaption></figure>' if pr in SM else '<figure></figure>')+f'</div><p>{te if e else tj}</p></section>'
     return o+'</div>'
-G['shogi','ja']=dict(t='将棋のルールと駒の動かし方｜図解で初心者向け',d='将棋のルールを図で解説。駒の動かし方と並べ方、成り、持ち駒、王手と詰み、二歩などの反則、最初に覚えたいコツまで。登録なしで、そのままコンピュータと対局できます。',h='将棋のルールと駒の動かし方',
-faq=[('先手と後手はどう決める？','ふつうは「振り駒」で決めます。歩を5枚振って、「歩」が多く出たら振った人が先手、「と」が多ければ後手です。'),('「王」と「玉」は何が違う？','動きも役割も同じです。2人の駒を見分けるために字が違います。上手な人や目上の人が「王」を使うのが習慣です。'),('成らなくてもいい？','はい、選べます。銀や桂馬は、元の動きを残すために成らないこともあります。ただし、歩と香車が一番奥、桂馬が奥の2段に進むときは、次に動けなくなるので必ず成ります。'),('引き分けはある？','あります。同じ局面が4回出ると「千日手」で、ふつうは先手と後手を入れ替えて指し直します。王手を続けて同じ局面になったときは、王手をかけていた側の負けです。「ちゃぶあそび」では自動で判定しないので、続きそうなら話し合って決めてください。')],
+def pic(k,alt,cap): return f'<figure><img src="@up/img/{k}.webp" width="480" height="837" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
+G['shogi','ja']=dict(t='将棋のルールと駒の動かし方｜図解で初心者向け',d='将棋のルールを図で解説。駒の動かし方と並べ方、成り、持ち駒、二歩などの反則、コツまで。スマホ1台を挟んだ2人対戦も、コンピュータとの対局も、登録なしの無料で遊べます。',h='将棋のルールと駒の動かし方',
+faq=[('先手と後手はどう決める？','ふつうは「振り駒」で決めます。歩を5枚振って、「歩」が多く出たら振った人が先手、「と」が多ければ後手です。'),('「王」と「玉」は何が違う？','動きも役割も同じです。2人の駒を見分けるために字が違います。上手な人や目上の人が「王」を使うのが習慣です。'),('成らなくてもいい？','はい、選べます。銀や桂馬は、元の動きを残すために成らないこともあります。ただし、歩と香車が一番奥、桂馬が奥の2段に進むときは、次に動けなくなるので必ず成ります。'),('引き分けはある？','あります。同じ局面が4回出ると「千日手」で、ふつうは先手と後手を入れ替えて指し直します。王手を続けて同じ局面になったときは、王手をかけていた側の負けです。「ちゃぶあそび」では自動で判定しないので、続きそうなら話し合って決めてください。'),('スマホ1台で、2人で指せる？','指せます。スマホを間に置いて、向かい合って座ってください。奥の人の駒と文字は逆さに出るので、どちらからも読めます。')],
 b=f"""<p class="lead">将棋は、相手の玉を逃げられなくした方が勝つゲームです。取った駒を自分の駒として使えるのが、チェスにはない面白さです。</p>
-<div class="cta"><a class="btn" href="@solo">コンピュータと対局する</a><a class="btn alt" href="#pieces">駒の動きを見る</a></div>
+<div class="cta"><a class="btn" href="@solo">コンピュータと対局する</a><a class="btn alt" href="#two">スマホ1台で2人で指す</a></div>
 <h2>盤と最初の並べ方</h2><figure>{sboard('ja')}<figcaption>手前が自分です。赤い点線より奥の3段が「敵陣」で、ここに入ると駒が強くなれます。</figcaption></figure>
 <ul><li>盤は9×9の81マス。1人20枚ずつ使います。</li><li>角は左、飛車は右に置きます。自分から見た向きで覚えましょう。</li><li>先手から、1回に1つずつ交互に動かします。パスはできません。</li></ul>
 <h2 id="pieces">駒の動かし方</h2><p>赤い丸は1マス、矢印は何マスでも進めるしるしです。上が相手側です。桂馬のほかは、駒を飛び越えられません。成った銀・桂・香は、場所を取らないように「全」「圭」「杏」の1文字で表しています。</p>{pieces('ja')}
@@ -230,7 +231,11 @@ b=f"""<p class="lead">将棋は、相手の玉を逃げられなくした方が�
 <h2>王手と詰み</h2><ul><li><b>王手</b>は、次に玉を取れる状態です。受ける側は、逃げる、王手している駒を取る、間に駒を入れる、のどれかで防ぎます。</li><li><b>詰み</b>は、どうやっても防げない状態です。この時点で勝負が決まります。</li></ul>
 <h2>やってはいけない手</h2><p>実際の対局では、反則をするとその場で負けになります。「ちゃぶあそび」では、これらの手は選べないようになっています。</p>
 <ul><li><b>二歩</b>：自分の歩がある縦の列に、もう1枚の歩を打つこと。「と金」は歩に数えません。</li><li><b>打ち歩詰め</b>：持ち駒の歩を打って詰ませること。盤の上の歩を進めて詰ませるのは問題ありません。</li><li><b>行き所のない駒</b>：それ以上動けない場所に、歩・香車・桂馬を置くこと。</li><li><b>王手の放置</b>：王手されているのに防がないことや、自分から取られる場所に玉を動かすこと。</li></ul>
-<h2>最初に覚えたいコツ</h2><ul><li><b>初手は角の道か、飛車先の歩。</b>角の右上の歩を1つ進めると角が、飛車の前の歩を進めると飛車が働き始めます。</li><li><b>攻める前に玉を囲う。</b>玉を飛車と反対側へ動かし、金と銀を近くに寄せましょう。</li><li><b>1枚で攻めない。</b>飛車や角だけで突っ込まず、銀や桂馬、持ち駒を合わせて2枚以上で攻めます。</li><li><b>駒の損得を考える。</b>だいたい、飛車・角、金・銀、桂馬・香車、歩の順に価値があります。</li><li><b>金は最後まで残す。</b>玉の頭に金を打つ「頭金」は、一番基本の詰ませ方です。</li></ul>""",
+<h2>最初に覚えたいコツ</h2><ul><li><b>初手は角の道か、飛車先の歩。</b>角の右上の歩を1つ進めると角が、飛車の前の歩を進めると飛車が働き始めます。</li><li><b>攻める前に玉を囲う。</b>玉を飛車と反対側へ動かし、金と銀を近くに寄せましょう。</li><li><b>1枚で攻めない。</b>飛車や角だけで突っ込まず、銀や桂馬、持ち駒を合わせて2枚以上で攻めます。</li><li><b>駒の損得を考える。</b>だいたい、飛車・角、金・銀、桂馬・香車、歩の順に価値があります。</li><li><b>金は最後まで残す。</b>玉の頭に金を打つ「頭金」は、一番基本の詰ませ方です。</li></ul>
+<h2 id="two">スマホ1台で、向かい合って指す</h2><p>盤と駒がなくても、スマホを2人の間に置けば対局できます。アプリも登録もいりません。</p>
+<div class="sh">{pic('shogi','将棋の対戦画面。上半分の駒と文字が、向かいの人に合わせて逆さになっている','奥の人の駒と文字は、逆さに表示されます。')}</div>
+<ol><li><a href="@g/shogi">2人用の将棋</a>を開いて、スマホを机の真ん中に置きます。</li><li>手前の人が先手です。駒をタップすると、動けるマスが光ります。</li><li>取った駒は、自分の側に並びます。タップしてから、置きたいマスをタップします。</li></ol>
+<ul><li><b>駒が小さいときは、タブレットがおすすめです。</b>同じ画面が大きく出ます。</li><li><b>隣に座って指すなら、「向かい合わせ」を切ります。</b>奥の人の駒は逆さのままで、文字だけが手前向きになります。</li><li><b>押し間違えたら「待った」。</b>1手前に戻せます。</li><li><b>離れた相手とも指せます。</b><a href="@g/far">「遠くの友達と」</a>で将棋を選んで、招待リンクを送ってください。</li></ul>""",
 cta=('覚えきれなくても大丈夫','駒をタップすると、動けるマスが光ります。やさしいレベル1から、登録なしで始められます。','コンピュータと対局する','2人で向かい合って遊ぶ'))
 G['shogi','en']=dict(t='How to Play Shogi: Rules and Piece Moves With Diagrams',d='Shogi (Japanese chess) rules with diagrams: the setup, how every piece moves, promotion, drops, checkmate and illegal moves. Then play free against the computer.',h='How to play shogi',
 faq=[('How is shogi different from chess?','The biggest difference is drops: pieces you capture join your side and can return to the board. The board is 9 by 9, most pieces can promote, and draws are rare.'),('How do I read the pieces?','The piece points toward the opponent, so direction shows whose it is. Promoted pieces have red characters. In Chabu Asobi, small letters on each piece also show its name in English.'),('Do I have to promote?','Usually you can choose. A silver or knight is sometimes better unpromoted. Promotion is forced only when the piece could never move again: a pawn or lance on the last row, or a knight on the last two.'),('Can a game be drawn?','Yes. If the same position appears four times, the game is normally replayed with colors swapped. If one side caused it with constant checks, that side loses. Chabu Asobi does not detect this, so agree between yourselves.')],
@@ -278,12 +283,11 @@ def page(slug,l,title,desc,h1,body,faq=None,cta=None,game=None,one=False):
 <style>{CSS}</style>{''.join('<script type="application/ld+json">'+json.dumps(x,ensure_ascii=False)+'</script>' for x in ld)}{ga}</head>
 <body><header><div><a href="{top}">{N[0]}</a><a href="{up}{'?lang='+o if one else path(slug,o)}" lang="{o}">{N[2]}</a></div></header>
 <main><h1>{h1}</h1>{body}</main>
-<footer><div>{f'<a href="{up}futari/">2人で遊べるゲーム</a>' if l=='ja' else ''}{f'<a href="{up}howto/bozu/">坊主めくりのルール</a>' if l=='ja' else ''}{''.join(f'<a href="{up}{path("howto/"+k,l)}">{v[l=="en"]}</a>' for k,v in HOW.items())}<a href="{up}{path('privacy',l)}">{N[1]}</a><a href="https://www.google.com/preferences/favorites?q=chabuasobi.com" target="_blank" rel="noopener">{'Googleのお気に入りに追加' if l=='ja' else 'Add to Google Favorites'}</a><a href="https://www.instagram.com/chabuasobi/" target="_blank" rel="noopener">{'インスタグラム' if l=='ja' else 'Instagram'}</a></div></footer></body></html>
+<footer><div>{f'<a href="{up}futari/">2人で遊べるゲーム</a>' if l=='ja' else ''}{f'<a href="{up}howto/bozu/">坊主めくりのルール</a><a href="{up}howto/daifugo/">大富豪のルール</a>' if l=='ja' else ''}{''.join(f'<a href="{up}{path("howto/"+k,l)}">{v[l=="en"]}</a>' for k,v in HOW.items())}<a href="{up}{path('privacy',l)}">{N[1]}</a><a href="https://www.google.com/preferences/favorites?q=chabuasobi.com" target="_blank" rel="noopener">{'Googleのお気に入りに追加' if l=='ja' else 'Add to Google Favorites'}</a><a href="https://www.instagram.com/chabuasobi/" target="_blank" rel="noopener">{'インスタグラム' if l=='ja' else 'Instagram'}</a></div></footer></body></html>
 '''
     f=os.path.join(ROOT,p,'index.html');os.makedirs(os.path.dirname(f),exist_ok=True);open(f,'w',encoding='utf8').write(html);return p
 # 場面から探す人のためのページ（日本語だけ）。@g/ はゲームへのリンク、@up/ はサイトの一番上
 def glist(x): return '<ul class="gl">'+''.join(f'<li><a href="@g/{k}"><span><b>{n}</b>{t}</span><i>遊ぶ</i></a></li>' for k,n,t in x)+'</ul>'
-def pic(k,alt,cap): return f'<figure><img src="@up/img/{k}.webp" width="480" height="837" loading="lazy" alt="{alt}"><figcaption>{cap}</figcaption></figure>'
 FU=dict(t='スマホ1台で2人で遊べるゲーム15選｜アプリなし・無料',d='スマホ1台あれば、2人ですぐ対戦できる無料ゲームを15種類集めました。アプリも登録も不要。エアホッケーや卓球、将棋、ヨットなど、気分に合わせて選べます。',h='スマホ1台で、2人で遊べるゲーム15選',
 faq=[('アプリを入れなくても遊べる？','遊べます。ブラウザで開くだけです。登録もいりません。'),('お金はかかる？','かかりません。15種類とも無料です。通信料だけは、お使いの回線の分がかかります。'),('3人以上でも遊べる？','坊主めくりなら、1台で2〜6人まで遊べます。'),('離れた相手とも遊べる？','遊べます。「遠くの友達と」を選んで、招待リンクを送ってください。相手もアプリは不要です。'),('1人でも遊べる？','どのゲームも、コンピュータと遊べます。将棋やエアホッケーなどは、強さも選べます。')],
 b=f'''<p class="lead">2人でいるのに、なんとなくやることがない。そんなときに、スマホを1台、間に置くだけで遊べるゲームを集めました。アプリも登録もいりません。</p>
@@ -322,9 +326,43 @@ b=f'''<p class="lead">坊主めくりは、百人一首の絵札を1枚ずつめ
 <div class="scr"><table class="lo"><thead><tr><th>札</th><th>よくある決め方</th></tr></thead><tbody><tr><td>蝉丸</td><td>全員が持ち札を場に出す／引いた人が最下位になる／ただの坊主と同じ</td></tr><tr><td>天皇</td><td>ほかの全員の持ち札をもらえる／ただの殿と同じ</td></tr><tr><td>姫</td><td>場の札をもらって、さらにもう1枚めくれる</td></tr></tbody></table></div>
 <p>ちゃぶあそびでは、蝉丸は「全員が持ち札を場に出す」、天皇は「ほかの全員の持ち札をもらえる」です。どちらも、始める前にオンとオフを選べます。</p>
 <h2>始める前に決めておくこと</h2><ul><li><b>蝉丸をどうするか。</b>途中でもめやすいので、最初に決めます。</li><li><b>場に札がないときの姫。</b>もう1枚めくるか、姫の札だけもらうか。</li><li><b>枚数。</b>小さな子がいるなら、50枚くらいに減らすと飽きる前に終わります。</li></ul>''')
+def cards(x): # 'S3 H3 / D10' のように書く。/ は間のことば
+    o=''
+    for c in x.split():
+        if c[0]=='_': o+=f'<i>{c[1:]}</i>'
+        elif c=='JK': o+='<b class="k">JOKER</b>'
+        elif c[0] in 'SHDC' and len(c)>1: o+=f'<b class="{"r" if c[0] in "HD" else ""}">{dict(S="♠",H="♥",D="♦",C="♣")[c[0]]}{c[1:]}</b>'
+        else: o+=f'<b>{c}</b>'
+    return f'<div class="cr">{o}</div>'
+DFP=dict(t='大富豪のルールと遊び方｜8切り・革命などローカルルールも',d='大富豪（大貧民）のルールを図で解説。カードの強さ、出し方、パス、カード交換、8切り・革命・階段・しばり・都落ちなどのローカルルールまで。登録なしの無料で、そのまま遊べます。',h='<span class="ib">大富豪の</span><span class="ib">ルールと遊び方</span>',
+faq=[('大富豪と大貧民は違うゲーム？','同じゲームです。呼び方が違うだけで、「ど貧民」と呼ぶ人もいます。'),('何人で遊べる？','4〜6人がちょうどいい人数です。ちゃぶあそびでは、3〜6人で遊べます。足りない分は、コンピュータが入ります。'),('最初はだれから始める？','「ダイヤの3を持っている人から」がよくある決め方です。2回戦からは、大貧民から始めます。'),('革命が起きると、ジョーカーは？','ジョーカーは、革命が起きても一番強いままです。逆になるのは、3から2までの順番だけです。'),('2やジョーカーで上がってもいい？','家によって違います。だめにする場合は「反則上がり」といって、その人が最下位になります。始める前に決めておきましょう。')],
+b=f'''<p class="lead">大富豪は、手札を一番早くなくした人が勝つトランプです。前の人より強いカードを、順番に出していきます。</p>
+<div class="cta"><a class="btn" href="@g/set-daifugo">1人で遊ぶ</a><a class="btn alt" href="@g/far">離れた友達と遊ぶ</a></div>
+<h2>カードの強さ</h2><p>一番強いのはジョーカー、一番弱いのは3です。AよりKが弱く、2がAより強いところに注意してください。</p>
+{cards('_弱い 3 4 5 6 7 8 9 10 J Q K A 2 JK _強い')}
+<h2>遊び方</h2><ol><li>カードを全部、みんなに配ります。</li><li>最初の人が、好きなカードを場に出します。</li><li>次の人は、<b>同じ枚数で、もっと強いカード</b>を出します。</li><li>出せないときや、出したくないときは「パス」をします。</li><li>ほかの全員がパスしたら、場のカードを片づけます。最後に出した人が、また好きなカードから始めます。</li><li>手札がなくなった順に、順位が決まります。</li></ol>
+<h3>出せる例、出せない例</h3>
+{cards('S5 H5 _の次は S9 C9 _→出せる')}{cards('S5 H5 _の次は SK _→枚数が違うので出せない')}{cards('S5 H5 _の次は H4 D4 _→弱いので出せない')}
+<p>ジョーカーは、ほかのカードの代わりにもなります。9が1枚とジョーカーで、「9の2枚組」として出せます。</p>
+<div class="sh">{pic('daifugo','大富豪の対戦画面。上に相手3人、真ん中に場、下に自分の手札がある','相手はコンピュータの動物たち。出せるときだけ、ボタンが光ります。')}</div>
+<h2>順位とカード交換</h2><div class="scr"><table><thead><tr><th>順位（4人のとき）</th><th>次の回の始めに</th></tr></thead><tbody><tr><td>1位　大富豪</td><td>いらない2枚を渡す</td></tr><tr><td>2位　富豪</td><td>いらない1枚を渡す</td></tr><tr><td>3位　貧民</td><td>一番強い1枚を渡す</td></tr><tr><td>4位　大貧民</td><td>一番強い2枚を渡す</td></tr></tbody></table></div>
+<p>大富豪と大貧民、富豪と貧民で交換します。勝った人がもっと有利になるので、ひっくり返すために、次の特別ルールがあります。</p>
+<h2>よく使うローカルルール</h2>
+<h3>革命</h3><p>同じ数字を4枚出すと、強さが逆になります。3が強く、2が弱くなります。だれかがもう一度4枚を出すと、元に戻ります。</p>{cards('S6 H6 D6 C6 _→革命！')}
+<h3>8切り</h3><p>8を出すと、その場で場のカードが流れます。8を出した人が、続けて好きなカードを出せます。</p>
+<h3>階段</h3><p>同じマークで3枚以上続いた数字を、まとめて出せます。</p>{cards('H4 H5 H6')}
+<h3>しばり</h3><p>前の人と同じマークを続けて出すと、場が流れるまで、そのマークしか出せなくなります。</p>
+<h3>11バック</h3><p>Jを出すと、場が流れるまでの間だけ、強さが逆になります。</p>
+<h3>スペ3返し</h3><p>ジョーカーが1枚で出たときだけ、スペードの3で勝てます。</p>
+<h3>都落ち</h3><p>前の回の大富豪が1位になれなかったら、その場で大貧民になります。</p>
+<p>この7つは、ちゃぶあそびでも、始める前にオンとオフを選べます。初めてなら、<b>革命と8切りだけ</b>にすると覚えやすいです。</p>
+<h3>ほかにもあるルール</h3><p>地域によっては、次のようなルールも使います。ちゃぶあそびには、まだ入っていません。</p><ul><li><b>5スキップ</b>：5を出すと、次の人を飛ばします。</li><li><b>7渡し</b>：7を出した枚数だけ、次の人に手札を渡せます。</li><li><b>9リバース</b>：9を出すと、順番が逆回りになります。</li><li><b>10捨て</b>：10を出した枚数だけ、手札を捨てられます。</li></ul>
+<h2>勝つためのコツ</h2><ul><li><b>弱いカードから減らす。</b>最後に3や4が残ると、出す機会がなくなります。</li><li><b>8は、弱いカードを出すために使う。</b>8で場を流して、続けて弱いカードを出します。</li><li><b>2とジョーカーは、最後の1つ前に。</b>強いカードで場を取り、残りを一気に出して上がります。</li><li><b>2枚組をばらさない。</b>まとめて出せば、それだけ早く手札が減ります。</li><li><b>手札が弱いときは、革命をねらう。</b>同じ数字が4枚あれば、一番弱い手札が一番強くなります。</li></ul>
+<div class="cta"><a class="btn" href="@g/set-daifugo">コンピュータと遊んでみる</a><a class="btn alt" href="@g/far">離れた友達と遊ぶ</a></div>''')
 urls=['']
 urls.append(page('futari','ja',FU['t'],FU['d'],FU['h'],FU['b'],FU['faq'],one=True))
 urls.append(page('howto/bozu','ja',BZP['t'],BZP['d'],BZP['h'],BZP['b'],BZP['faq'],('札がなくても、今すぐ遊べます','無料です。アプリも登録もいりません。','1人で遊ぶ','みんなで遊ぶ'),'bozu',one=True))
+urls.append(page('howto/daifugo','ja',DFP['t'],DFP['d'],DFP['h'],DFP['b'],DFP['faq'],one=True))
 for (g,l),x in G.items(): urls.append(page('howto/'+g,l,x['t'],x['d'],x['h'],x['b'],x['faq'],x['cta'],g))
 import re
 if not GA: P={l:(t,d,h,re.sub(r'<h2>(アクセスの計測|Visitor statistics)</h2>.*?(?=<h2>)','',b,flags=re.S)) for l,(t,d,h,b) in P.items()}  # 計測していない間は、計測の説明を出さない
