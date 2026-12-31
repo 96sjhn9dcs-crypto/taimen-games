@@ -1443,6 +1443,7 @@ const XN={daifugo:'大富豪',hockey:'エアホッケー',pong:'卓球',badminto
 const LIST=m=>`<div class="cards">${Object.keys(GAMES).map(k=>m==='far'||m==='pick'?`<button class="card" ${m==='pick'?`data-e="pick" data-g`:'data-far'}="${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${m==='far'&&isMulti(k)?(k==='holdem'?'2〜6人で遊べるポーカー':k==='bozu'?DESC[k]:'2〜6人でディーラーに挑む'):DESC[k]}</small></button>`:`<a class="card" href="#${m==='solo'?'set-':''}${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${DESC[k]}</small></a>`).join('')}${m==='far'?`<button class="card" data-dfnew="1"><div class="art"><span class="cardart"><i>♠\uFE0E</i><i class="r">♥\uFE0E</i></span></div><b>大富豪</b><small>3〜6人で遊べるトランプ</small></button>${['hockey','pong','badminton'].map(k=>`<button class="card" data-net="${k}"><div class="art">${XA[k]}</div><b>${XN[k]}</b><small>${XD[k]}</small></button>`).join('')}`:m==='solo'?`<a class="card" href="#set-daifugo"><div class="art"><span class="cardart"><i>♠\uFE0E</i><i class="r">♥\uFE0E</i></span></div><b>大富豪</b><small>3〜6人で遊べるトランプ</small></a>`:''}${m==='near'||m==='solo'?['hockey','pong','badminton'].map(k=>`<a class="card" href="#${m==='solo'?'set-':''}${k}"><div class="art">${XA[k]}</div><b>${XN[k]}</b><small>${XD[k]}</small></a>`).join(''):''}</div>`;
 /* お知らせ：新しいものを上に足す。4件目からは「過去のお知らせ」に入る */
 const NEWS=[
+['2026-12-31','バドミントンのスマッシュを速くしました。攻めて決めやすくなっています。','Badminton smashes are faster, so attacking pays off more.'],
 ['2026-12-31','エアホッケーを、狙った方向へ打ちやすくしました。点が入らないと、ゴールがだんだん広がります。','Air hockey shots now follow your swipe more closely, and goals grow wider when nobody scores.'],
 ['2026-12-31','卓球のカットを打ちやすくしました。球が当たる瞬間に、指を手前へ引いてください。','Backspin in table tennis is easier: pull your finger back as the ball touches the bat.'],
 ['2026-12-31','「今日の30秒勝負」を始めました。30秒間、卓球の球を打ち返して点を競います。球の来かたはその日は全員同じで、毎日変わります。','New: Today’s 30-second rally. Return table tennis balls for 30 seconds. Everyone gets the same balls, and they change every day.'],
@@ -2352,10 +2353,10 @@ function bdFly(s,dt){const k=s.k;if(k.z<=0&&k.b){k.vx=k.vy=k.vz=0;k.z=0;return 0
 function bdShot(s,i,ev){const k=s.k,m=s.p[i],H=s.H,d=i?1:-1,sv=k.hold,A=m.ai,L=H/2-BDY,rn=(a,b)=>a+Math.random()*(b-a),f=Math.max(0,A?m.sy*d:m.gy||0),u=A&&A.u!==undefined?A.u:Math.min(1,f/260),
 far=Math.min(1.1,Math.abs(k.y-H/2)/L),near=far<BDF,ox=(k.x-m.x)/(PPR+BDB);
 /* 人の打ち分けは、打つ早さで決まる。早ければ手前へ、遅ければ奥へ。m.g は bdZone の球、何もしなければ t（浅い返球） */
-const G=m.g||'t',t=A&&A.k?A.k:sv?(G==='f'?'sl':'ss'):k.sp==='sm'?(G==='t'?'bl':'lo'):G==='t'?(bdDep(s,k)<BDF?'hp':'rt'):G;if(!A&&t==='sm')k.z=Math.max(k.z,19);
+const G=m.g||'t',t=A&&A.k?A.k:sv?(G==='f'?'sl':'ss'):k.sp==='sm'?(G==='t'?'bl':'lo'):G==='t'?(bdDep(s,k)<BDF?'hp':'rt'):G;if(t==='sm')k.z=Math.max(k.z,24);/* 高い所から打ち下ろすので、速くてもネットを越える */
 /* [落ちる深さ, 滞空時間]。深さは、ネットが0で奥のラインが1 */
-let[dep,T]={ss:()=>[rn(.33,.4),1],sl:()=>[.72+.2*u,1.6+.15*u],cl:()=>[.72+.2*u+Math.max(0,Math.min(1,(f-520)/300))*.2,1.6+.2*u],lo:()=>[.74+.18*u+Math.max(0,Math.min(1,(f-520)/300))*.2,1.95+.2*u],sm:()=>[.5+.3*u+rn(-.05,.05),.46+.26*far-.07*u],dr:()=>[rn(.17,.25),.92+.12*far],hp:()=>[rn(.1,.19),.84],bl:()=>[rn(.2,.32),.9],rt:()=>[rn(.52,.68),1.34],lb:()=>[rn(.36,.48),1.55]}[t]();
-if(t!=='sm')T*=Math.max(.78,1-s.rally*.008);s.rally++;
+let[dep,T]={ss:()=>[rn(.33,.4),1],sl:()=>[.72+.2*u,1.6+.15*u],cl:()=>[.72+.2*u+Math.max(0,Math.min(1,(f-520)/300))*.2,1.6+.2*u],lo:()=>[.74+.18*u+Math.max(0,Math.min(1,(f-520)/300))*.2,1.95+.2*u],sm:()=>[.5+.3*u+rn(-.05,.05),.36+.2*far-.06*u],dr:()=>[rn(.17,.25),.92+.12*far],hp:()=>[rn(.1,.19),.84],bl:()=>[rn(.2,.32),.9],rt:()=>[rn(.52,.68),1.34],lb:()=>[rn(.36,.48),1.55]}[t]();
+if(t!=='sm'&&!sv)T*=.86;s.rally++;
 const sd=Math.max(-170,Math.min(170,m.sx));/* 横の向き。動かさなければまっすぐ、横に動かしながら打つと、その分だけ動かした側へ */
 const hx=!A&&m.hx||0,sw=!hx&&G!=='t'&&!A&&m.gx!==undefined,sq=hx||(sw?m.gx:sd),sa=hx?1:Math.max(0,Math.min(1,sw?(Math.abs(sq)/Math.max(60,m.gy)-.14)/.46:(Math.abs(sd)-22)/70)),b0=Math.max(19,Math.min(81,t==='sm'?k.x+(50-k.x)*.25:k.x+(50-k.x)*.1));let lx=b0+((sq>0?81:19)-b0)*sa;if(A&&A.lx!==undefined)lx=A.lx;else if(!sv&&sw&&(t==='sm'||t==='cl'||t==='dr')){/* 欲張るほどアウトになりやすい。45度より横へ倒すとサイド、強く振りすぎると奥へ出る。ばらつきも少しある */
 const gs=()=>(Math.random()+Math.random()+Math.random()-1.5)*2,q=Math.abs(sq)/Math.max(60,m.gy),ow=t==='sm'?2.500:2,o=Math.max(0,Math.min(1,(q-.6)/.4))*2+Math.max(0,Math.min(1,(q-1)/.9))*7;
@@ -2394,7 +2395,7 @@ const bdHit=s=>{const k=s.k,A=s.p[1-k.by].ai;return k.z<=(A&&A.z?A.z:k.sp==='sm'
 function bdStep(s,dt,ev){ppBats(s,dt);const k=s.k;if(k.l_!==k.ln){k.l_=k.ln;k.tl=k.ln?k.ln[2]:undefined}else if(k.tl!==undefined)k.tl-=dt;const w=bdBall(s,dt,ev);if(w>=0)return w;const i=k.hold?s.sv:1-k.by,m=s.p[i];
 if(m&&!m.bot){const g=bdHand(s,i,dt);if(s.free||!g)return-1;/* 羽根のところまで手を伸ばして打つ */if(!k.hold){const c=ppClamp(s,i,k.x-m.x>0?k.x-1.500:k.x+1.500,k.y+(i?-2:2));m.x=c[0];m.y=c[1]}m.g=g;bdShot(s,i,ev);return-1}
 if(s.free)return-1;if(Math.hypot(k.x-m.x,k.y-m.y)<PPR+BDB+(k.sp==='sm'?1:0)&&(k.hold?Math.hypot(m.sx,m.sy)>28:(i?k.y<s.H/2:k.y>s.H/2)&&bdHit(s)))bdShot(s,i,ev);return-1}
-const BDL={v:[58,68,78,87,96,105,114],re:[.5,.43,.37,.32,.27,.23,.18],er:[14.5,13,11.8,10.7,9.7,8.8,7.8],sm:[.12,.25,.4,.55,.68,.8,.92],dr:[0,.08,.16,.24,.3,.36,.4],out:[0,.1,.25,.45,.65,.8,.95],aim:[0,.1,.22,.38,.55,.72,.9]};
+const BDL={v:[58,67,75,85,96,105,114],re:[.5,.43,.37,.32,.27,.23,.18],er:[14.5,13,11.8,10.7,9.7,8.8,7.8],sm:[.08,.13,.18,.3,.5,.74,.9],dr:[0,.08,.16,.24,.3,.36,.4],out:[0,.1,.25,.45,.65,.8,.95],aim:[0,.1,.22,.38,.55,.72,.9]};
 function bdAi(s,i,lv,t,M){s.p[i].bot=1;const k=s.k,m=s.p[i],o=s.p[1-i],H=s.H,d=i?1:-1,L=H/2-BDY,q=lv-1,at=v=>H/2-d*L*v,go=(x,y)=>{m.tx=x;m.ty=y},home=()=>{go(50+(k.x-50)*.12,at(.5));m.ai=null};m.cap=BDL.v[q];
 if(k.hold){M.r=-1;if(s.sv!==i){go(50-(k.x-50)*.7,at(.5));m.cap=Math.max(m.cap,170);m.ai=null;return}if(!M.w){M.w=t;M.sd=Math.random()*2-1;M.sl=Math.random()<.45}m.ai={k:M.sl?'sl':'ss',u:Math.random(),lx:50+M.sd*30};const hit=t-M.w>950;m.tx=k.x+M.sd*3;m.ty=hit?k.y+d*22:k.y-d*17;m.cap=Math.min(m.cap,130);return}M.w=0;if(k.by===i){home();return}
 /* 相手が打つたびに、読みのずれと、打つ高さを決める。高く上がった球なら、高いうちに打ちに行く */
