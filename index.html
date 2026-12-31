@@ -2223,7 +2223,7 @@ k.vx=(lx-k.x)/T;k.vy=(ly-k.y)/T;k.z=z0;k.vz=(PPG*T*T/2-z0)/T;k.u=sm?1:0;if(ev)ev
 /* 落ちる場所：強く振るほど深い。振りすぎると台を越える */
 let dep=.44-ct*.1+.44*u+Math.max(0,Math.min(1,(f-330)/200))*.24;if(sv)dep=Math.min(dep,.8);
 let lx=k.x+(50-k.x)*.3+(k.x-m.x)*2.1+Math.max(-150,Math.min(150,m.sx))*(sv?.1:.17)*(cv?.5:1);lx=Math.max(4,Math.min(96,lx));if(sv)lx=Math.max(PPX+4,Math.min(96-PPX,lx));
-const ly=H/2+d*L*dep,T0=(sv?1.0:.98)-(sv?.3:.6)*u;let T=T0*Math.max(.66,1-s.rally*.012)*(1+ct*.12);
+const ly=H/2+d*L*dep,T0=(sv?1.0:.98)-(sv?.3:.6)*u;let T=T0*(1+ct*.12);
 const z0=Math.max(6,Math.min(15,k.z)),net=t=>{const vz=(PPG*t*t/2-z0)/t,tn=t*Math.abs(H/2-k.y)/Math.abs(ly-k.y);return z0+vz*tn-PPG*tn*tn/2};while(net(T)<5&&T<1.5)T+=.02;
 k.vx=(lx-k.x)/T-k.cv*T/2;k.vy=(ly-k.y)/T;k.z=z0;k.vz=(PPG*T*T/2-z0)/T;k.by=i;k.b=k.fl=k.eg=0;k.hold=0;k.u=u;s.free=.12;if(m.hu&&!sv&&!k.sp&&f<30&&(m.fy||0)*d<55)s.lc={i,l:.16};/* 前へ打って戻しただけのときは、カットにしない */if(ev)ev('pon',60+u*190,k.x,k.y,i)}
 /* 当たった直後に引いても、カットにする（当たる瞬間に引くと、指の動きが少し遅れて届くため）。変えたら true */
