@@ -1711,7 +1711,7 @@ async function endAct(t){const a=t.dataset.e;if(a==='rvplay'){if(RV){audio();rvP
 if(a==='rvsend'){if(RV&&RV.k)rvSend(t);return}
 if(a==='rvnew'&&RV){location.hash='set-'+RV.g;return}
 /* 送られた棋譜の途中から、次に指す側を持ってコンピュータと指す */
-if(a==='rvfrom'&&RV&&RV.k){audio();const g=RV.g,s=JSON.parse(JSON.stringify(RV.F[RV.i])),seat=GAMES[g].seat(s);if('sel'in s)s.sel=typeof s.sel==='number'?-1:null;if('promo'in s)s.promo=null;s.k=RV.k.slice(0,RV.i);S.g=g;S.cpu={lv:lvOf(g),seat};S.first=seat;S.st=s;S.h=[];track('kifu_play',{game:g});location.hash='solo-'+g;return}
+if(a==='rvfrom'&&RV&&RV.k){audio();const g=RV.g,s=JSON.parse(JSON.stringify(RV.F[RV.i])),seat=GAMES[g].seat(s);if('sel'in s)s.sel=typeof s.sel==='number'?-1:null;if('promo'in s)s.promo=null;s.k=RV.k.slice(0,RV.i);S.g=g;S.cpu={lv:lvOf(g),seat};S.st=s;S.h=[];track('kifu_play',{game:g});location.hash='solo-'+g;return}
 if(a==='lv'){S.lvl={...S.lvl,[S.sg]:+t.dataset.n};render();const q=app.querySelector('.lvs [aria-pressed=true]');if(q)q.focus({preventScroll:true});return}
 if(a==='nop'){S.nop=+t.dataset.n;render();const q=app.querySelector('[data-e=nop][aria-pressed=true]');if(q)q.focus({preventScroll:true});return}
 if(a==='len'||a==='semi'||a==='ten'){S.bz={...S.bz,[a]:+t.dataset.n};render();const q=app.querySelector(a==='len'?'[data-e=len][aria-pressed=true]':`[data-e=${a}]`);if(q)q.focus({preventScroll:true});return}
@@ -1721,7 +1721,7 @@ if(a==='first'){S.first=+t.dataset.n;render();return}
 if(a==='help'){openGuide();return}
 if(a==='start'){audio();if(S.sg==='daifugo')try{localStorage.removeItem(DFSAVE)}catch(e){}location.hash='solo-'+S.sg;return}
 if(a==='relv'&&S.cpu){location.hash='set-'+S.g;return}
-if(a==='again'){if(!S.st||!S.st.over)return;audio();RV=null;clearBands();cpStop();if(S.cpu&&!isMulti(S.g)){S.cpu.seat=1-S.cpu.seat;S.first=S.cpu.seat}S.st=fresh(S.g);S.h=[];if(ON)pub();render();scrollTo(0,0)}
+if(a==='again'){if(!S.st||!S.st.over)return;audio();RV=null;clearBands();cpStop();if(S.cpu&&!isMulti(S.g))S.cpu.seat=1-S.cpu.seat;S.st=fresh(S.g);S.h=[];if(ON)pub();render();scrollTo(0,0)}
 else if(a==='review'&&S.st&&S.st.over&&S.st.k)openReview();
 else if(a==='other'){clearBands();RV=null;if(ON){PK=true;render();scrollTo(0,0)}else location.hash=S.cpu?'solo':'near'}
 else if(a==='pick'&&ON&&PK&&GAMES[t.dataset.g]){audio();PK=false;S.g=t.dataset.g;S.st=fresh(S.g);S.h=[];pub();render();scrollTo(0,0)}
