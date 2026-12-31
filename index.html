@@ -302,7 +302,7 @@ body.guest .mb{transform:rotate(180deg)}
 .review .yr.pot{background:rgba(0,0,0,.2);color:var(--soft);font-weight:400}.review .yr.pot b{visibility:hidden}.review .hand{min-height:0}
 .rv{background:var(--bg2);border-radius:18px;padding:12px}
 .rv .cur{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font-size:18px;font-weight:900}.rv .cur small{margin-left:auto;font-size:14px;color:var(--soft);white-space:nowrap}
-.rvn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rvn .btn{padding:0 4px}
+.rvb{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px max(12px,calc(50vw - 270px)) calc(10px + env(safe-area-inset-bottom));background:var(--bg2);box-shadow:0 -6px 18px rgba(0,0,0,.35)}.rvb .cur{font-size:16px}.review{padding-bottom:110px}.review .pl{padding-top:6px;padding-bottom:6px;min-height:0}.shogi.review .pl{display:flex;align-items:center;gap:10px;padding-top:3px;padding-bottom:3px}.shogi.review .pl .ph{flex:none}.shogi.review .pl .hand{flex:1;margin:0}@media(min-width:600px) and (max-height:800px){.shogi.review .bd{width:min(100%,calc(100dvh - 300px))!important}}.rvc{margin:0 0 8px;font-size:13px;color:var(--soft);text-align:center}.rvn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.rvn .btn{padding:0 4px}
 .rvl{list-style:none;margin:10px 0;padding:0;max-height:168px;overflow-y:auto;border-radius:10px;background:rgba(0,0,0,.22)}
 .rvl button{width:100%;min-height:40px;border:0;background:transparent;text-align:left;padding:4px 12px;cursor:pointer;display:flex;gap:12px;font-size:15px}
 .rvl button span{color:var(--soft);min-width:2.2em;text-align:right}.rvl [aria-current]{background:var(--acc);color:#2a0f05;font-weight:700}.rvl [aria-current] span{color:inherit}
@@ -1442,6 +1442,7 @@ const XN={daifugo:'大富豪',hockey:'エアホッケー',pong:'卓球',badminto
 const LIST=m=>`<div class="cards">${Object.keys(GAMES).map(k=>m==='far'||m==='pick'?`<button class="card" ${m==='pick'?`data-e="pick" data-g`:'data-far'}="${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${m==='far'&&isMulti(k)?(k==='holdem'?'2〜6人で遊べるポーカー':k==='bozu'?DESC[k]:'2〜6人でディーラーに挑む'):DESC[k]}</small></button>`:`<a class="card" href="#${m==='solo'?'set-':''}${k}"><div class="art">${ART[k]}</div><b>${GAMES[k].name}</b><small>${DESC[k]}</small></a>`).join('')}${m==='far'?`<button class="card" data-dfnew="1"><div class="art"><span class="cardart"><i>♠\uFE0E</i><i class="r">♥\uFE0E</i></span></div><b>大富豪</b><small>3〜6人で遊べるトランプ</small></button>${['hockey','pong','badminton'].map(k=>`<button class="card" data-net="${k}"><div class="art">${XA[k]}</div><b>${XN[k]}</b><small>${XD[k]}</small></button>`).join('')}`:m==='solo'?`<a class="card" href="#set-daifugo"><div class="art"><span class="cardart"><i>♠\uFE0E</i><i class="r">♥\uFE0E</i></span></div><b>大富豪</b><small>3〜6人で遊べるトランプ</small></a>`:''}${m==='near'||m==='solo'?['hockey','pong','badminton'].map(k=>`<a class="card" href="#${m==='solo'?'set-':''}${k}"><div class="art">${XA[k]}</div><b>${XN[k]}</b><small>${XD[k]}</small></a>`).join(''):''}</div>`;
 /* お知らせ：新しいものを上に足す。4件目からは「過去のお知らせ」に入る */
 const NEWS=[
+['2026-12-31','将棋やチェスなど7つのゲームで、対局をリンクで送れるようにしました。開いた人は、盤で1手ずつ見られて、途中の場面から遊べます。','Share a finished game as a link in seven board games. Friends can replay it on the board and play on from any position.'],
 ['2026-12-30','将棋のコラムを始めました。1本目は「棒銀と矢倉に飽きたら。次に指したい戦法4つ」。ページの一番下から読めます。','We added our first shogi column (in Japanese).'],
 ['2026-12-30','盤とコートの見た目を新しくしました。将棋・チェス・五目並べは木目、卓球やバドミントンは床や光まで描き込んでいます。','Boards and courts have a new look, with wood grain, lighting and softer shadows.'],
 ['2026-12-30','バドミントンをシングルスのルールに合わせました。左右は内側の線まで、サーブは光っている斜めの枠に入ります。','Badminton now follows singles rules: the inner side lines are the limits, and serves go to the lit diagonal box.'],
@@ -1653,20 +1654,62 @@ let RV=null,PK=false;
 /* オンライン：同じ部屋のまま次のゲームを選ぶ */
 function pkRender(){document.body.classList.remove('face');for(const i of['back','leave','tools','guide'])$(i).hidden=true;$('home').hidden=false;$('ttl').textContent='次のゲーム';bar();app.className='home';
 app.innerHTML=`<h2>次は何で遊ぶ？</h2><p class="lead">選ぶと、相手の画面も同じゲームに切り替わります。招待リンクを送り直す必要はありません。</p>${LIST('pick')}<div class="endrow" style="margin-top:20px"><button class="btn alt" data-e="close">戻る</button></div>`}
-function openReview(){const g=GAMES[S.g],k=S.st.k,cp=o=>JSON.parse(JSON.stringify(o)),F=[g.init()],L=['開始'];
-if(k[0]&&k[0].s){if(S.g==='yacht'){F.length=0;L.length=0;k.forEach(e=>{F.push(e.s);L.push(NOTE.yacht(0,0,e))});F.push(frz(S.st));L.push('最終結果')}else k.forEach(e=>{F.push(e.s);L.push(NOTE[S.g](0,0,e))})}
-else for(const e of k){const b=F[F.length-1],a=cp(b);if('e'in e)a.sel=e.e;if(e.p)a.promo=cp(e.p);if(g.act(a,e.a,e.v)!=='move')break;F.push(a);L.push(NOTE[S.g](b,a,e))}
-clearBands();RV={F,L,i:F.length-1,g:S.g,zero:S.g==='yacht'?1:0};render();scrollTo(0,0)}
-function rvRender(){const g=GAMES[RV.g],s=RV.F[RV.i],n=RV.F.length-1;document.body.classList.remove('face');
+/* 記録を最初から並べ直す。F=場面 L=手の名前 k=使えた記録 */
+function rvBuild(gk,k){const g=GAMES[gk],cp=o=>JSON.parse(JSON.stringify(o)),F=[g.init()],L=['開始'];let n=0;
+for(const e of k){const b=F[F.length-1],a=cp(b);if('e'in e)a.sel=cp(e.e);if(e.p)a.promo=cp(e.p);if(g.act(a,e.a,e.v)!=='move')break;F.push(a);L.push(NOTE[gk](b,a,e));n++}return{F,L,k:k.slice(0,n)}}
+function openReview(){const k=S.st.k;let F=[],L=[],q=null;
+if(k[0]&&k[0].s){if(S.g==='yacht'){k.forEach(e=>{F.push(e.s);L.push(NOTE.yacht(0,0,e))});F.push(frz(S.st));L.push('最終結果')}else{F=[GAMES[S.g].init()];L=['開始'];k.forEach(e=>{F.push(e.s);L.push(NOTE[S.g](0,0,e))})}}
+else{const r=rvBuild(S.g,k);F=r.F;L=r.L;q=r.k}
+clearBands();RV={F,L,i:F.length-1,g:S.g,zero:S.g==='yacht'?1:0,k:q,seat:mySeat(),lv:S.cpu&&!ON?S.cpu.lv:0};render();scrollTo(0,0)}
+/* ---------- 棋譜をリンクにする ----------
+   #kifu.ゲーム.見出し.指し手.場面 の形。指し手は1手を2〜3文字にしてリンクの中に入れるので、どこにも保存しない。
+   見出しは「コンピュータの強さ（なし=0）」と「送った人の側（0/1/なし=x）」。場面の数字を最後に置くのは、記号で終わるリンクが途中で切れるのを防ぐため。
+   読むときは、1手ずつ本物のルールで指し直す。指せない手が来たら、そこで止める */
+const KA='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',KP='QRBN',
+KW={shogi:3,chess:3,hasami:3,reversi:2,gomoku:2,tosenbo:2,mancala:2};
+const KE={shogi:e=>((e.e.h?81+HO.indexOf(e.e.h):e.e.r*9+e.e.c)*81+(e.a==='pr'?e.p[0]*9+e.p[1]:+e.v))*2+(e.a==='pr'&&e.v==='1'?1:0),
+chess:e=>e.a==='pr'?((e.p.fr*8+e.p.fc)*64+e.p.m.r*8+e.p.m.c)*4+KP.indexOf(e.v):(e.e*64+ +e.v)*4,
+hasami:e=>e.e*81+ +e.v,reversi:e=>+e.v,gomoku:e=>+e.v,mancala:e=>+e.v,tosenbo:e=>e.a==='mv'?+e.v:100+(e.e.o==='v'?64:0)+ +e.v};
+/* 数字 → [選ぶもの, 操作, 場所, 成るときの答え] */
+const KD={shogi(n){const f=n>>1,q=Math.floor(f/81);return[q<81?{r:Math.floor(q/9),c:q%9}:{h:HO[q-81]},'sq',f%81,String(n&1)]},
+chess(n){const f=n>>2;return[f>>6,'sq',f&63,KP[n&3]]},hasami:n=>[Math.floor(n/81),'sq',n%81],reversi:n=>[undefined,'put',n],gomoku:n=>[n,'put',n],mancala:n=>[undefined,'sow',n],
+tosenbo:n=>n<100?[null,'mv',n]:[{o:n>=164?'v':'h',i:(n-100)%64},'put',(n-100)%64]};
+const KMAX={shogi:88*81*2,chess:64*64*4,hasami:81*81,reversi:64,gomoku:GN*GN,mancala:14,tosenbo:228};
+const kfEnc=(g,k)=>k.map(e=>{let n=KE[g](e),r='';for(let i=0;i<KW[g];i++){r=KA[n&63]+r;n>>=6}return r}).join('');
+function kfDec(g,t){const G=GAMES[g],w=KW[g],k=[],cp=o=>JSON.parse(JSON.stringify(o));let s=G.init(),ok=t.length%w===0;
+for(let i=0;i+w<=t.length;i+=w){let n=0;for(const c of t.slice(i,i+w))n=n*64+KA.indexOf(c);if(n>=KMAX[g]||s.over||k.length>=700){ok=false;break}
+const[sel,a,v,x]=KD[g](n);if(sel!==undefined){if(g==='shogi'&&(sel.h?!s.hand[s.turn][sel.h]:!(s.b[sel.r][sel.c]&&s.b[sel.r][sel.c].o===s.turn))||g==='chess'&&!(s.b[sel>>3][sel&7]&&s.b[sel>>3][sel&7][0]===s.turn)||g==='hasami'&&s.g[sel]!==s.turn+1||g==='tosenbo'&&sel&&!s.w[s.turn]){ok=false;break}s.sel=cp(sel)}
+const e={a,v:String(v)};if(sel!==undefined)e.e=cp(sel);let r=G.act(s,a,String(v));
+if(r!=='move'&&s.promo){e.a='pr';e.v=x;e.p=cp(s.promo);r=G.act(s,'pr',x)}if(r!=='move'){ok=false;break}k.push(e)}return{k,ok}}
+const kfHash=(i,n)=>`#kifu.${RV.g}.${RV.lv||0}${RV.seat===0||RV.seat===1?RV.seat:'x'}.${kfEnc(RV.g,RV.k)}.${n}${i>0&&i<n?'at'+i:''}`;
+function kfOpen(h){const m=/^kifu\.([a-z]+)\.([0-9])([01x])\.([\w-]*)\.(\d{1,3})(?:at(\d{1,3}))?/.exec(h);if(!m||!KW[m[1]])return false;const d=kfDec(m[1],m[4]);if(!d.k.length)return false;
+const r=rvBuild(m[1],d.k),n=r.k.length;RV={...r,g:m[1],zero:0,lv:+m[2],seat:m[3]==='x'?null:+m[3],i:Math.min(n,+m[6]||0),sh:1,cut:!d.ok||n<+m[5]};track('kifu_open',{game:RV.g});return true}
+/* 例：レベル4のコンピュータに勝った対局 */
+function rvRes(){const s=RV.F[RV.F.length-1];if(!s.over)return'対局の記録';const r=RES[RV.g](s),v=RV.lv?`レベル${RV.lv}のコンピュータ`:'';return r.w<0?(v?v+'と引き分けた対局':'引き分けの対局'):v?`${v}に${r.w===RV.seat?'勝った':'負けた'}対局`:NM[RV.g][r.w]+'が勝った対局'}
+/* 将棋は、ほかの将棋アプリでも開けるKIF形式で書き出す */
+function kfKif(){const z=n=>'１２３４５６７８９'[n-1],F=RV.F,o=['# ちゃぶあそび https://chabuasobi.com','手合割：平手','先手：','後手：','手数----指手---------消費時間--'];
+RV.k.forEach((e,i)=>{const b=F[i],a=F[i+1],r=Math.floor(a.last/9),c=a.last%9,x=e.e,to=b.last===a.last?'同　':z(9-c)+KN[r];let t;if(x.h)t=to+SK[x.h]+'打';else{const q=b.b[x.r][x.c];t=to+(q.p?SPN[q.t]:q.t==='K'?'玉':SK[q.t])+(a.b[r][c].p&&!q.p?'成':'')+`(${9-x.c}${x.r+1})`}o.push(String(i+1).padStart(4)+' '+t)});
+const n=RV.k.length;if(F[n].over)o.push(String(n+1).padStart(4)+' 詰み',`まで${n}手で${n%2?'先手':'後手'}の勝ち`);return o.join('\n')+'\n'}
+let rvT=0;const rvStop=()=>{clearInterval(rvT);rvT=0};
+function rvPlay(){if(rvT){rvStop();render();return}if(RV.i>=RV.F.length-1)RV.i=0;rvT=setInterval(()=>{if(!RV||RV.i>=RV.F.length-1){rvStop();if(RV)render();return}RV.i++;if(RV.i>=RV.F.length-1)rvStop();snd('tap');render()},1100);render()}
+async function rvSend(t){const n=RV.k.length,i=RV.i,mid=i>0&&i<n,en=LANG==='en',G=tr(GAMES[RV.g].name),url=`${BASE}?utm_source=share&utm_medium=kifu&utm_campaign=${RV.g}${kfHash(i,n)}`;
+const x=en?`${G}: ${tr(rvRes())}. ${mid?`Have a look at move ${i} on the board.`:'Replay it on the board, move by move.'}`:`${G}で、${rvRes()}。${mid?`${i}手目の場面を見てほしい！`:'盤で1手ずつ見られます。'}`;track('kifu_send',{game:RV.g});
+if(navigator.share){try{await navigator.share({text:x,url});return}catch(q){if(q.name==='AbortError')return}}
+let ok=false;try{await navigator.clipboard.writeText(x+' '+url);ok=true}catch(q){}t.textContent=tr(ok?'リンクをコピーしました':'コピーできませんでした')}
+function rvRender(){const g=GAMES[RV.g],s=RV.F[RV.i],n=RV.F.length-1,sh=RV.sh;document.body.classList.remove('face');
 for(const i of['back','leave','tools','guide'])$(i).hidden=true;$('home').hidden=false;$('ttl').textContent=g.name+'の棋譜';bar();
-const v=g.view(s),me=mySeat()===1;const T=me?v.bot:v.top,B=v.one?v.bot:me?v.top:v.bot;app.className='play review '+RV.g;
+const v=g.view(s),me=RV.seat===1;document.body.classList.toggle('guest',me);const T=me?v.bot:v.top,B=v.one?v.bot:me?v.top:v.bot;app.className='play review '+RV.g;
 app.innerHTML=`${v.one?'':`<section class="pl top">${T.html}</section>`}<div class="mid">${v.mid}</div><section class="pl bot">${B.html}</section>
-<section class="rv">${S.st&&!S.st.over?'<p class="hostoff" style="margin-bottom:10px">'+(S.g===RV.g?'次の対戦':GAMES[S.g].name+'の対戦')+'が始まっています</p>':''}<p class="cur" aria-live="polite">${RV.L[RV.i]}<small>${RV.i+RV.zero} / ${n+RV.zero}</small></p>
-<div class="rvn">${[['最初',0],['前へ',Math.max(0,RV.i-1)],['次へ',Math.min(n,RV.i+1)],['最後',n]].map(([t,j],x)=>`<button class="btn alt" data-e="go" data-j="${j}" id="rv${x}"${j===RV.i?' disabled':''}>${t}</button>`).join('')}</div>
+<section class="rv">${!sh&&S.st&&!S.st.over?'<p class="hostoff" style="margin-bottom:10px">'+(S.g===RV.g?'次の対戦':GAMES[S.g].name+'の対戦')+'が始まっています</p>':''}${RV.cut?'<p class="rvc">リンクが途中で切れているため、読めた所までを出しています</p>':''}<div class="rvb"><p class="cur" aria-live="polite"><span>${sh&&!RV.i?rvRes():RV.L[RV.i]}</span><small>${RV.i+RV.zero} / ${n+RV.zero}</small></p>
+<div class="rvn">${[['最初',0],['前へ',Math.max(0,RV.i-1)],0,['次へ',Math.min(n,RV.i+1)],['最後',n]].map((q,x)=>q?`<button class="btn alt" data-e="go" data-j="${q[1]}" id="rv${x}"${q[1]===RV.i?' disabled':''}>${q[0]}</button>`:`<button class="btn" data-e="rvplay" id="rv2" aria-label="${rvT?'止める':'自動で再生'}">${rvT?'❚❚':'▶\uFE0E'}</button>`).join('')}</div></div>
 <ol class="rvl">${RV.L.map((t,j)=>`<li><button data-e="go" data-j="${j}"${j===RV.i?' aria-current="true"':''}><span>${j+RV.zero}</span>${t}</button></li>`).join('')}</ol>
-<div class="endrow"><button class="btn" data-e="${S.st&&S.st.over?'again':'close'}">${S.st&&S.st.over?'もう一度対戦':'対戦に戻る'}</button>${S.st&&S.st.over?'<button class="btn alt" data-e="close">閉じる</button><button class="btn alt" data-e="other">他のゲームで遊ぶ</button>':''}<button class="btn alt" data-e="copy">棋譜をコピー</button></div></section>`;
+<div class="endrow">${sh?`${s.over?'':'<button class="btn" data-e="rvfrom">この場面から遊ぶ</button>'}<button class="btn${s.over?'':' alt'}" data-e="rvnew">最初から遊ぶ</button>`:`<button class="btn" data-e="${S.st&&S.st.over?'again':'close'}">${S.st&&S.st.over?'もう一度対戦':'対戦に戻る'}</button>`}${RV.k&&KW[RV.g]?`<button class="btn alt" data-e="rvsend">${RV.i>0&&RV.i<n?'この場面を送る':'棋譜を送る'}</button>`:''}${!sh&&S.st&&S.st.over?'<button class="btn alt" data-e="close">閉じる</button><button class="btn alt" data-e="other">他のゲームで遊ぶ</button>':''}<button class="btn alt" data-e="copy">${RV.g==='shogi'&&RV.k?'文字でコピー（KIF）':'文字でコピー'}</button></div></section>`;
 const l=app.querySelector('.rvl'),c=l.querySelector('[aria-current]');l.scrollTop=c.offsetTop-l.offsetTop-64}
-async function endAct(t){const a=t.dataset.e;
+async function endAct(t){const a=t.dataset.e;if(a==='rvplay'){if(RV){audio();rvPlay();const q=$('rv2');if(q)q.focus({preventScroll:true})}return}rvStop();
+if(a==='rvsend'){if(RV&&RV.k)rvSend(t);return}
+if(a==='rvnew'&&RV){location.hash='set-'+RV.g;return}
+/* 送られた棋譜の途中から、次に指す側を持ってコンピュータと指す */
+if(a==='rvfrom'&&RV&&RV.k){audio();const g=RV.g,s=JSON.parse(JSON.stringify(RV.F[RV.i])),seat=GAMES[g].seat(s);if('sel'in s)s.sel=typeof s.sel==='number'?-1:null;if('promo'in s)s.promo=null;s.k=RV.k.slice(0,RV.i);S.g=g;S.cpu={lv:lvOf(g),seat};S.first=seat;S.st=s;S.h=[];track('kifu_play',{game:g});location.hash='solo-'+g;return}
 if(a==='lv'){S.lvl={...S.lvl,[S.sg]:+t.dataset.n};render();const q=app.querySelector('.lvs [aria-pressed=true]');if(q)q.focus({preventScroll:true});return}
 if(a==='nop'){S.nop=+t.dataset.n;render();const q=app.querySelector('[data-e=nop][aria-pressed=true]');if(q)q.focus({preventScroll:true});return}
 if(a==='len'||a==='semi'||a==='ten'){S.bz={...S.bz,[a]:+t.dataset.n};render();const q=app.querySelector(a==='len'?'[data-e=len][aria-pressed=true]':`[data-e=${a}]`);if(q)q.focus({preventScroll:true});return}
@@ -1682,7 +1725,7 @@ else if(a==='other'){clearBands();RV=null;if(ON){PK=true;render();scrollTo(0,0)}
 else if(a==='pick'&&ON&&PK&&GAMES[t.dataset.g]){audio();PK=false;S.g=t.dataset.g;S.st=fresh(S.g);S.h=[];pub();render();scrollTo(0,0)}
 else if(a==='close'){PK=false;RV=null;render();scrollTo(0,0)}
 else if(a==='go'&&RV){const id=t.id;RV.i=+t.dataset.j;render();if(id&&$(id)&&!$(id).disabled)$(id).focus({preventScroll:true})}
-else if(a==='copy'&&RV){const x=tr(GAMES[RV.g].name+'の棋譜')+'\n'+RV.L.map((l,j)=>`${j+RV.zero}. ${tr(l)}`).join('\n');try{await navigator.clipboard.writeText(x);t.textContent='コピーしました'}catch(e){t.textContent='コピーできませんでした'}}}
+else if(a==='copy'&&RV){const x=RV.g==='shogi'&&RV.k?kfKif():tr(GAMES[RV.g].name+'の棋譜')+'\n'+RV.L.map((l,j)=>`${j+RV.zero}. ${tr(l)}`).join('\n');try{await navigator.clipboard.writeText(x);t.textContent='コピーしました'}catch(e){t.textContent='コピーできませんでした'}}}
 
 /* ---------- アクセス計測 ----------
    GA に測定ID（G-で始まる）を入れると動く。空なら何も送らない。招待リンクの部屋番号は送らない。
@@ -2092,7 +2135,7 @@ if(v.raw)tc=' opp';else if(VS){const me=M===0?v.bot:v.top,op=M===0?v.top:v.bot;b
 const rs=result();if(rs&&rs.w>=0){const bw=rs.w===(M||0);if(!v.raw)tc+=bw?' lost':' won';bc+=bw||v.one?' won':' lost'}
 app.innerHTML=`${v.one?'':`<section class="pl top${tc}${top.on?' turn':''}">${top.html}</section>`}<div class="mid">${v.mid}${endRow()}</div><section class="pl bot${bc}${bot.on?' turn':''}">${bot.html}</section>`;save();fitBd();sfx(S.g,S.st);animDice(S.st);slideMv();if(g.after)g.after(S.st);if(S.g==='bozu')bzFx(S.st);cpKick();
 if(g.alert){const al=g.alert(S.st),key=S.g+'|'+JSON.stringify(S.st.last)+'|'+al;if(al&&key!==lastCall){document.querySelectorAll('.callout').forEach(x=>x.remove());const c=document.createElement('div'),sp=document.createElement('span');const tp=S.g==='chess'?S.st.turn==='b':S.st.turn===1;c.className='callout'+(S.st.over?' mate':'')+(S.face&&!VS&&tp&&!S.st.over?' flip':'');sp.textContent=al;c.appendChild(sp);document.body.appendChild(c);if(!S.st.over)setTimeout(()=>c.remove(),2100);snd(S.st.over?'fan':'chk')}lastCall=key}}
-function route(){if(ON||DF&&!DF.local||HK&&HK.net)return;if(HK)hkQuit();if(DF)dfQuit();RV=null;clearBands();resKey='';cpStop();const h=location.hash.slice(1),sl=h.startsWith('solo-'),k=sl?h.slice(5):h;S.saved={};
+function route(){if(ON||DF&&!DF.local||HK&&HK.net)return;if(HK)hkQuit();if(DF)dfQuit();RV=null;rvStop();clearBands();resKey='';cpStop();if(location.hash.startsWith('#kifu.')&&kfOpen(location.hash.slice(1))){render();scrollTo(0,0);return}const h=location.hash.slice(1),sl=h.startsWith('solo-'),k=sl?h.slice(5):h;S.saved={};
 if(XA[h]){hkOpen(h);return}if(h.startsWith('solo-')&&XA[h.slice(5)]){const q=h.slice(5);hkOpen(q,lvOf(q));return}
 if(h==='solo-daifugo'){dfSolo();scrollTo(0,0);return}
 if(GAMES[k]){S.mode=sl?'solo':'near';if(S.g!==k||!!S.cpu!==sl){S.g=k;S.cpu=sl?{lv:lvOf(k),seat:S.first||0}:null;S.st=fresh(k);S.h=[]}}else{S.g=null;S.cpu=null;S.st=null;S.h=[];S.mode=k==='near'||k==='far'||k==='solo'?k:'';if(h.startsWith('set-')&&(GAMES[h.slice(4)]||XN[h.slice(4)])){S.mode='set';S.sg=h.slice(4)}}render();scrollTo(0,0)}
@@ -2599,7 +2642,7 @@ const EN={'強さ':'Level','他のゲーム':'Games','棋譜':'Review','結果�
 'あなたの番です。ぴったり入ったのでもう1回！':'Your turn. You ended in your store, so go again!','あなたの番です。自分側の穴をタップ':'Your turn. Tap a pit on your side','もう1回！':'Go again!','横取り！':'Capture!','石を1つずつ反時計回りに配ります。右端のゴールに多く集めた方の勝ち。':'Sow stones one by one, counterclockwise. The fuller store (on your right) wins.','自分側の空の穴で終わると、向かいの石ごと獲得':'End in an empty pit on your side to capture the stones opposite',
 'サイコロを振る':'Roll the dice','次の勝負へ':'Next round','目なし':'No point','ピンゾロ':'Pinzoro (1-1-1)','シゴロ':'Shigoro (4-5-6)','ヒフミ':'Hifumi (1-2-3)',
 'エース':'Aces','デュース':'Twos','トレイ':'Threes','フォー':'Fours','ファイブ':'Fives','シックス':'Sixes','チョイス':'Choice','フォーダイス':'Four of a Kind','フルハウス':'Full House','S.ストレート':'S. Straight','B.ストレート':'B. Straight','「まとめて出す」で、マットに転がします':'Press “Throw” to roll them onto the mat','あなたの番です。カップを振ってください':'Your turn. Shake the cup','カップを振る':'Shake the cup','残すサイコロ':'Kept dice','あなたの番です。サイコロを振ってください':'Your turn. Roll the dice','残すサイコロをタップ。点も入れられます':'Tap dice to keep, or pick a box to score','点を入れる欄を選んでください':'Pick a box to score','まとめて出す':'Throw','回転中のサイコロ':'Spinning die','ゲーム終了':'Game over',
-'もう一度対戦':'Rematch','棋譜を見る':'Review','他のゲームで遊ぶ':'Other games','次のゲーム':'Next game','次は何で遊ぶ？':'What next?','選ぶと、相手の画面も同じゲームに切り替わります。招待リンクを送り直す必要はありません。':"Your opponent's screen switches to the same game. No need to send a new link.",'戻る':'Back','開始':'Start','最終結果':'Final result','最初':'Start','前へ':'Prev','次へ':'Next','最後':'End','対戦に戻る':'Back to game','棋譜をコピー':'Copy moves','次の対戦が始まっています':'The next game has started',
+'もう一度対戦':'Rematch','棋譜を見る':'Review','棋譜を送る':'Share replay','この場面を送る':'Share this position','この場面から遊ぶ':'Play from here','最初から遊ぶ':'New game','文字でコピー':'Copy as text','文字でコピー（KIF）':'Copy as text (KIF)','自動で再生':'Play','止める':'Pause','リンクをコピーしました':'Link copied','対局の記録':'Game record','引き分けの対局':'Drawn game','リンクが途中で切れているため、読めた所までを出しています':'This link was cut short, so only part of the game is shown.','他のゲームで遊ぶ':'Other games','次のゲーム':'Next game','次は何で遊ぶ？':'What next?','選ぶと、相手の画面も同じゲームに切り替わります。招待リンクを送り直す必要はありません。':"Your opponent's screen switches to the same game. No need to send a new link.",'戻る':'Back','開始':'Start','最終結果':'Final result','最初':'Start','前へ':'Prev','次へ':'Next','最後':'End','対戦に戻る':'Back to game','棋譜をコピー':'Copy moves','次の対戦が始まっています':'The next game has started',
 '接続しています…':'Connecting…','部屋に入っています…':'Joining the room…','部屋を準備しています…':'Setting up the room…','相手とつながっています':'Connected to your opponent','相手を待っています。招待リンクを送ってください':'Waiting for your opponent. Send the invite link','部屋を作れませんでした':'Could not create the room',
 'ホスト':'Host','あなた':'You','ホストの接続が切れています。戻ってくるまでお待ちください':'The host is offline. Please wait for them to return','大富豪の部屋':'Daifugo room','あなたの名前':'Your name','名前を変更':'Change name','参加する':'Join','切断中':'Offline','切断中（自動でパスします）':'Offline (will auto-pass)','ルール':'Rules','ジョーカー':'Jokers','デッキに入れる枚数':'How many in the deck','ゲーム開始':'Start game','カメ':'Turtle','2〜6人でディーラーに挑む':'Beat the dealer with 2–6 players','少しずつ賭ける':'Small bets','大きく賭ける':'Big bets','負けると倍にする':'Doubles after a loss','いつも同じ額':'Always the same','賭けるチップを選んでください':'Choose your bet','みんなが賭けるのを待っています':'Waiting for everyone to bet','ディーラーの番です':'Dealer’s turn','待っています':'Waiting','BJ！':'BJ!','ディーラー バースト！':'Dealer busts!','ディーラー ブラックジャック':'Dealer has blackjack','まもなく次の勝負です':'Next round coming up','ブラックジャックの部屋':'Blackjack room','2〜6人で遊べるポーカー':'Poker for 2–6 players','対戦が終わりました':'The game is over','チップがなくなりました。観戦中です':'Out of chips. Watching','送信しています…':'Sending…','通信に失敗しました。ページを開き直してください':'Connection failed. Please reload the page','対戦終了！':'Game over!','テキサスホールデムの部屋':'Texas Hold’em room','2〜6人で遊べます。招待リンクを送って、みんなが入ったら「ゲーム開始」を押してください。':'For 2–6 players. Send the invite link, then press “Start game” once everyone is in.','2〜6人で遊べます。みんなが入ったら、ホストの開始を待ちましょう。':'For 2–6 players. Once everyone is in, wait for the host to start.','入れる人数':'How many','空いている席に座ります':'They take the empty seats','あと1人以上集まると開始できます':'You need at least 1 more player to start','人数を変える':'Change players','ホストが次の対戦を始めるのを待っています':'Waiting for the host to start the next game','まもなく次のハンドです':'Next hand coming up','次の対戦から参加できます':'You can join from the next game','このリンクをLINEなどで送ると、みんな自分のスマホで部屋に入れます（2〜6人）。':'Send this link and everyone can join on their own phone (2–6 players).','トラ':'Tiger','キツネ':'Fox','イヌ':'Dog','サル':'Monkey','慎重':'Careful','強気':'Bold','はったり好き':'Loves to bluff','よくコール':'Calls a lot','気まぐれ':'Unpredictable','脱落':'Out','オールイン中です':'You are all in','フォールドしました':'You folded','結果まで早送り':'Skip to the result','相手の人数':'Opponents','テーブルに来る相手':'Who may join','だれが来るかは、対戦のたびに変わります。':'The line-up changes every game.','考え中…':'Thinking…','パス':'Pass','革命中':'Revolution','11バック':'Jack Back','場は空です':'The table is empty','渡す':'Give','カード交換中です…':'Swapping cards…','あなたの番です（好きなカードを出せます）':'Your turn. Lead with any cards','出す':'Play','観戦中です':'Watching','次の回戦へ':'Next round','ルールを変える':'Change rules','ホストが次の回戦を始めるのを待っています':'Waiting for the host to start the next round',
 '3〜6人で遊べます。招待リンクを送って、みんなが入ったら「ゲーム開始」を押してください。':'For 3–6 players. Send the invite link, then press “Start game” once everyone is in.','3〜6人で遊べます。招待リンクを送って、みんなが入ったらホストの開始を待ちましょう。':'For 3–6 players. Once everyone is in, wait for the host to start.',
@@ -2632,6 +2675,7 @@ const ENP=[
 [/^(\d+) \/ (\d+) ハンド　ブラインド (\d+)・(\d+)$/,(a,b,c,d)=>`Hand ${a} of ${b}  Blinds ${c}/${d}`],[/^(\d+) \/ (\d+) 回　最後にチップが多い方の勝ち$/,(a,b)=>`Round ${a} of ${b}. Most chips at the end wins`],
 [/^第(\d+)ハンド　(引き分け|プレイヤー(\d) (\+\d+))（(.+)）$/,(a,b,c,d,e)=>`Hand ${a}: ${c?`Player ${c} ${d}`:'split'} (${tr(e).toLowerCase()})`],[/^第(\d+)回　プレイヤー1 (\S+) \/ プレイヤー2 (\S+)$/,(a,b,c)=>`Round ${a}: Player 1 ${b} / Player 2 ${c}`],
 /* 棋譜 */
+[/^レベル(\d)のコンピュータに(勝った|負けた)対局$/,(a,b)=>`${b==='勝った'?'Win':'Loss'} against the level ${a} computer`],[/^レベル(\d)のコンピュータと引き分けた対局$/,a=>`Draw with the level ${a} computer`],[/^(.+)が勝った対局$/,a=>`${tr(a)} won`],
 [/^(黒|白) ([a-h]\d|[A-N]\d+)(（相手はパス）)?$/,(a,b,c)=>`${tr(a)} ${b}${c?' (opponent passes)':''}`],[/^(黒|白) キャスリング$/,a=>`${tr(a)} castles`],
 [/^(黒|白) (\S+) (\S+→\S+)( 取る)?(?: (\S+)に昇格)?$/,(a,p,m,x,q)=>`${tr(a)} ${ENC[p]} ${m}${x?', takes':''}${q?`, promotes to ${ENC[q]}`:''}`],
 [/^([▲△])(同|\d.)(成銀|成桂|成香|.)(打|成|不成)?(?:（(\d)(\d)）)?$/,(m,t,p,s,c,r)=>`${m}${ENW[p]}${c?` ${c}-${r} →`:' drop'} ${t==='同'?'same square':dg(t)}${s==='成'?', promotes':s==='不成'?', no promotion':''}`],
